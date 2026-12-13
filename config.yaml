@@ -57,12 +57,11 @@ graph:
     keywords: [copilot]
 
 # ---------------- 自社の環境（AIが「自社への影響度」を判断するのに使う） ----------------
-#   自社に合わせて書き換えてください。詳しいほど影響度の判定が正確になります
+#   会社の情報は公開リポジトリに書かず、GitHub Secrets の COMPANY_PROFILE に登録してください。
+#   COMPANY_PROFILE が無い場合だけ、下の一般的な内容を使います。
 company_profile: |
-  - 日本の企業。社員は Microsoft 365（Teams, Outlook, Word, Excel, PowerPoint, SharePoint, OneDrive）を日常的に使う
-  - Copilot は「Microsoft 365 Copilot Chat（無料で使える Basic 版）」を組織アカウントで利用
-  - 有料の Microsoft 365 Copilot ライセンスは（導入していれば書き換え）未導入
-  - Dynamics 365 / Power Platform / Viva / Purview などの利用状況は（わかれば追記）
+  - 日本の企業。社員は Microsoft 365 を日常的に使う
+  - 有償の Microsoft 365 Copilot を持つ社員と、無料の Copilot Chat だけの社員がいる
 
 # ---------------- 要約（日本語） ----------------
 #   GEMINI_API_KEY（Google AI Studio の無料キー）があれば Gemini で日本語要約

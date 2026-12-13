@@ -344,7 +344,7 @@ STATUS_JA = {
 # ---------------------------------------------------------------------------
 # 要約
 # ---------------------------------------------------------------------------
-SUMMARY_VERSION = 2
+SUMMARY_VERSION = 3
 
 SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を、社内向けに解説する日本人のIT担当者です。
 読者は、この解説だけを読めば原文を見なくても内容をすべて理解でき、自社への影響を判断できる必要があります。
@@ -367,7 +367,8 @@ SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を、社内向けに解
 - timeline: 提供時期・状況（例:「プレビュー 2026年12月 → 一般提供 2027年1月予定」。障害なら発生時刻と現状）
 - who: 影響を受ける人・部署
 - license: 使うのに必要なライセンスや前提条件（本文にあれば）
-- impact: 自社への影響度 {{"level": "高|中|低|なし", "reason": "自社の環境に照らした理由を1〜2文"}}
+- impact: 自社への影響度 {{"level": "高|中|低|なし", "reason": "自社の環境に照らした理由を1〜2文", "paid": "有償版Copilotの利用者への影響（1文）", "free": "無償版Copilot Chatだけの社員への影響（1文）"}}
+    level は会社全体として最も大きい影響で判断する。Copilotに関係しない記事では paid / free は空文字でよい
     高 = 多くの社員の日常業務・セキュリティ・コストに直接影響する、または管理者の対応が必要
     中 = 一部の部署・利用者に影響する、知っておくと役立つ
     低 = 影響は小さい（管理者向けの細かい変更、まだ先の予定など）
@@ -379,7 +380,7 @@ SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を、社内向けに解
 
 # 出力
 次の形式のJSONオブジェクトだけを出力（説明文やコードブロック記号は不要）:
-{{"items": [{{"id": "記事のid", "label": "", "headline": "", "overview": "", "details": [], "timeline": "", "who": "", "license": "", "impact": {{"level": "", "reason": ""}}, "admin_action": "", "user_action": "", "caution": "", "terms": []}}]}}
+{{"items": [{{"id": "記事のid", "label": "", "headline": "", "overview": "", "details": [], "timeline": "", "who": "", "license": "", "impact": {{"level": "", "reason": "", "paid": "", "free": ""}}, "admin_action": "", "user_action": "", "caution": "", "terms": []}}]}}
 
 # 記事
 {articles}
@@ -405,7 +406,8 @@ def _normalize_summary(d: dict, it: "Item") -> dict:
         "timeline": str(d.get("timeline", "")).strip(),
         "who": str(d.get("who", "")).strip(),
         "license": str(d.get("license", "")).strip(),
-        "impact": {"level": level, "reason": str(imp.get("reason", "")).strip()},
+        "impact": {"level": level, "reason": str(imp.get("reason", "")).strip(),
+                   "paid": str(imp.get("paid", "")).strip(), "free": str(imp.get("free", "")).strip()},
         "admin_action": str(d.get("admin_action", "")).strip(),
         "user_action": str(d.get("user_action", "")).strip(),
         "action": str(d.get("admin_action") or d.get("user_action") or "").strip(),
@@ -623,6 +625,10 @@ def item_text(item: Item, with_link: bool = True) -> str:
     imp = s.get("impact") or {}
     if imp.get("level"):
         L.append(f"{IMPACT_MARK.get(imp['level'], '')} 自社への影響: {imp['level']}" + (f" — {imp['reason']}" if imp.get("reason") else ""))
+    if imp.get("paid"):
+        L.append(f"　└ 有償版の人: {imp['paid']}")
+    if imp.get("free"):
+        L.append(f"　└ 無償版の人: {imp['free']}")
     meta_bits = [item.meta.get(k) for k in ("service", "status", "classification") if item.meta.get(k)]
     if meta_bits:
         L.append("状況: " + " / ".join(map(str, meta_bits)))
@@ -787,7 +793,7 @@ a{color:var(--blu)}.orig{font-size:.8rem;color:var(--sub);margin-top:4px}
 .imp{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.88rem;background:var(--bg)}
 .imp b{white-space:nowrap}.imp.h{background:#fde7ea;color:#7a1023}.imp.m{background:#fff4d6;color:#6b4a00}
 @media (prefers-color-scheme:dark){.imp.h{background:#3b1820;color:#ffb3c0}.imp.m{background:#3a3117;color:#ffe08a}}
-.ov{margin:6px 0 4px}.sec{font-size:.8rem;font-weight:700;color:var(--sub);margin-top:8px}
+.ov{margin:6px 0 4px}.isub{margin-top:3px;font-size:.84rem}.sec{font-size:.8rem;font-weight:700;color:var(--sub);margin-top:8px}
 table.info{border-collapse:collapse;width:100%;font-size:.86rem;margin:6px 0}
 table.info th{text-align:left;white-space:nowrap;color:var(--sub);font-weight:600;padding:3px 10px 3px 0;vertical-align:top;width:7.5em}
 table.info td{padding:3px 0}
@@ -825,7 +831,8 @@ function render(){
     const extra=[...new Set([s.label,m.service,m.status,m.classification,PH[m.phase]||m.phase].filter(Boolean))].map(x=>`<span class="badge">${esc(x)}</span>`).join("");
     const det=(s.details&&s.details.length?s.details:(s.points||[])).map(p=>`<li>${esc(p)}</li>`).join("");
     const imp=s.impact||{},lv=imp.level||"";
-    const impHtml=lv?`<div class="imp ${lv==="高"?"h":lv==="中"?"m":""}"><b>${{"高":"🔴","中":"🟡"}[lv]||"⚪"} 自社への影響: ${esc(lv)}</b><span>${esc(imp.reason||"")}</span></div>`:"";
+    const sub=[["有償版の人",imp.paid],["無償版の人",imp.free]].filter(r=>r[1]).map(r=>`<div class="isub"><b>${r[0]}:</b> ${esc(r[1])}</div>`).join("");
+    const impHtml=lv?`<div class="imp ${lv==="高"?"h":lv==="中"?"m":""}"><div><b>${{"高":"🔴","中":"🟡"}[lv]||"⚪"} 自社への影響: ${esc(lv)}</b> ${esc(imp.reason||"")}${sub}</div></div>`:"";
     const rows2=[["時期",s.timeline],["対象",s.who],["必要なライセンス",s.license]].filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("");
     const acts=[["🛠 管理者がやること",s.admin_action],["👤 社員がやること",s.user_action]].filter(r=>r[1]);
     if(!acts.length&&s.action)acts.push(["対応",s.action]);
@@ -922,7 +929,7 @@ def run_once(cfg: dict, args) -> None:
 
     # AI要約（上限件数まで。新しい記事を優先）
     limit = scfg.get("max_ai_per_run", 80)
-    scfg = {**scfg, "company_profile": cfg.get("company_profile", "")}
+    scfg = {**scfg, "company_profile": env("COMPANY_PROFILE") or cfg.get("company_profile", "")}
     # 新着・更新を優先し、古い要約の作り直しは後回し
     changed.sort(key=lambda i: (bool(i.meta.get("_resummarize")), ), reverse=False)
     ai = summarize_batch(changed[:limit], scfg)
