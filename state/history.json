@@ -5645,7 +5645,7 @@
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.114453+00:00"
+  "seen_at": "2026-12-13T14:58:11.474327+00:00"
  },
  {
   "kind": "copilot",
@@ -5670,37 +5670,39 @@
   },
   "version": "b85d37ed7b7a4628",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "WordのCopilotでドキュメントの直接編集機能が標準に",
-   "overview": "Word上のCopilotとのチャット体験において、Copilotがドキュメントを直接編集することがデフォルトの機能となりました。Copilotが行った変更はすべて確認および元に戻すことが可能で、必要に応じてこの機能をオフにすることもできます。2026年3月に提供が開始されました。",
+   "headline": "WordのCopilotが直接文書を編集可能に",
+   "overview": "WordでCopilotを使った際、これまでのチャット形式に加えて文書を直接編集できるようになります。変更内容はすべて確認や取り消しが可能で、必要に応じて機能をオフにすることもできます。文書作成の効率を大きく高める重要なアップデートです。",
    "details": [
-    "WordのCopilotとのチャットで、ドキュメントの直接編集がデフォルトで可能になります。",
-    "Copilotが行ったすべての変更は、ユーザーが完全に確認したり元に戻したりできます。",
-    "必要に応じて、この直接編集の体験をオフに設定することも可能です。",
-    "デスクトップ、Mac、Web版のWordで利用できます。"
+    "WordのCopilotによる標準のチャット体験が拡張されます。",
+    "Copilotがユーザーの指示に応じて文書を直接書き換えます。",
+    "Copilotが行ったすべての変更は完全に確認と取り消しが可能です。",
+    "必要に応じてこの直接編集の機能をオフに設定することもできます。"
    ],
    "points": [
-    "WordのCopilotとのチャットで、ドキュメントの直接編集がデフォルトで可能になります。",
-    "Copilotが行ったすべての変更は、ユーザーが完全に確認したり元に戻したりできます。",
-    "必要に応じて、この直接編集の体験をオフに設定することも可能です。"
+    "WordのCopilotによる標準のチャット体験が拡張されます。",
+    "Copilotがユーザーの指示に応じて文書を直接書き換えます。",
+    "Copilotが行ったすべての変更は完全に確認と取り消しが可能です。"
    ],
    "timeline": "一般提供 2026年3月",
-   "who": "WordでMicrosoft Copilotを利用する人",
-   "license": "Microsoft Copilot (Microsoft 365)",
+   "who": "Wordで有償版Copilotを利用している社員",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "自社では有料のMicrosoft 365 Copilotライセンスを導入していないため。"
+    "level": "中",
+    "reason": "有償版Copilotの利用者がWordでの文書作成作業を効率化できるようになるため。",
+    "paid": "Wordでの文書作成時に、Copilotに直接文書を編集してもらえるようになり作業が効率化します。",
+    "free": "無償版Copilot ChatではWordの機能を利用できないため、影響はありません。"
    },
-   "admin_action": "",
-   "user_action": "",
-   "action": "",
-   "caution": "",
+   "admin_action": "新機能の動作を確認し、必要に応じて社内利用者への案内を実施してください。",
+   "user_action": "WordでCopilotを使って文書を直接編集できる機能を確認し、必要に応じて活用してください。",
+   "action": "新機能の動作を確認し、必要に応じて社内利用者への案内を実施してください。",
+   "caution": "Copilotによる変更は確認と取り消しが可能ですが、重要な文書では必ず内容を目視で確認してください。",
    "terms": []
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.114477+00:00"
+  "seen_at": "2026-12-13T14:58:11.474381+00:00"
  },
  {
   "kind": "copilot",
@@ -5724,43 +5726,44 @@
   },
   "version": "2e8c481a284bf4c5",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "Wordのチャットでエージェントモードを使い文書作成が可能に",
-   "overview": "Microsoft 365 Copilotライセンスを持たないM365ユーザー向けに、Wordのチャットで自然言語を使って文書の作成や編集ができるエージェントモードが追加されました。編集モード時にCopilotが質問を通じて要望を明確化し、文書の変更内容や次の推奨アクションを提案してくれます。2026年2月に提供が開始されました。",
+   "headline": "Wordのチャットから文書作成や編集が可能に",
+   "overview": "WordでCopilot ChatのAgent mode（エージェントモード）が使えるようになり、チャットを通じた自然な対話で文書の新規作成や編集ができるようになりました。M365 Copilotライセンスがないユーザーでも利用可能で、Copilotからの質問への回答や変更内容の確認を通じて文書作業を効率化できます。重要なお知らせとして、一般提供が開始されています。",
    "details": [
-    "有料のM365 Copilotライセンスを持たないM365ユーザーでも利用可能です。",
-    "チャットから自然言語で新規および既存のドキュメントの作成や編集を指示できます。",
-    "必要に応じてCopilotが詳細な質問を行い、より正確な編集をサポートします。",
-    "編集完了後には実行内容の要約と次の推奨アクションを提示します。",
-    "ドキュメントキャンバス上のコントロールで変更内容を確認できます。"
+    "チャット画面から自然な言葉で新しい文書の生成や既存文書の編集を指示できます。",
+    "編集モードでは、必要に応じてCopilotが詳細な質問をユーザーに投げかけます。",
+    "変更を実行した後は、行ったアクションの概要や次のステップのおすすめを提示します。",
+    "文書のキャンバス上に変更内容をレビューするためのコントロールが表示され、確認が容易です。"
    ],
    "points": [
-    "有料のM365 Copilotライセンスを持たないM365ユーザーでも利用可能です。",
-    "チャットから自然言語で新規および既存のドキュメントの作成や編集を指示できます。",
-    "必要に応じてCopilotが詳細な質問を行い、より正確な編集をサポートします。"
+    "チャット画面から自然な言葉で新しい文書の生成や既存文書の編集を指示できます。",
+    "編集モードでは、必要に応じてCopilotが詳細な質問をユーザーに投げかけます。",
+    "変更を実行した後は、行ったアクションの概要や次のステップのおすすめを提示します。"
    ],
    "timeline": "一般提供 2026年2月",
-   "who": "Microsoft 365を利用し、Wordで文書作成を行う人",
-   "license": "Microsoft 365（有料のCopilotライセンスは不要）",
+   "who": "Wordを利用するすべてのMicrosoft 365ユーザー",
+   "license": "Microsoft 365 Copilotライセンスを持たないユーザーでも利用可能",
    "impact": {
-    "level": "低",
-    "reason": "有料のM365 Copilotライセンスなしで利用できる機能ですが、日常的な文書作成の補助機能として役立つため。"
+    "level": "中",
+    "reason": "全社員がWordを使用しており、有償ライセンスがない社員もチャット経由でCopilot機能を利用できるようになるため。",
+    "paid": "既存の機能に加えて、Word上での新たな対話型編集モードが利用できるようになります。",
+    "free": "無償のCopilot Chat環境からWordの文書作成や編集のサポートを受けられるようになります。"
    },
-   "admin_action": "",
-   "user_action": "Wordのチャット機能でエージェントモードが利用できることを把握し、文書作成時の補助として活用してみてください。",
-   "action": "Wordのチャット機能でエージェントモードが利用できることを把握し、文書作成時の補助として活用してみてください。",
-   "caution": "",
+   "admin_action": "新機能のため、社内への周知や利用ルールの確認を行います。",
+   "user_action": "WordのチャットからAgent modeを使って、文書の作成や編集を試してみましょう。",
+   "action": "新機能のため、社内への周知や利用ルールの確認を行います。",
+   "caution": "社外秘情報の取り扱いルールに注意して利用してください。",
    "terms": [
     {
-     "term": "エージェントモード",
-     "desc": "AIが自律的に対話を通じて作業をサポートする機能モード"
+     "term": "Agent mode",
+     "desc": "ユーザーとの対話を通じて自律的に作業をサポートする実行モードです。"
     }
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.114503+00:00"
+  "seen_at": "2026-12-13T14:58:11.474420+00:00"
  },
  {
   "kind": "copilot",
@@ -5793,43 +5796,43 @@
   },
   "version": "c8aa3d6031760dbd",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "OfficeのCopilotが作業パターンを学習して記憶するように",
-   "overview": "Word、Excel、PowerPoint、OneNoteなどのCopilotが、あなたの作業パターンを学習して記憶する機能が開発されています。このメモリ機能により、Copilotは時間の経過とともにあなたの好みやスタイルに適応し、より関連性の高い提案を行えるようになります。2026年11月にプレビューおよび一般提供が予定されています。",
+   "headline": "Microsoft 365のCopilotが個人の作業パターンを学習",
+   "overview": "Word、Excel、PowerPoint、OneNoteなどのCopilotが、あなたの作業パターンを記憶して個人的にカスタマイズされた応答を提供するようになります。この機能により、より関連性の高い提案が可能になり、あなたの好みや文章のトーンに適応していくため、日常の文書作成などの効率が向上します。",
    "details": [
-    "Word、Excel、PowerPoint、OneNote、Copilot Appのワークスペースで利用予定です。",
-    "Copilotが作業パターンを学習し、回答をパーソナライズします。",
-    "時間とともにユーザーの好みや表現スタイルに適応していきます。",
-    "より関連性の高い提案やサポートを提供できるようになります。",
-    "2026年11月にプレビューおよび一般提供の開始が予定されています。"
+    "Word、Excel、PowerPoint、OneNoteでCopilotが作業パターンを学習します。",
+    "記憶機能により、あなたに合わせたより関連性の高い提案ができるようになります。",
+    "あなたの好みの表現やトーンに時間とともに適応していきます。"
    ],
    "points": [
-    "Word、Excel、PowerPoint、OneNote、Copilot Appのワークスペースで利用予定です。",
-    "Copilotが作業パターンを学習し、回答をパーソナライズします。",
-    "時間とともにユーザーの好みや表現スタイルに適応していきます。"
+    "Word、Excel、PowerPoint、OneNoteでCopilotが作業パターンを学習します。",
+    "記憶機能により、あなたに合わせたより関連性の高い提案ができるようになります。",
+    "あなたの好みの表現やトーンに時間とともに適応していきます。"
    ],
-   "timeline": "プレビュー 2026年11月予定 → 一般提供 2026年11月予定",
-   "who": "OfficeアプリでCopilotを利用する人",
-   "license": "Microsoft 365 Copilot (Microsoft 365)",
+   "timeline": "プレビュー 2026年11月 → 一般提供 2026年11月予定",
+   "who": "有償の Microsoft 365 Copilot ライセンスを持つ利用者",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "自社では有料のMicrosoft 365 Copilotライセンスを導入していないため。"
+    "level": "中",
+    "reason": "有償版Copilotを利用している一部の部署の社員の業務効率や回答の精度が向上するため。",
+    "paid": "作業パターンを学習してよりパーソナライズされた回答が得られるようになります。",
+    "free": "無償版Copilot Chatだけの社員は対象外です。"
    },
    "admin_action": "",
-   "user_action": "",
-   "action": "",
+   "user_action": "導入後は、自分の好みに合わせた提案や文章表現の調整がよりスムーズになることを期待して活用してください。",
+   "action": "導入後は、自分の好みに合わせた提案や文章表現の調整がよりスムーズになることを期待して活用してください。",
    "caution": "",
    "terms": [
     {
-     "term": "メモリ機能",
-     "desc": "AIが過去の利用状況や好みを記憶し、今後の応答に活かす機能"
+     "term": "Work IQ",
+     "desc": "個人の仕事のスタイルや作業パターンを学習し理解する機能のこと。"
     }
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.114530+00:00"
+  "seen_at": "2026-12-13T14:58:11.474458+00:00"
  },
  {
   "kind": "copilot",
@@ -7079,46 +7082,44 @@
   },
   "version": "6f841d527c79dbd9",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "Microsoft Copilotにプログラミング支援機能「Copilot Code」追加",
-   "overview": "Copilot Codeは、自然言語と社内データを活用してアイデアを動作するソフトウェアへ変換できるAIプログラミング体験です。IT部門による管理下でのマネージドアプリとしての公開や、GitHubリポジトリとの連携拡張が可能です。開発プロセスの効率化とアプリ開発の民主化に貢献する重要な機能となります。",
+   "headline": "自然言語でアイデアをソフトウェア化するCopilot Code",
+   "overview": "Microsoft Copilotに、アイデアを動くソフトウェアに変える新しいコーディング機能が追加されます。Work IQを活用して日常の作業から開発を始められ、IT部門の管理下で管理アプリとして公開できます。開発やレビューのためにGitHubリポジトリと連携することも可能です。",
    "details": [
-    "自然言語を使ってアイデアを動作するソフトウェアに変換できます。",
-    "Work IQを基盤として、日々の作業データを活用したプログラミングが可能です。",
-    "作成したプロジェクトは、IT部門の管理下でマネージドアプリとして公開できます。",
-    "オプションでGitHubリポジトリやプルリクエストと接続して開発を拡張できます。"
+    "自然言語を使ってアイデアから動くソフトウェアを作成できる",
+    "Work IQによってユーザーの日常業務に基づいた支援が行われる",
+    "作成したプロジェクトはMicrosoft Copilot Managed Runtime上で管理アプリとして公開できる",
+    "GitHubのリポジトリやプルリクエストと接続して機能拡張やレビューが行える"
    ],
    "points": [
-    "自然言語を使ってアイデアを動作するソフトウェアに変換できます。",
-    "Work IQを基盤として、日々の作業データを活用したプログラミングが可能です。",
-    "作成したプロジェクトは、IT部門の管理下でマネージドアプリとして公開できます。"
+    "自然言語を使ってアイデアから動くソフトウェアを作成できる",
+    "Work IQによってユーザーの日常業務に基づいた支援が行われる",
+    "作成したプロジェクトはMicrosoft Copilot Managed Runtime上で管理アプリとして公開できる"
    ],
    "timeline": "プレビュー 2026年10月 → 一般提供 2026年12月予定",
-   "who": "開発者およびIT部門",
-   "license": "Microsoft Copilot (Microsoft 365)",
+   "who": "開発者やエンジニア部門の社員",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "社内で該当する有料ライセンスや開発環境を利用していないため、影響はありません。"
+    "level": "低",
+    "reason": "製造業が中心の自社において、開発業務を行う一部の部署を除いて直接的な影響は小さいため。",
+    "paid": "開発やエンジニアリングに関わる有償版の利用者は、新しいコーディング機能を利用できるようになります。",
+    "free": "無償版Copilot Chatの利用者はこの機能を利用できません。"
    },
-   "admin_action": "",
+   "admin_action": "Copilot Managed Runtimeを用いたアプリ公開の管理方法や、GitHub連携に関するセキュリティポリシーの確認。",
    "user_action": "",
-   "action": "",
-   "caution": "",
+   "action": "Copilot Managed Runtimeを用いたアプリ公開の管理方法や、GitHub連携に関するセキュリティポリシーの確認。",
+   "caution": "IT部門のコントロール下でマネージドアプリとして公開される仕様となっています。",
    "terms": [
     {
      "term": "Work IQ",
-     "desc": "ユーザーの仕事の文脈やデータを理解し、AIの精度を高める基盤技術"
-    },
-    {
-     "term": "GitHub",
-     "desc": "ソフトウェア開発のソースコードを管理・共有するためのプラットフォーム"
+     "desc": "ユーザーの日常の作業や文脈を理解し、AIの精度を高めるための仕組み"
     }
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115117+00:00"
+  "seen_at": "2026-12-13T14:58:11.474495+00:00"
  },
  {
   "kind": "copilot",
@@ -7145,37 +7146,39 @@
   },
   "version": "4a761e1ddccae72b",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "機能改善",
-   "headline": "クラシックOutlookに新しい統一されたCopilotの入口が追加",
-   "overview": "従来の分散していた入口を見直し、アプリ全体の作業画面の上部に一貫したCopilotへの入口が導入されます。作業の文脈を理解し、フローを妨げずに適切なアクションを提案する接続されたシステムとして機能します。すでに他のOfficeアプリや新しいOutlookで利用されている機能が、クラシックOutlookにも展開されます。",
+   "headline": "従来のOutlookに統一されたCopilotの入口が追加",
+   "overview": "従来のOutlookアプリに、他のMicrosoft 365アプリと同様の統一されたCopilotの入口が追加されます。これにより、画面内のあちこちにボタンが散らばるのを防ぎ、作業の文脈を理解したCopilotをスムーズに呼び出せるようになります。WordやExcel、PowerPointなどですでに提供されている統一された操作性が、従来のOutlookでも利用できるようになります。",
    "details": [
-    "アプリ全体の作業画面の上部に、一貫したCopilotの入口が配置されます。",
-    "画面上に分散していたタッチポイントを統合し、作業の文脈を理解して動作します。",
-    "Word、Excel、PowerPointや他のOutlook環境ですでに利用可能な機能と同等になります。",
-    "作業の流れを中断させることなく、関連するアクションをスムーズに呼び出せます。"
+    "従来のOutlook画面の上部に新しいCopilotの入口が配置される",
+    "Word、Excel、PowerPointなどと同じ一貫した操作性を提供する",
+    "作業の文脈を背後で理解し、関連するアクションを提示してくれる",
+    "画面内でCopilotのボタンが分散せず、スムーズな操作が可能になる"
    ],
    "points": [
-    "アプリ全体の作業画面の上部に、一貫したCopilotの入口が配置されます。",
-    "画面上に分散していたタッチポイントを統合し、作業の文脈を理解して動作します。",
-    "Word、Excel、PowerPointや他のOutlook環境ですでに利用可能な機能と同等になります。"
+    "従来のOutlook画面の上部に新しいCopilotの入口が配置される",
+    "Word、Excel、PowerPointなどと同じ一貫した操作性を提供する",
+    "作業の文脈を背後で理解し、関連するアクションを提示してくれる"
    ],
    "timeline": "一般提供 2026年11月",
-   "who": "クラシックOutlookを利用するすべての社員",
-   "license": "Microsoft 365 Copilot ライセンス",
+   "who": "従来のOutlookを利用しているMicrosoft 365 Copilotユーザー",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "当社は無料のCopilot Basic版のみ利用しており、有料のMicrosoft 365 Copilotライセンスは未導入のため影響はありません。"
+    "level": "中",
+    "reason": "全社員がOutlookを日常的に使用しており、有償版Copilotユーザーの操作性が向上するため。",
+    "paid": "従来のOutlookでのCopilotの使い勝手が向上し、他アプリと一貫した操作が可能になります。",
+    "free": "無償版Copilot Chatのみの利用者のため、このOutlookの機能追加による影響はありません。"
    },
    "admin_action": "",
-   "user_action": "",
-   "action": "",
+   "user_action": "従来のOutlookでCopilotを利用する際、画面上部の新しい入口からスムーズに呼び出せることを確認する。",
+   "action": "従来のOutlookでCopilotを利用する際、画面上部の新しい入口からスムーズに呼び出せることを確認する。",
    "caution": "",
    "terms": []
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115141+00:00"
+  "seen_at": "2026-12-13T14:58:11.474528+00:00"
  },
  {
   "kind": "copilot",
@@ -7202,42 +7205,44 @@
   },
   "version": "e44627f8a5deab3d",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "TeamsにAIが通話対応や予定調整を行う「インテリジェント通話代理」追加",
-   "overview": "インテリジェント通話代理は、AIを活用した通話アシスタント機能により、重要な会話に集中できるように支援する機能です。AIが着信に応答して文脈を収集し、電話に出るべきかを判断できるようにします。さらに、Microsoft Bookingsとの連携により、都合の良い時間のフォローアップの予約調整も行えます。",
+   "headline": "AIが着信対応や予定調整を行うインテリジェント通話代行",
+   "overview": "Microsoft Teamsに、AIが着信をサポートするインテリジェント通話代行機能が追加されます。AIが電話に応答して文脈を収集し、対応すべき内容か判断を助けてくれるほか、Microsoft Bookingsと連携して後日のフォローアップ予約の調整も行います。これにより、重要な会話に集中しやすくなります。",
    "details": [
-    "AIが着信に代わりに応答し、会話の文脈や状況を収集します。",
-    "収集した情報をもとに、今すぐ電話に出るべきかを判断できます。",
-    "Microsoft Bookingsと連携して、後日都合の良い日時のフォローアップ予約を設定できます。",
-    "業務中の割り込みを減らし、重要な会話へ集中できるように支援します。"
+    "AIがTeamsの着信に応答し、通話の文脈を収集してくれる",
+    "収集した情報をもとに、今すぐ出るべきかどうかの判断を助ける",
+    "Microsoft Bookingsと連携して、都合の良い日時にフォローアップの予約を入れられる",
+    "業務中の細かな中断を減らし、重要な会話に集中できるようにする"
    ],
    "points": [
-    "AIが着信に代わりに応答し、会話の文脈や状況を収集します。",
-    "収集した情報をもとに、今すぐ電話に出るべきかを判断できます。",
-    "Microsoft Bookingsと連携して、後日都合の良い日時のフォローアップ予約を設定できます。"
+    "AIがTeamsの着信に応答し、通話の文脈を収集してくれる",
+    "収集した情報をもとに、今すぐ出るべきかどうかの判断を助ける",
+    "Microsoft Bookingsと連携して、都合の良い日時にフォローアップの予約を入れられる"
    ],
    "timeline": "一般提供 2026年11月",
    "who": "Microsoft Teamsで通話機能を利用する社員",
-   "license": "Microsoft Teams, Microsoft Copilot (Microsoft 365)",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "社内で有料のMicrosoft 365 Copilotライセンスを導入していないため、対象外となります。"
+    "level": "中",
+    "reason": "Teamsを日常的に使用する全社的なツールであり、電話対応を行う部署の業務効率化につながるため。",
+    "paid": "有償版Copilotを利用している社員は、AIによる通話代行や予約調整の支援を受けられます。",
+    "free": "無償版Copilot Chatのみの利用者のため、このTeamsの新機能は利用できません。"
    },
-   "admin_action": "",
-   "user_action": "",
-   "action": "",
-   "caution": "",
+   "admin_action": "Microsoft Bookingsとの連携設定や、組織内での通話代行機能の展開準備。",
+   "user_action": "会議中や集中したい時間帯などにAIの通話代行を活用し、効率的なスケジュール調整を行う。",
+   "action": "Microsoft Bookingsとの連携設定や、組織内での通話代行機能の展開準備。",
+   "caution": "Microsoft Bookingsとの連携が前提となります。",
    "terms": [
     {
      "term": "Microsoft Bookings",
-     "desc": "顧客との予約管理を効率化するためのMicrosoft 365のスケジュール調整ツール"
+     "desc": "顧客や社内との予定調整や予約管理を簡単に行うためのMicrosoft 365のツール"
     }
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115168+00:00"
+  "seen_at": "2026-12-13T14:58:11.474562+00:00"
  },
  {
   "kind": "copilot",
@@ -7264,58 +7269,6 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:20:08.564816+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:570469",
-  "title": "Microsoft Copilot (Microsoft M365): Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=570469",
-  "published": "2026-11-17T00:31:56+00:00",
-  "raw_text": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files is user's working files — such as scanned contracts in Word, text from tables, text from images — content that was previously difficult to search and find.\nGA date: December CY2026",
-  "meta": {
-   "tags": [
-    "In development",
-    "General Availability",
-    "Worldwide (Standard Multi-Tenant)",
-    "Microsoft Copilot (Microsoft 365)",
-    "Web"
-   ],
-   "phase": "In development"
-  },
-  "version": "f83b9a5ad046f35e",
-  "summary": {
-   "v": 2,
-   "engine": "ai",
-   "label": "機能改善",
-   "headline": "Copilot ChatでWordやPowerPoint内の画像内テキスト検索が向上",
-   "overview": "Copilot Chatにおいて、WordやPowerPointファイルに埋め込まれた画像内のテキスト検索精度が向上します。スキャンされた契約書、表、画像内の文字など、従来は検索が難しかったコンテンツを正確に見つけられるようになります。作業ファイル内の情報をより網羅的に活用できるようになり、情報探索の効率が大幅に向上します。",
-   "details": [
-    "WordやPowerPointに埋め込まれた画像内のテキスト検索マッチングが向上します。",
-    "スキャンされた契約書や画像・表の中の文字など、これまで見つけにくかった情報に対応します。",
-    "ユーザーの作業ファイル内にあるデータから、必要な情報をより確実に見つけ出せます。",
-    "Web上のCopilot Chatインターフェースから利用可能です。"
-   ],
-   "points": [
-    "WordやPowerPointに埋め込まれた画像内のテキスト検索マッチングが向上します。",
-    "スキャンされた契約書や画像・表の中の文字など、これまで見つけにくかった情報に対応します。",
-    "ユーザーの作業ファイル内にあるデータから、必要な情報をより確実に見つけ出せます。"
-   ],
-   "timeline": "一般提供 2026年12月",
-   "who": "組織アカウントでCopilot Chatを利用するすべての社員",
-   "license": "Microsoft Copilot (Microsoft 365)",
-   "impact": {
-    "level": "低",
-    "reason": "無料のCopilot Chatを利用中の社員全員が対象となりますが、検索精度向上の機能であり、日常業務への大きな変更や管理者の対応は不要です。"
-   },
-   "admin_action": "",
-   "user_action": "提供開始後、WordやPowerPoint内の画像に含まれるテキストもCopilot Chatで検索できるようになることを知っておいてください。",
-   "action": "提供開始後、WordやPowerPoint内の画像に含まれるテキストもCopilot Chatで検索できるようになることを知っておいてください。",
-   "caution": "",
-   "terms": []
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115191+00:00"
  },
  {
   "kind": "copilot",
@@ -7378,6 +7331,60 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:56:22.115215+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:570469",
+  "title": "Microsoft Copilot (Microsoft M365): Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=570469",
+  "published": "2026-11-17T00:31:56+00:00",
+  "raw_text": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files is user's working files — such as scanned contracts in Word, text from tables, text from images — content that was previously difficult to search and find.\nGA date: December CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "f83b9a5ad046f35e",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "機能改善",
+   "headline": "画像内のテキストも検索できるようになったCopilot Chat",
+   "overview": "Copilot Chatで、WordやPowerPointファイルに埋め込まれた画像内のテキストもより正確に検索できるようになります。これまで見つけにくかったスキャンされた契約書や表、画像に含まれる文字コンテンツが検索対象に含まれ、必要な情報を探しやすくなります。",
+   "details": [
+    "WordやPowerPointに埋め込まれた画像内のテキストを検索できる",
+    "スキャンされた契約書、表、画像内の文字コンテンツが対象に含まれる",
+    "従来は検索が難しかったファイル内の視覚的コンテンツを見つけやすくする",
+    "Copilot Chatの検索精度とヒット率が向上する"
+   ],
+   "points": [
+    "WordやPowerPointに埋め込まれた画像内のテキストを検索できる",
+    "スキャンされた契約書、表、画像内の文字コンテンツが対象に含まれる",
+    "従来は検索が難しかったファイル内の視覚的コンテンツを見つけやすくする"
+   ],
+   "timeline": "プレビュー 2026年10月 → 一般提供 2026年12月予定",
+   "who": "Microsoft 365 CopilotおよびCopilot Chatを利用する全社員",
+   "license": "Microsoft 365 Copilot / Microsoft 365 Copilot Chat（無償版含む）",
+   "impact": {
+    "level": "中",
+    "reason": "全社員がWordやPowerPointを日常的に使い、社内文書の検索効率が全般的に向上するため。",
+    "paid": "有償版Copilotの利用者は、作業ファイル内の画像データも含めてより精度の高い検索や質問ができるようになります。",
+    "free": "無償版Copilot Chatの利用者も、対応するファイルの検索において画像内の文字を活用できるようになります。"
+   },
+   "admin_action": "",
+   "user_action": "画像やスキャンデータを含むWord・PowerPointファイルでも、Copilot Chatから中の文字を検索できることを知っておく。",
+   "action": "画像やスキャンデータを含むWord・PowerPointファイルでも、Copilot Chatから中の文字を検索できることを知っておく。",
+   "caution": "",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-13T14:58:11.474593+00:00"
  },
  {
   "kind": "copilot",
@@ -7599,43 +7606,48 @@
   },
   "version": "36e8ee8f83412f27",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "新機能",
-   "headline": "Sales agentで推奨されるリード等の対応が可能に",
-   "overview": "Sales agentが優先順位付けしたリードや商談の推奨アクションを確認し、同じ画面から直接実行できるようになります。複数のエージェントを個別に監視する必要がなくなるため、営業担当者の業務効率化に重要な機能です。初期リリースでは、見込み客へのアプローチと商談リスクに関するアクションに焦点を当てています。",
+   "headline": "Sales agentで推奨アクションの確認と実行が可能に",
+   "overview": "Sales agent上で、優先順位付けされたリードや商談の推奨アクションを確認し、そのまま実行できるようになります。個別のエージェントを監視する必要がなくなるため、営業担当者の作業効率向上の観点で重要です。",
    "details": [
-    "優先順位付けされた単一のリストで対応が必要な内容を把握できます。",
-    "推奨アクションの詳細やビジネス上の背景を確認できます。",
-    "Sales qualification agentからのリード発信に対応します。",
-    "Sales opportunity agentからの商談リスク対応に対応します。",
-    "推奨アクションはデフォルトで有効になります。"
+    "Sales qualification agentからのリードへの働きかけや、Sales opportunity agentからの商談リスクに対応します",
+    "優先順位付けされた単一のリストから、対応が必要な項目をひと目で確認できます",
+    "推奨される次のステップやビジネス上の背景をその場で確認し、そのまま実行に移せます",
+    "推奨アクション機能はデフォルトでオンの状態で提供されます"
    ],
    "points": [
-    "優先順位付けされた単一のリストで対応が必要な内容を把握できます。",
-    "推奨アクションの詳細やビジネス上の背景を確認できます。",
-    "Sales qualification agentからのリード発信に対応します。"
+    "Sales qualification agentからのリードへの働きかけや、Sales opportunity agentからの商談リスクに対応します",
+    "優先順位付けされた単一のリストから、対応が必要な項目をひと目で確認できます",
+    "推奨される次のステップやビジネス上の背景をその場で確認し、そのまま実行に移せます"
    ],
    "timeline": "一般提供 2026年11月予定",
-   "who": "営業部門の担当者",
-   "license": "Sales agent",
+   "who": "営業部門、Dynamics 365の利用者",
+   "license": "Microsoft 365 Copilot",
    "impact": {
-    "level": "なし",
-    "reason": "当社ではDynamics 365などの営業向け機能を利用していないため、影響はありません。"
+    "level": "中",
+    "reason": "Dynamics 365やSales agentを利用している一部の営業部門に直接的なメリットがあります。",
+    "paid": "有償版Copilotを利用している営業担当者は、Sales agent上で推奨アクションを効率的に確認・実行できるようになります。",
+    "free": ""
    },
-   "admin_action": "",
-   "user_action": "",
-   "action": "",
-   "caution": "初期リリースにはカスタムエージェントなどは含まれません。",
+   "admin_action": "デフォルトでオンになるため、機能提供時の動作確認を行ってください。",
+   "user_action": "営業担当者は、Sales agentに表示される優先順位付きの推奨アクションを確認し、業務に活用してください。",
+   "action": "デフォルトでオンになるため、機能提供時の動作確認を行ってください。",
+   "caution": "追加のエージェントやカスタムエージェントは今回の初期リリースには含まれません。",
    "terms": [
     {
      "term": "Sales agent",
      "desc": "営業活動を支援するAIエージェント機能です。"
+    },
+    {
+     "term": "リード",
+     "desc": "将来的に顧客になる可能性のある見込み客のことです。"
     }
    ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115311+00:00"
+  "seen_at": "2026-12-13T14:58:11.474627+00:00"
  },
  {
   "kind": "copilot",
@@ -7708,27 +7720,29 @@
   },
   "version": "46cd3297eaa096c9",
   "summary": {
-   "v": 2,
+   "v": 3,
    "engine": "ai",
    "label": "お知らせ",
-   "headline": "企業におけるAIの利活用に関する新調査レポート公開",
-   "overview": "200社以上の企業を対象にした新しい調査を通じて、共有知識が企業のAIエージェントの連携や業務改善にどのように役立つかを解説するブログ記事です。AIを活用して企業の運用の強みを作るためのヒントが紹介されています。本文には具体的な製品の機能変更や技術的仕様の記載はありません。",
+   "headline": "AI活用による企業の優位性に関する調査レポート公開",
+   "overview": "200社以上の企業を対象にした調査から、共有知識を活用してAIエージェントを連携させ、業務の教訓を組織の強みに変える方法についての新しい研究結果が公開されました。AI活用のベストプラクティスを知るための読み物コンテンツです。",
    "details": [
-    "200社以上の企業を対象とした調査結果に基づいています。",
-    "共有知識がエージェントの連携に果たす役割を解説しています。",
-    "業務から得た教訓を運用の強みに変える方法に焦点を当てています。"
+    "200社以上の企業調査に基づいたAI活用に関する新しい研究レポートです",
+    "共有知識がどのように企業のAIエージェントの連携を助けるかを解説しています",
+    "日々の業務から得た教訓を企業の競争優位に変えるアプローチを紹介しています"
    ],
    "points": [
-    "200社以上の企業を対象とした調査結果に基づいています。",
-    "共有知識がエージェントの連携に果たす役割を解説しています。",
-    "業務から得た教訓を運用の強みに変える方法に焦点を当てています。"
+    "200社以上の企業調査に基づいたAI活用に関する新しい研究レポートです",
+    "共有知識がどのように企業のAIエージェントの連携を助けるかを解説しています",
+    "日々の業務から得た教訓を企業の競争優位に変えるアプローチを紹介しています"
    ],
-   "timeline": "提供済み",
-   "who": "AI活用に関心のある経営層やIT担当者",
+   "timeline": "公開済み",
+   "who": "全社員、AI活用を検討する管理者",
    "license": "",
    "impact": {
-    "level": "低",
-    "reason": "製品の機能変更や設定作業を伴うものではなく、社内への直接的な影響はありません。"
+    "level": "なし",
+    "reason": "製品の機能変更や仕様変更を伴うものではなく、ブログ記事の公開のため社内への影響はありません。",
+    "paid": "",
+    "free": ""
    },
    "admin_action": "",
    "user_action": "",
@@ -7737,7 +7751,7 @@
    "terms": []
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.115333+00:00"
+  "seen_at": "2026-12-13T14:58:11.474656+00:00"
  },
  {
   "kind": "copilot",
