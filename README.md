@@ -48,7 +48,7 @@ python ms_watch.py --loop 15       # 15 分ごとに常駐して実行
 ### GitHub Actions（おすすめ）
 
 1. このフォルダを GitHub リポジトリ（Public）に push します。
-2. **Settings → Pages → Build and deployment → Source を「GitHub Actions」** にします（最初の1回だけ）。
+2. **Settings → Pages** で Source を「Deploy from a branch」、Branch を **`main` / `/docs`** にして Save します（最初の1回だけ）。
 3. Settings → Secrets and variables → Actions に、上の環境変数を Secret として登録します（通知が要らなければ省略可）。
 4. Actions タブで「MS Watch」を手動実行（Run workflow）します。以降は 15 分ごとに自動で更新されます。
 5. サイトは `https://<ユーザー名>.github.io/<リポジトリ名>/` で見られます。通知内のリンクもこの URL になります。

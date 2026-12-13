@@ -153,7 +153,9 @@ def fetch_rss(feed_cfg: dict, kind: str) -> list[Item]:
         body = strip_html(e.get("summary", "") or e.get("description", ""))
         tags = [t.get("term", "") for t in e.get("tags", []) if t.get("term")]
         if keywords:
-            hay = " ".join([title, body, " ".join(tags)]).lower()
+            fields = feed_cfg.get("match_in", ["title", "body", "tags"])
+            parts = {"title": title, "body": body, "tags": " ".join(tags)}
+            hay = " ".join(parts[f] for f in fields if f in parts).lower()
             if not any(k in hay for k in keywords):
                 continue
         dt = struct_to_dt(e.get("updated_parsed") or e.get("published_parsed"))

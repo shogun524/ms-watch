@@ -4,13 +4,9 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # 15分ごと（UTC）
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: ms-watch
@@ -20,9 +16,6 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -60,11 +53,3 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
-
-      # まとめページを GitHub Pages に公開
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - id: deploy
-        uses: actions/deploy-pages@v4
