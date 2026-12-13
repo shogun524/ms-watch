@@ -476,6 +476,9 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
                 break
             except requests.HTTPError as ex:
                 code = ex.response.status_code if ex.response is not None else 0
+                if code in (500, 502, 503, 504) and attempt < 2:
+                    time.sleep(15 * (attempt + 1))
+                    continue
                 if code == 429:
                     wait = int(float(ex.response.headers.get("retry-after", "30")))
                     if wait > 90:
@@ -727,6 +730,7 @@ a{color:var(--blu)}.orig{font-size:.8rem;color:var(--sub);margin-top:4px}
 <script>
 const DATA=__DATA__;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PH={"In development":"開発中","Rolling out":"展開中","Launched":"提供済み","Preview":"プレビュー","General Availability":"一般提供","Cancelled":"中止"};
 const jst=iso=>{if(!iso)return"";const d=new Date(iso);return d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})};
 let filter="all";
 function render(){
@@ -742,7 +746,7 @@ function render(){
   el.innerHTML=rows.map(d=>{
     const s=d.summary||{},m=d.meta||{},inc=d.kind==="incident";
     const b=inc?(m.resolved?'<span class="badge g">復旧/解決</span>':'<span class="badge r">発生中</span>'):'<span class="badge b">Copilot</span>';
-    const extra=[...new Set([s.label,m.service,m.status,m.classification,m.phase].filter(Boolean))].map(x=>`<span class="badge">${esc(x)}</span>`).join("");
+    const extra=[...new Set([s.label,m.service,m.status,m.classification,PH[m.phase]||m.phase].filter(Boolean))].map(x=>`<span class="badge">${esc(x)}</span>`).join("");
     const pts=(s.points||[]).map(p=>`<li>${esc(p)}</li>`).join("");
     return `<article class="card ${inc?"inc":""} ${m.resolved?"res":""}">
       <div class="top">${b}${extra}<span>${esc(d.source)}</span><span>${jst(d.published)}</span>${s.engine==="ai"?'<span title="AI要約">🤖</span>':""}</div>
