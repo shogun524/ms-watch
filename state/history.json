@@ -5586,70 +5586,6 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:573698",
-  "title": "Outlook: Copilot Chat available in shared and delegate mailboxes",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573698",
-  "published": "2026-11-26T00:16:54+00:00",
-  "raw_text": "Shared mailbox users and delegates with read and manage (full access) and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in classic Outlook, when added as a resource .\nGA date: November CY2026",
-  "meta": {
-   "tags": [
-    "Rolling out",
-    "General Availability",
-    "Worldwide (Standard Multi-Tenant)",
-    "GCC",
-    "GCC High",
-    "DoD",
-    "Outlook",
-    "Desktop"
-   ],
-   "phase": "Rolling out"
-  },
-  "version": "09f16b195eea55ad",
-  "summary": {
-   "v": 2,
-   "engine": "ai",
-   "label": "新機能",
-   "headline": "Outlookの共有・代理メールボックスでCopilot Chatが利用可能に",
-   "overview": "従来のOutlookにおいて、共有メールボックスや代理メールボックスを利用しているユーザーが、直接Copilot Chatにアクセスできるようになりました。読み取りや管理の権限を持つユーザーが対象となり、日々のメール業務の効率化につながります。従来のOutlookアプリで利用可能です。",
-   "details": [
-    "共有メールボックスや代理メールボックスから直接Copilot Chatにアクセスできるようになります。",
-    "読み取りや管理（フルアクセス）、またはメールフォルダーレベルの権限を持つユーザーが対象です。",
-    "従来のOutlookアプリ（Desktop）での利用となります。",
-    "2026年11月に一般提供が開始されました。"
-   ],
-   "points": [
-    "共有メールボックスや代理メールボックスから直接Copilot Chatにアクセスできるようになります。",
-    "読み取りや管理（フルアクセス）、またはメールフォルダーレベルの権限を持つユーザーが対象です。",
-    "従来のOutlookアプリ（Desktop）での利用となります。"
-   ],
-   "timeline": "一般提供 2026年11月",
-   "who": "共有メールボックスや代理メールボックスを使用する利用者",
-   "license": "本文に記載なし",
-   "impact": {
-    "level": "中",
-    "reason": "社内で共有メールボックスや代理メールボックスを使用している部署の業務効率化に影響するため。"
-   },
-   "admin_action": "",
-   "user_action": "共有メールボックス等の画面でCopilot Chatが利用可能になっているか確認し、必要に応じて活用してください。",
-   "action": "共有メールボックス等の画面でCopilot Chatが利用可能になっているか確認し、必要に応じて活用してください。",
-   "caution": "",
-   "terms": [
-    {
-     "term": "共有メールボックス",
-     "desc": "複数のユーザーでメールの送受信を共同で行うための専用メールボックス"
-    },
-    {
-     "term": "代理メールボックス",
-     "desc": "他のユーザーの代わりにメールの送受信や管理を行うための権限が与えられたメールボックス"
-    }
-   ]
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:58:11.474327+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:557673",
   "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document by default in Word",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=557673",
@@ -5764,6 +5700,67 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:58:11.474420+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:573698",
+  "title": "Outlook: Copilot Chat available in shared and delegate mailboxes",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573698",
+  "published": "2026-11-26T00:16:54+00:00",
+  "raw_text": "Shared mailbox users and delegates with read and manage (full access) and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in classic Outlook, when added as a resource .\nGA date: November CY2026",
+  "meta": {
+   "tags": [
+    "Rolling out",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "GCC",
+    "GCC High",
+    "DoD",
+    "Outlook",
+    "Desktop"
+   ],
+   "phase": "Rolling out"
+  },
+  "version": "09f16b195eea55ad",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "共有メールボックスや代理メールボックスでCopilot Chatが利用可能に",
+   "overview": "従来のOutlookで、共有メールボックスや代理メールボックス（フルアクセス権やメールフォルダー権限を持つユーザー）から直接Copilot Chatにアクセスできるようになります。これにより、複数人で管理するメールボックスでもAIを活用した業務効率化が可能になります。",
+   "details": [
+    "従来のOutlookで共有メールボックス等からのCopilot Chatアクセスに対応します。",
+    "対象は、読み取りや管理（フルアクセス）、メールフォルダーレベルの権限を持つユーザーです。",
+    "リソースとして追加されている共有メールボックス等で利用できます。"
+   ],
+   "points": [
+    "従来のOutlookで共有メールボックス等からのCopilot Chatアクセスに対応します。",
+    "対象は、読み取りや管理（フルアクセス）、メールフォルダーレベルの権限を持つユーザーです。",
+    "リソースとして追加されている共有メールボックス等で利用できます。"
+   ],
+   "timeline": "一般提供 2026年11月",
+   "who": "共有メールボックスや代理メールボックスを利用している従業員",
+   "license": "Microsoft 365 Copilot ライセンス",
+   "impact": {
+    "level": "中",
+    "reason": "一部の部署で共有メールボックスを活用した業務効率化が進むため。",
+    "paid": "共有メールボックス等の環境でもCopilot Chatが使えるようになり、業務の幅が広がります。",
+    "free": "無償版Copilot Chatのみの社員は対象外となります。"
+   },
+   "admin_action": "特になし。必要に応じて利用者に周知を行ってください。",
+   "user_action": "共有メールボックス等を利用している場合は、Outlook上からのCopilot Chatの活用をご検討ください。",
+   "action": "特になし。必要に応じて利用者に周知を行ってください。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "共有メールボックス",
+     "desc": "複数人でメールの送受信や閲覧を共有して使用するためのメールボックス。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-13T14:59:02.406638+00:00"
  },
  {
   "kind": "copilot",
@@ -7268,7 +7265,7 @@
    "engine": "rule"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:20:08.564816+00:00"
+  "seen_at": "2026-12-13T14:59:02.406676+00:00"
  },
  {
   "kind": "copilot",
@@ -7413,7 +7410,7 @@
    "engine": "rule"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:20:08.564869+00:00"
+  "seen_at": "2026-12-13T14:59:02.406697+00:00"
  },
  {
   "kind": "copilot",
@@ -7674,7 +7671,7 @@
    "engine": "rule"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:20:08.564962+00:00"
+  "seen_at": "2026-12-13T14:59:02.406716+00:00"
  },
  {
   "kind": "copilot",
@@ -7694,18 +7691,38 @@
   },
   "version": "f14373ed3a92a5e8",
   "summary": {
-   "headline": "Microsoft Copilot for finance: Purpose-built for the way fi…",
-   "points": [
-    "Discover Microsoft Copilot for finance, purpose-built skills for accounting, capital markets, and broader finance work.",
-    "The post Microsoft Copilot for finance: Purpose-built for the way finance teams work appeared first on Microsoft Copilo…"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "財務部門向けに特化したMicrosoft Copilotが登場",
+   "overview": "会計や資本市場などの専門的な財務業務に合わせて設計された、新しいCopilot機能です。財務チームの働き方に特化しており、業務効率化や専門的な作業のサポートを実現します。自社の財務・経理部門における業務変革の可能性を検討する上で重要となります。",
+   "details": [
+    "会計や資本市場、および幅広い財務業務向けの特化型スキルを搭載しています。",
+    "財務チームの実際の働き方に合わせて一から設計されています。",
+    "専門的な分析や日常の財務業務をAIがサポートします。"
    ],
-   "who": "",
+   "points": [
+    "会計や資本市場、および幅広い財務業務向けの特化型スキルを搭載しています。",
+    "財務チームの実際の働き方に合わせて一から設計されています。",
+    "専門的な分析や日常の財務業務をAIがサポートします。"
+   ],
+   "timeline": "",
+   "who": "財務部門、経理部門の社員",
+   "license": "Microsoft Copilot関連のライセンス（詳細は本文に記載なし）",
+   "impact": {
+    "level": "中",
+    "reason": "製造業グループの財務・経理部門という特定の一部部署に直接的な影響を与えるため。",
+    "paid": "財務・経理部門で有償版を利用している場合、業務特化型の高度なサポートを受けられる可能性がある。",
+    "free": "無償版を利用している社員への直接的な影響はない。"
+   },
+   "admin_action": "",
+   "user_action": "",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "caution": "",
+   "terms": []
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:20:08.564979+00:00"
+  "seen_at": "2026-12-13T14:59:02.406740+00:00"
  },
  {
   "kind": "copilot",
@@ -7766,18 +7783,37 @@
   },
   "version": "840c55d43b04d090",
   "summary": {
-   "headline": "Introducing Microsoft Copilot for legal",
-   "points": [
-    "In legal work, the answer rarely sits neatly in one place.",
-    "It may depend on precedent, organizational standards, or a regulatory consideration that changes the whole analysis.",
-    "The post Introducing Microsoft Copilot for legal appeared first on Microsoft Copilot Blog ."
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "法務部門向けに特化したMicrosoft Copilotを発表",
+   "overview": "複雑な法務業務向けに設計された新しいMicrosoft Copilotです。法的文書の分析において、過去の判例や組織の標準、規制要件などを考慮した高度な調査をサポートします。法務に関連する業務の効率化と正確性向上に寄与します。",
+   "details": [
+    "法務特有の複雑な調査や分析作業をサポートします。",
+    "過去の判例、組織の標準ルール、規制要件などを横断的に考慮します。",
+    "散在しがちな情報を整理し、適切な回答や分析を導き出す手助けをします。"
    ],
-   "who": "",
+   "points": [
+    "法務特有の複雑な調査や分析作業をサポートします。",
+    "過去の判例、組織の標準ルール、規制要件などを横断的に考慮します。",
+    "散在しがちな情報を整理し、適切な回答や分析を導き出す手助けをします。"
+   ],
+   "timeline": "",
+   "who": "法務部門の社員",
+   "license": "Microsoft Copilot関連のライセンス（詳細は本文に記載なし）",
+   "impact": {
+    "level": "低",
+    "reason": "対象が法務部門という一部の部署に限定されるため。",
+    "paid": "法務部門で有償版を利用している場合、業務特化型の機能を利用できる可能性がある。",
+    "free": "無償版を利用している社員への直接的な影響はない。"
+   },
+   "admin_action": "",
+   "user_action": "",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "caution": "",
+   "terms": []
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:20:08.565012+00:00"
+  "seen_at": "2026-12-13T14:59:02.406760+00:00"
  }
 ]
