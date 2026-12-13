@@ -365,34 +365,47 @@ SUMMARY_PROMPT = """あなたはMicrosoft製品のニュースを、ITに詳し�
 
 
 def _ai_provider(cfg: dict) -> tuple[str, str] | None:
-    """使えるAIを (provider, token) で返す。優先: 設定 > GitHub Models > Anthropic"""
+    """使えるAIを (provider, key) で返す。優先: 設定 > Gemini(無料枠) > Anthropic"""
     pref = cfg.get("provider", "auto")
-    gh, an = env("GITHUB_TOKEN"), env("ANTHROPIC_API_KEY")
-    if pref in ("auto", "github") and gh:
-        return "github", gh
+    gm, an = env("GEMINI_API_KEY"), env("ANTHROPIC_API_KEY")
+    if pref in ("auto", "gemini") and gm:
+        return "gemini", gm
     if pref in ("auto", "anthropic") and an:
         return "anthropic", an
     return None
 
 
-def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
-    if provider == "github":
+_gemini_model_ok: dict[str, str] = {}
+
+
+def _call_gemini(key: str, prompt: str, cfg: dict) -> str:
+    models = [_gemini_model_ok["m"]] if "m" in _gemini_model_ok else cfg.get(
+        "gemini_models", ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"])
+    last = None
+    for model in models:
         r = requests.post(
-            "https://models.github.ai/inference/chat/completions",
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                     "Accept": "application/vnd.github+json"},
-            json={"model": cfg.get("github_model", "openai/gpt-4.1-mini"),
-                  "messages": [{"role": "user", "content": prompt}], "temperature": 0.2,
-                  "response_format": {"type": "json_object"}},
-            timeout=120,
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+            json={"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                  "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}},
+            timeout=180,
         )
+        if r.status_code == 404:          # モデル名が無い → 次の候補へ
+            last = r
+            continue
         if r.status_code >= 400:
-            log(f"GitHub Models エラー {r.status_code}: {r.text[:300]}")
+            log(f"Gemini エラー {r.status_code}: {r.text[:300]}")
         r.raise_for_status()
-        try:
-            return r.json()["choices"][0]["message"]["content"] or ""
-        except ValueError:
-            raise RuntimeError(f"応答がJSONではありません: {r.status_code} {r.text[:300]!r}")
+        _gemini_model_ok["m"] = model
+        data = r.json()
+        parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    raise RuntimeError(f"使えるGeminiモデルが見つかりません: {last.text[:200] if last is not None else ''}")
+
+
+def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
+    if provider == "gemini":
+        return _call_gemini(token, prompt, cfg)
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={"x-api-key": token, "anthropic-version": "2023-06-01", "content-type": "application/json"},
@@ -464,8 +477,8 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
             except requests.HTTPError as ex:
                 code = ex.response.status_code if ex.response is not None else 0
                 if code == 429:
-                    wait = int(ex.response.headers.get("retry-after", "60"))
-                    if wait > 120:
+                    wait = int(float(ex.response.headers.get("retry-after", "30")))
+                    if wait > 90:
                         log(f"AI要約の利用上限に達しました（残りは次回以降に要約）")
                         return out
                     time.sleep(wait)

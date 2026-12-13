@@ -57,14 +57,17 @@ graph:
     keywords: [copilot]
 
 # ---------------- 要約（日本語） ----------------
-#   GitHub Actions 上では GitHub Models（無料・キー登録不要）で日本語要約します
-#   ANTHROPIC_API_KEY を登録すれば Claude でも要約できます（provider: anthropic）
+#   GEMINI_API_KEY（Google AI Studio の無料キー）があれば Gemini で日本語要約
+#   ANTHROPIC_API_KEY があれば Claude でも可。どちらも無い場合は英文から要点を抜き出すだけ
 summary:
-  provider: auto                 # auto / github / anthropic
-  github_model: openai/gpt-4.1-mini
+  provider: auto                 # auto / gemini / anthropic
+  gemini_models:                 # 上から順に使えるものを使う
+    - gemini-flash-lite-latest
+    - gemini-flash-latest
+    - gemini-2.5-flash-lite
   anthropic_model: claude-haiku-5-5
-  batch_size: 8                  # 1回のAI呼び出しでまとめて要約する件数
-  request_interval_sec: 5        # 呼び出し間隔（無料枠の回数制限対策）
+  batch_size: 10                 # 1回のAI呼び出しでまとめて要約する件数
+  request_interval_sec: 13       # 呼び出し間隔（無料枠の 1分あたり回数制限対策）
   max_ai_per_run: 200            # 1回の実行で要約する最大件数
 
 # ---------------- 通知 ----------------
