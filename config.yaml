@@ -56,6 +56,14 @@ graph:
     lookback_days: 14
     keywords: [copilot]
 
+# ---------------- 自社の環境（AIが「自社への影響度」を判断するのに使う） ----------------
+#   自社に合わせて書き換えてください。詳しいほど影響度の判定が正確になります
+company_profile: |
+  - 日本の企業。社員は Microsoft 365（Teams, Outlook, Word, Excel, PowerPoint, SharePoint, OneDrive）を日常的に使う
+  - Copilot は「Microsoft 365 Copilot Chat（無料で使える Basic 版）」を組織アカウントで利用
+  - 有料の Microsoft 365 Copilot ライセンスは（導入していれば書き換え）未導入
+  - Dynamics 365 / Power Platform / Viva / Purview などの利用状況は（わかれば追記）
+
 # ---------------- 要約（日本語） ----------------
 #   GEMINI_API_KEY（Google AI Studio の無料キー）があれば Gemini で日本語要約
 #   ANTHROPIC_API_KEY があれば Claude でも可。どちらも無い場合は英文から要点を抜き出すだけ
@@ -66,9 +74,9 @@ summary:
     - gemini-flash-latest
     - gemini-2.5-flash-lite
   anthropic_model: claude-haiku-5-5
-  batch_size: 10                 # 1回のAI呼び出しでまとめて要約する件数
-  request_interval_sec: 13       # 呼び出し間隔（無料枠の 1分あたり回数制限対策）
-  max_ai_per_run: 200            # 1回の実行で要約する最大件数
+  batch_size: 4                  # 1回のAI呼び出しでまとめて解説する件数
+  request_interval_sec: 8        # 呼び出し間隔（無料枠の 1分あたり回数制限対策）
+  max_ai_per_run: 80             # 1回の実行で解説する最大件数（残りは次回）
 
 # ---------------- 通知 ----------------
 #   通知先は環境変数で指定（設定したものすべてに送信）

@@ -150,7 +150,8 @@ def fetch_rss(feed_cfg: dict, kind: str) -> list[Item]:
     items: list[Item] = []
     for e in parsed.entries:
         title = strip_html(e.get("title", "")).strip()
-        body = strip_html(e.get("summary", "") or e.get("description", ""))
+        full = max((c.get("value", "") for c in e.get("content", []) or []), key=len, default="")
+        body = strip_html(full if len(full) > len(e.get("summary", "") or "") else (e.get("summary", "") or e.get("description", "")))
         tags = [t.get("term", "") for t in e.get("tags", []) if t.get("term")]
         if keywords:
             fields = feed_cfg.get("match_in", ["title", "body", "tags"])
@@ -343,25 +344,74 @@ STATUS_JA = {
 # ---------------------------------------------------------------------------
 # 要約
 # ---------------------------------------------------------------------------
-SUMMARY_PROMPT = """あなたはMicrosoft製品のニュースを、ITに詳しくない日本人にもわかるように伝える編集者です。
-以下の記事それぞれについて、日本語で要約してください。
+SUMMARY_VERSION = 2
 
-ルール:
-- すべて自然な日本語で書く（製品名・機能名は英語のままでよい。例: Teams, Copilot Chat）
-- 専門用語は避け、使う場合はかっこで短く補足する
-- 本文に書かれていないことは推測で書かない
-- headline: 何が起きた/何ができるようになったかを30文字以内で
-- points: 要点を最大3つ、それぞれ60文字以内。「何ができるか」「いつから/状況」「注意点」を優先
-- who: 影響を受ける人・対象（例: Copilotライセンスを持つ人、Teams利用者全員）
-- action: 利用者がやるべきこと。特に無ければ空文字
-- label: 次のどれか1つ … 新機能 / 機能改善 / 仕様変更 / 提供終了 / プレビュー / 障害 / 復旧 / お知らせ
+SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を、社内向けに解説する日本人のIT担当者です。
+読者は、この解説だけを読めば原文を見なくても内容をすべて理解でき、自社への影響を判断できる必要があります。
+以下の記事それぞれを、日本語で詳しく、わかりやすく解説してください。
 
-出力は次の形式のJSONオブジェクトだけ（説明文やコードブロック記号は不要）:
-{{"items": [{{"id": "記事のid", "headline": "...", "points": ["..."], "who": "...", "action": "...", "label": "..."}}]}}
+# 自社の環境（影響度の判断に使う）
+{company}
 
-記事:
+# 書き方のルール
+- 自然な日本語で書く。製品名・機能名は英語のままでよい（例: Teams, Copilot Chat）
+- 専門用語は避ける。使う場合は terms で解説する
+- 本文に書かれていないことは書かない。わからない項目は空文字にする（推測で埋めない）
+- 日付は「2027年1月」のように日本語で書く
+
+# 各項目
+- label: 新機能 / 機能改善 / 仕様変更 / 提供終了 / 計画中止 / プレビュー / 障害 / 復旧 / お知らせ のどれか1つ
+- headline: 何が起きた・何ができるようになるかを35文字以内で
+- overview: これは何で、何が変わり、なぜ重要かを2〜4文で（ここだけ読めば全体像がわかるように）
+- details: 具体的な内容・できること・使い方・変更点を3〜6個（各80文字以内）
+- timeline: 提供時期・状況（例:「プレビュー 2026年12月 → 一般提供 2027年1月予定」。障害なら発生時刻と現状）
+- who: 影響を受ける人・部署
+- license: 使うのに必要なライセンスや前提条件（本文にあれば）
+- impact: 自社への影響度 {{"level": "高|中|低|なし", "reason": "自社の環境に照らした理由を1〜2文"}}
+    高 = 多くの社員の日常業務・セキュリティ・コストに直接影響する、または管理者の対応が必要
+    中 = 一部の部署・利用者に影響する、知っておくと役立つ
+    低 = 影響は小さい（管理者向けの細かい変更、まだ先の予定など）
+    なし = 自社で使っていない製品・ライセンスだけが対象
+- admin_action: IT管理者がやるべきこと（無ければ空文字）
+- user_action: 一般社員がやるべきこと・知っておくべきこと（無ければ空文字）
+- caution: 注意点・制約・リスク（対象地域、オフにできるか、データの扱いなど。無ければ空文字）
+- terms: 難しい用語の解説 0〜3個 [{{"term": "...", "desc": "40文字以内"}}]
+
+# 出力
+次の形式のJSONオブジェクトだけを出力（説明文やコードブロック記号は不要）:
+{{"items": [{{"id": "記事のid", "label": "", "headline": "", "overview": "", "details": [], "timeline": "", "who": "", "license": "", "impact": {{"level": "", "reason": ""}}, "admin_action": "", "user_action": "", "caution": "", "terms": []}}]}}
+
+# 記事
 {articles}
 """
+
+
+def _normalize_summary(d: dict, it: "Item") -> dict:
+    imp = d.get("impact") or {}
+    if isinstance(imp, str):
+        imp = {"level": imp, "reason": ""}
+    level = str(imp.get("level", "")).strip()
+    if level not in ("高", "中", "低", "なし"):
+        level = ""
+    details = [str(x) for x in d.get("details", []) if str(x).strip()][:6]
+    terms = [t for t in d.get("terms", []) if isinstance(t, dict) and t.get("term")][:3]
+    return {
+        "v": SUMMARY_VERSION, "engine": "ai",
+        "label": str(d.get("label", "")).strip(),
+        "headline": str(d.get("headline", "")).strip() or it.title,
+        "overview": str(d.get("overview", "")).strip(),
+        "details": details,
+        "points": details[:3],
+        "timeline": str(d.get("timeline", "")).strip(),
+        "who": str(d.get("who", "")).strip(),
+        "license": str(d.get("license", "")).strip(),
+        "impact": {"level": level, "reason": str(imp.get("reason", "")).strip()},
+        "admin_action": str(d.get("admin_action", "")).strip(),
+        "user_action": str(d.get("user_action", "")).strip(),
+        "action": str(d.get("admin_action") or d.get("user_action") or "").strip(),
+        "caution": str(d.get("caution", "")).strip(),
+        "terms": [{"term": str(t["term"]), "desc": str(t.get("desc", ""))} for t in terms],
+    }
 
 
 def _ai_provider(cfg: dict) -> tuple[str, str] | None:
@@ -387,7 +437,8 @@ def _call_gemini(key: str, prompt: str, cfg: dict) -> str:
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             headers={"x-goog-api-key": key, "Content-Type": "application/json"},
             json={"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                  "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}},
+                  "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json",
+                                       "maxOutputTokens": 16000}},
             timeout=180,
         )
         if r.status_code == 404:          # モデル名が無い → 次の候補へ
@@ -409,7 +460,7 @@ def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={"x-api-key": token, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": cfg.get("anthropic_model", "claude-haiku-5-5"), "max_tokens": 4000,
+        json={"model": cfg.get("anthropic_model", "claude-haiku-5-5"), "max_tokens": 12000,
               "messages": [{"role": "user", "content": prompt}]},
         timeout=120,
     )
@@ -441,6 +492,7 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
     provider, token = prov
     batch_size = cfg.get("batch_size", 8)
     interval = cfg.get("request_interval_sec", 5)
+    company = (cfg.get("company_profile") or "（未設定。一般的な日本企業として判断）").strip()
     out: dict[str, dict] = {}
     fails = 0
     for i in range(0, len(items), batch_size):
@@ -453,8 +505,8 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
             kind_ja = "障害情報" if it.kind == "incident" else "Copilot関連の新機能・変更情報"
             meta = {k: v for k, v in it.meta.items() if v and k not in ("last_modified",)}
             arts.append(f"--- id: {n}\n種類: {kind_ja}\nタイトル: {it.title}\n付帯情報: "
-                        f"{json.dumps(meta, ensure_ascii=False)}\n本文: {truncate(it.raw_text, 2500)}")
-        prompt = SUMMARY_PROMPT.format(articles="\n\n".join(arts))
+                        f"{json.dumps(meta, ensure_ascii=False)}\n本文: {truncate(it.raw_text, 5000)}")
+        prompt = SUMMARY_PROMPT.format(company=company, articles="\n\n".join(arts))
         for attempt in range(3):
             try:
                 text = _call_llm(provider, token, prompt, cfg)
@@ -464,14 +516,7 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
                         it = chunk[int(str(d.get("id")).strip())]
                     except (ValueError, IndexError):
                         continue
-                    out[it.uid] = {
-                        "headline": str(d.get("headline", "")).strip() or it.title,
-                        "points": [str(p) for p in d.get("points", [])][:3],
-                        "who": str(d.get("who", "")),
-                        "action": str(d.get("action", "")),
-                        "label": str(d.get("label", "")),
-                        "engine": "ai",
-                    }
+                    out[it.uid] = _normalize_summary(d, it)
                 fails = 0
                 break
             except requests.HTTPError as ex:
@@ -567,24 +612,42 @@ def item_label(item: Item) -> str:
     return "🔄 Copilot 更新" if item.is_update else "✨ Copilot 新機能"
 
 
+IMPACT_MARK = {"高": "🔴", "中": "🟡", "低": "⚪", "なし": "⚪"}
+
+
 def item_text(item: Item, with_link: bool = True) -> str:
     s = item.summary
-    lines = [(f"【{s['label']}】" if s.get("label") else "") + (s.get("headline") or item.title)]
-    meta_bits = [item.meta.get(k) for k in ("service", "status", "classification", "phase") if item.meta.get(k)]
+    L: list[str] = []
+    head = (f"【{s['label']}】" if s.get("label") else "") + (s.get("headline") or item.title)
+    L.append(head)
+    imp = s.get("impact") or {}
+    if imp.get("level"):
+        L.append(f"{IMPACT_MARK.get(imp['level'], '')} 自社への影響: {imp['level']}" + (f" — {imp['reason']}" if imp.get("reason") else ""))
+    meta_bits = [item.meta.get(k) for k in ("service", "status", "classification") if item.meta.get(k)]
     if meta_bits:
-        lines.append("（" + " / ".join(map(str, meta_bits)) + "）")
-    for p in s.get("points", []):
-        lines.append(f"・{p}")
-    if s.get("who"):
-        lines.append(f"対象: {s['who']}")
-    if s.get("action"):
-        lines.append(f"対応: {s['action']}")
-    lines.append(f"出典: {item.source}  {fmt_jst(item.published)} JST")
-    if s.get("engine") == "ai":
-        lines.append(f"原題: {truncate(item.title, 100)}")
+        L.append("状況: " + " / ".join(map(str, meta_bits)))
+    if s.get("overview"):
+        L += ["", s["overview"]]
+    det = s.get("details") or s.get("points") or []
+    if det:
+        L += ["", "■ 内容"] + [f"・{x}" for x in det]
+    for key, name in (("timeline", "時期"), ("who", "対象"), ("license", "必要なライセンス")):
+        if s.get(key):
+            L.append(f"■ {name}: {s[key]}")
+    if s.get("admin_action"):
+        L.append(f"■ 管理者がやること: {s['admin_action']}")
+    if s.get("user_action"):
+        L.append(f"■ 社員がやること: {s['user_action']}")
+    if not s.get("admin_action") and not s.get("user_action") and s.get("action"):
+        L.append(f"■ 対応: {s['action']}")
+    if s.get("caution"):
+        L.append(f"■ 注意点: {s['caution']}")
+    if s.get("terms"):
+        L.append("■ 用語: " + " / ".join(f"{t['term']}＝{t.get('desc', '')}" for t in s["terms"]))
+    L += ["", f"出典: {item.source}（{fmt_jst(item.published)}）", f"原題: {truncate(item.title, 120)}"]
     if with_link and item.link:
-        lines.append(item.link)
-    return "\n".join(lines)
+        L.append(item.link)
+    return "\n".join(L)
 
 
 class Notifier:
@@ -600,7 +663,7 @@ class Notifier:
         headers = {}
         if env("NTFY_TOKEN"):
             headers["Authorization"] = f"Bearer {env('NTFY_TOKEN')}"
-        payload = {"topic": topic, "title": title, "message": truncate(body, 3800), "priority": priority, "tags": tags}
+        payload = {"topic": topic, "title": title, "message": truncate(body, 1300), "priority": priority, "tags": tags}
         if click:
             payload["click"] = click
         requests.post(server.rstrip("/"), json=payload, headers=headers, timeout=HTTP_TIMEOUT).raise_for_status()
@@ -669,8 +732,10 @@ class Notifier:
         items = sorted(items, key=lambda i: (i.kind != "incident", i.resolved, i.published))
         if len(items) <= max_individual:
             for it in items:
+                lv = (it.summary.get("impact") or {}).get("level")
                 level = "low" if it.resolved else ("critical" if it.kind == "incident" and not it.is_update else
-                                                     "high" if it.kind == "incident" else "info")
+                                                     "high" if it.kind == "incident" or lv == "高" else
+                                                     "low" if lv in ("低", "なし") else "info")
                 self.send(f"{item_label(it)}: {truncate(it.summary.get('headline') or it.title, 80)}",
                           item_text(it), link=it.link or page_url, level=level)
             return
@@ -683,7 +748,7 @@ class Notifier:
             lines += [f"{item_label(i)} {truncate(i.summary.get('headline') or i.title, 70)}" for i in inc[:15]]
         if cop:
             lines.append(f"■ Copilot 新機能・変更 {len(cop)}件")
-            lines += [f"・{truncate(i.summary.get('headline') or i.title, 70)}" for i in cop[:15]]
+            lines += [f"{IMPACT_MARK.get((i.summary.get('impact') or {}).get('level'), '・')} {truncate(i.summary.get('headline') or i.title, 70)}" for i in cop[:15]]
         if page_url:
             lines.append(f"\n一覧: {page_url}")
         active = any(not i.resolved for i in inc)
@@ -719,12 +784,22 @@ h2{font-size:1.02rem;margin:6px 0}ul{margin:4px 0 6px;padding-left:1.2em}li{marg
 .kv{font-size:.85rem;color:var(--sub)}.kv b{color:var(--ink);font-weight:600}
 a{color:var(--blu)}.orig{font-size:.8rem;color:var(--sub);margin-top:4px}
 .empty{color:var(--sub);text-align:center;padding:40px}
+.imp{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.88rem;background:var(--bg)}
+.imp b{white-space:nowrap}.imp.h{background:#fde7ea;color:#7a1023}.imp.m{background:#fff4d6;color:#6b4a00}
+@media (prefers-color-scheme:dark){.imp.h{background:#3b1820;color:#ffb3c0}.imp.m{background:#3a3117;color:#ffe08a}}
+.ov{margin:6px 0 4px}.sec{font-size:.8rem;font-weight:700;color:var(--sub);margin-top:8px}
+table.info{border-collapse:collapse;width:100%;font-size:.86rem;margin:6px 0}
+table.info th{text-align:left;white-space:nowrap;color:var(--sub);font-weight:600;padding:3px 10px 3px 0;vertical-align:top;width:7.5em}
+table.info td{padding:3px 0}
+.act{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:.88rem}
+.terms{font-size:.82rem;color:var(--sub);margin-top:6px}
 </style></head><body>
 <header><h1>Microsoft 障害 & Copilot 新機能ウォッチ</h1>
 <div class="upd">最終更新: __UPDATED__ JST</div>
 <div class="stats" id="stats"></div></header>
 <nav><button data-f="all" class="on">すべて</button><button data-f="active">🚨 発生中の障害</button>
 <button data-f="incident">障害履歴</button><button data-f="copilot">✨ Copilot</button>
+<button data-f="impact">🔴🟡 自社に影響あり</button>
 <input id="q" placeholder="キーワードで絞り込み（例: Teams, Word）"></nav>
 <main id="list"></main>
 <script>
@@ -739,6 +814,7 @@ function render(){
     if(filter==="active"&&!(d.kind==="incident"&&!d.meta.resolved))return false;
     if(filter==="incident"&&d.kind!=="incident")return false;
     if(filter==="copilot"&&d.kind!=="copilot")return false;
+    if(filter==="impact"&&!["高","中"].includes((d.summary.impact||{}).level))return false;
     if(q&&!JSON.stringify([d.title,d.summary,d.meta,d.source]).toLowerCase().includes(q))return false;
     return true});
   const el=document.getElementById("list");
@@ -747,19 +823,30 @@ function render(){
     const s=d.summary||{},m=d.meta||{},inc=d.kind==="incident";
     const b=inc?(m.resolved?'<span class="badge g">復旧/解決</span>':'<span class="badge r">発生中</span>'):'<span class="badge b">Copilot</span>';
     const extra=[...new Set([s.label,m.service,m.status,m.classification,PH[m.phase]||m.phase].filter(Boolean))].map(x=>`<span class="badge">${esc(x)}</span>`).join("");
-    const pts=(s.points||[]).map(p=>`<li>${esc(p)}</li>`).join("");
+    const det=(s.details&&s.details.length?s.details:(s.points||[])).map(p=>`<li>${esc(p)}</li>`).join("");
+    const imp=s.impact||{},lv=imp.level||"";
+    const impHtml=lv?`<div class="imp ${lv==="高"?"h":lv==="中"?"m":""}"><b>${{"高":"🔴","中":"🟡"}[lv]||"⚪"} 自社への影響: ${esc(lv)}</b><span>${esc(imp.reason||"")}</span></div>`:"";
+    const rows2=[["時期",s.timeline],["対象",s.who],["必要なライセンス",s.license]].filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("");
+    const acts=[["🛠 管理者がやること",s.admin_action],["👤 社員がやること",s.user_action]].filter(r=>r[1]);
+    if(!acts.length&&s.action)acts.push(["対応",s.action]);
+    const terms=(s.terms||[]).map(t=>`<b>${esc(t.term)}</b>: ${esc(t.desc)}`).join(" ／ ");
     return `<article class="card ${inc?"inc":""} ${m.resolved?"res":""}">
-      <div class="top">${b}${extra}<span>${esc(d.source)}</span><span>${jst(d.published)}</span>${s.engine==="ai"?'<span title="AI要約">🤖</span>':""}</div>
-      <h2>${esc(s.headline||d.title)}</h2>${pts?`<ul>${pts}</ul>`:""}
-      ${s.who?`<div class="kv"><b>対象:</b> ${esc(s.who)}</div>`:""}
-      ${s.action?`<div class="kv"><b>対応:</b> ${esc(s.action)}</div>`:""}
+      <div class="top">${b}${extra}<span>${esc(d.source)}</span><span>${jst(d.published)}</span></div>
+      <h2>${esc(s.headline||d.title)}</h2>
+      ${impHtml}
+      ${s.overview?`<p class="ov">${esc(s.overview)}</p>`:""}
+      ${det?`<div class="sec">内容</div><ul>${det}</ul>`:""}
+      ${rows2?`<table class="info">${rows2}</table>`:""}
+      ${acts.map(a=>`<div class="act"><b>${a[0]}:</b> ${esc(a[1])}</div>`).join("")}
+      ${s.caution?`<div class="act"><b>⚠ 注意点:</b> ${esc(s.caution)}</div>`:""}
+      ${terms?`<div class="terms">📖 ${terms}</div>`:""}
       <div class="orig">原題: ${esc(d.title)} ${d.link?`— <a href="${esc(d.link)}" target="_blank" rel="noopener">原文を開く</a>`:""}</div>
     </article>`}).join("");
 }
 const act=DATA.filter(d=>d.kind==="incident"&&!d.meta.resolved).length;
 const wk=Date.now()-7*864e5;
 const cop7=DATA.filter(d=>d.kind==="copilot"&&new Date(d.published)>wk).length;
-document.getElementById("stats").innerHTML=`<div class="stat"><b style="color:var(--red)">${act}</b>発生中の障害</div><div class="stat"><b style="color:var(--blu)">${cop7}</b>Copilot新着（7日）</div><div class="stat"><b>${DATA.length}</b>件 保存中</div>`;
+document.getElementById("stats").innerHTML=`<div class="stat"><b style="color:var(--red)">${act}</b>発生中の障害</div><div class="stat"><b style="color:var(--blu)">${cop7}</b>Copilot新着（7日）</div><div class="stat"><b style="color:var(--amb)">${DATA.filter(d=>["高","中"].includes((d.summary.impact||{}).level)).length}</b>自社に影響あり</div><div class="stat"><b>${DATA.length}</b>件 保存中</div>`;
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render()});
 document.getElementById("q").oninput=render;render();
 </script></body></html>
@@ -825,7 +912,7 @@ def run_once(cfg: dict, args) -> None:
         status = state.classify(it)
         if status == "same":
             # 以前ルールベース要約だった記事は、AIが使えるならやり直す
-            if prev.get(it.uid, {}).get("engine") == "ai" or not _ai_provider(scfg):
+            if prev.get(it.uid, {}).get("v") == SUMMARY_VERSION or not _ai_provider(scfg):
                 continue
             it.is_update = False
             it.meta["_resummarize"] = True
@@ -834,7 +921,10 @@ def run_once(cfg: dict, args) -> None:
         changed.append(it)
 
     # AI要約（上限件数まで。新しい記事を優先）
-    limit = scfg.get("max_ai_per_run", 200)
+    limit = scfg.get("max_ai_per_run", 80)
+    scfg = {**scfg, "company_profile": cfg.get("company_profile", "")}
+    # 新着・更新を優先し、古い要約の作り直しは後回し
+    changed.sort(key=lambda i: (bool(i.meta.get("_resummarize")), ), reverse=False)
     ai = summarize_batch(changed[:limit], scfg)
     to_notify: list[Item] = []
     for it in changed:
