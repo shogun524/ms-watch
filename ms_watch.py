@@ -486,7 +486,7 @@ def _parse_items(text: str) -> list[dict]:
     raise ValueError(f"AIの出力を解釈できません: {text[:300]!r}")
 
 
-def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
+def summarize_batch(items: list["Item"], cfg: dict, _retry_single: bool = True) -> dict[str, dict]:
     """複数記事をまとめて1回のAI呼び出しで要約する。戻り値: uid -> summary"""
     prov = _ai_provider(cfg)
     if not prov or not items:
@@ -535,6 +535,14 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
                     continue
                 log(f"AI要約に失敗: {ex}")
                 fails += 1
+                break
+            except ValueError as ex:
+                if _retry_single and len(chunk) > 1:
+                    log(f"AIの出力が途切れたため、{len(chunk)}件を1件ずつ要約し直します")
+                    out.update(summarize_batch(chunk, {**cfg, "batch_size": 1}, _retry_single=False))
+                else:
+                    log(f"AI要約に失敗: {str(ex)[:150]}")
+                    fails += 1
                 break
             except Exception as ex:  # noqa: BLE001
                 log(f"AI要約に失敗: {ex}")
