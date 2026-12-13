@@ -1,0 +1,792 @@
+#!/usr/bin/env python3
+"""
+MS Watch — Microsoft 障害情報 & Copilot 新機能ウォッチャー
+
+  * Microsoft の障害情報（Azure Status RSS / Microsoft 365 Service Health）を取得
+  * Copilot の新機能情報（Microsoft 365 Roadmap / 公式ブログ / メッセージセンター）を取得
+  * 日本語で要約（Claude API キーがあれば AI 要約、無ければルールベース要約）
+  * 新着・更新があれば ntfy / Teams / Discord / Slack に通知
+  * docs/index.html にまとめページ（GitHub Pages 用）を生成
+
+使い方:
+  python ms_watch.py                 # 1回実行
+  python ms_watch.py --loop 15       # 15分ごとに常駐実行
+  python ms_watch.py --dry-run       # 通知せずに内容だけ表示
+  python ms_watch.py --test-notify   # 通知先の疎通テスト
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+import feedparser
+import requests
+import yaml
+
+JST = timezone(timedelta(hours=9))
+BASE_DIR = Path(__file__).resolve().parent
+UA = "ms-watch/1.0 (+https://github.com/)"
+HTTP_TIMEOUT = 30
+
+
+# ---------------------------------------------------------------------------
+# データ構造
+# ---------------------------------------------------------------------------
+@dataclass
+class Item:
+    kind: str                 # "incident" | "copilot"
+    source: str               # 取得元の表示名
+    uid: str                  # 同一記事を識別するID
+    title: str
+    link: str
+    published: str            # ISO8601 (UTC)
+    raw_text: str = ""        # 要約前の本文
+    meta: dict[str, Any] = field(default_factory=dict)
+    version: str = ""         # 内容が変わると変わるキー（更新検知用）
+    summary: dict[str, Any] = field(default_factory=dict)
+    is_update: bool = False   # 既知記事の更新か
+
+    def compute_version(self) -> None:
+        basis = json.dumps(
+            [self.title, self.raw_text[:4000], self.meta.get("status"), self.meta.get("last_modified")],
+            ensure_ascii=False,
+        )
+        self.version = hashlib.sha1(basis.encode("utf-8")).hexdigest()[:16]
+
+    @property
+    def resolved(self) -> bool:
+        return bool(self.meta.get("resolved"))
+
+
+# ---------------------------------------------------------------------------
+# ユーティリティ
+# ---------------------------------------------------------------------------
+def log(msg: str) -> None:
+    print(f"[{datetime.now(JST):%Y-%m-%d %H:%M:%S}] {msg}", flush=True)
+
+
+def strip_html(text: str) -> str:
+    if not text:
+        return ""
+    text = re.sub(r"(?is)<(script|style).*?</\1>", " ", text)
+    text = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>|</h\d>", "\n", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"[ \t ]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)
+    return text.strip()
+
+
+def truncate(text: str, n: int) -> str:
+    text = text.strip()
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
+def to_iso(dt: datetime | None) -> str:
+    if dt is None:
+        dt = datetime.now(timezone.utc)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat()
+
+
+def parse_iso(s: str | None) -> datetime | None:
+    if not s:
+        return None
+    try:
+        s = s.replace("Z", "+00:00")
+        # Graph は小数秒が7桁のことがあるので6桁に丸める
+        s = re.sub(r"(\.\d{6})\d+", r"\1", s)
+        dt = datetime.fromisoformat(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def fmt_jst(iso: str) -> str:
+    dt = parse_iso(iso)
+    return dt.astimezone(JST).strftime("%Y-%m-%d %H:%M") if dt else ""
+
+
+def struct_to_dt(st) -> datetime | None:
+    if not st:
+        return None
+    return datetime(*st[:6], tzinfo=timezone.utc)
+
+
+def http_get(url: str, **kw) -> requests.Response:
+    headers = {"User-Agent": UA, **kw.pop("headers", {})}
+    r = requests.get(url, headers=headers, timeout=HTTP_TIMEOUT, **kw)
+    r.raise_for_status()
+    return r
+
+
+def env(name: str) -> str:
+    return os.environ.get(name, "").strip()
+
+
+# ---------------------------------------------------------------------------
+# 取得: RSS 系
+# ---------------------------------------------------------------------------
+def fetch_rss(feed_cfg: dict, kind: str) -> list[Item]:
+    url = feed_cfg["url"]
+    name = feed_cfg.get("name", url)
+    keywords = [k.lower() for k in feed_cfg.get("keywords", [])]
+    max_age_days = feed_cfg.get("max_age_days", 30)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+
+    resp = http_get(url)
+    parsed = feedparser.parse(resp.content)
+    items: list[Item] = []
+    for e in parsed.entries:
+        title = strip_html(e.get("title", "")).strip()
+        body = strip_html(e.get("summary", "") or e.get("description", ""))
+        tags = [t.get("term", "") for t in e.get("tags", []) if t.get("term")]
+        if keywords:
+            hay = " ".join([title, body, " ".join(tags)]).lower()
+            if not any(k in hay for k in keywords):
+                continue
+        dt = struct_to_dt(e.get("updated_parsed") or e.get("published_parsed"))
+        if dt and dt < cutoff:
+            continue
+        uid = e.get("id") or e.get("guid") or e.get("link") or title
+        meta: dict[str, Any] = {"tags": tags}
+        if kind == "incident":
+            meta["status"] = "発生中"
+            meta["resolved"] = bool(re.search(r"(?i)\b(resolved|mitigated)\b", title + " " + body[:300]))
+            if meta["resolved"]:
+                meta["status"] = "解決/緩和"
+        else:
+            phase = next((t for t in tags if re.search(r"(?i)in development|rolling out|launched|preview|general availability", t)), "")
+            if phase:
+                meta["phase"] = phase
+        it = Item(
+            kind=kind,
+            source=name,
+            uid=f"{name}:{uid}",
+            title=title or "(無題)",
+            link=e.get("link", ""),
+            published=to_iso(dt),
+            raw_text=body,
+            meta=meta,
+        )
+        it.compute_version()
+        items.append(it)
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 取得: Microsoft Graph（任意・テナント管理者の同意が必要）
+# ---------------------------------------------------------------------------
+_graph_token_cache: dict[str, Any] = {}
+
+
+def graph_token() -> str | None:
+    tenant, cid, secret = env("MS_TENANT_ID"), env("MS_CLIENT_ID"), env("MS_CLIENT_SECRET")
+    if not (tenant and cid and secret):
+        return None
+    tok = _graph_token_cache.get("token")
+    if tok and _graph_token_cache.get("exp", 0) > time.time() + 60:
+        return tok
+    r = requests.post(
+        f"https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+        data={
+            "client_id": cid,
+            "client_secret": secret,
+            "scope": "https://graph.microsoft.com/.default",
+            "grant_type": "client_credentials",
+        },
+        timeout=HTTP_TIMEOUT,
+    )
+    r.raise_for_status()
+    data = r.json()
+    _graph_token_cache.update(token=data["access_token"], exp=time.time() + int(data.get("expires_in", 3600)))
+    return data["access_token"]
+
+
+def graph_get_all(path: str, params: dict | None, max_pages: int = 5) -> list[dict]:
+    token = graph_token()
+    if not token:
+        return []
+    url = f"https://graph.microsoft.com/v1.0{path}"
+    out: list[dict] = []
+    for _ in range(max_pages):
+        r = requests.get(url, headers={"Authorization": f"Bearer {token}"}, params=params, timeout=HTTP_TIMEOUT)
+        if r.status_code == 400 and params and "$filter" in params:
+            # フィルタ非対応の場合はフィルタなしで再試行
+            params = {k: v for k, v in params.items() if k != "$filter"}
+            continue
+        r.raise_for_status()
+        data = r.json()
+        out.extend(data.get("value", []))
+        url = data.get("@odata.nextLink")
+        params = None
+        if not url:
+            break
+    return out
+
+
+def fetch_graph_issues(cfg: dict) -> list[Item]:
+    days = cfg.get("lookback_days", 3)
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = graph_get_all(
+        "/admin/serviceAnnouncement/issues",
+        {"$filter": f"lastModifiedDateTime ge {since}", "$top": "100"},
+    )
+    cutoff = parse_iso(since)
+    services = [s.lower() for s in cfg.get("services", [])]
+    items: list[Item] = []
+    for x in rows:
+        lm = parse_iso(x.get("lastModifiedDateTime"))
+        if lm and cutoff and lm < cutoff:
+            continue
+        if services and not any(s in (x.get("service") or "").lower() for s in services):
+            continue
+        posts = x.get("posts") or []
+        latest = strip_html((posts[-1].get("description") or {}).get("content", "")) if posts else ""
+        classification = x.get("classification", "")
+        status = x.get("status", "")
+        it = Item(
+            kind="incident",
+            source="Microsoft 365 Service Health",
+            uid=f"m365issue:{x.get('id')}",
+            title=f"[{x.get('id')}] {x.get('title', '')}",
+            link=f"https://admin.microsoft.com/Adminportal/Home#/servicehealth/:/alerts/{x.get('id')}",
+            published=to_iso(lm or parse_iso(x.get("startDateTime"))),
+            raw_text=(x.get("impactDescription") or "") + "\n" + latest,
+            meta={
+                "service": x.get("service", ""),
+                "status": STATUS_JA.get(status, status),
+                "classification": "インシデント" if classification == "incident" else "アドバイザリ",
+                "resolved": bool(x.get("isResolved")),
+                "start": x.get("startDateTime"),
+                "last_modified": x.get("lastModifiedDateTime"),
+            },
+        )
+        it.compute_version()
+        items.append(it)
+    return items
+
+
+def fetch_graph_messages(cfg: dict) -> list[Item]:
+    days = cfg.get("lookback_days", 14)
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = graph_get_all(
+        "/admin/serviceAnnouncement/messages",
+        {"$filter": f"lastModifiedDateTime ge {since}", "$top": "100"},
+    )
+    keywords = [k.lower() for k in cfg.get("keywords", ["copilot"])]
+    cutoff = parse_iso(since)
+    items: list[Item] = []
+    for x in rows:
+        lm = parse_iso(x.get("lastModifiedDateTime"))
+        if lm and cutoff and lm < cutoff:
+            continue
+        body = strip_html((x.get("body") or {}).get("content", ""))
+        hay = " ".join([x.get("title", ""), " ".join(x.get("services") or []), " ".join(x.get("tags") or []), body[:2000]]).lower()
+        if keywords and not any(k in hay for k in keywords):
+            continue
+        it = Item(
+            kind="copilot",
+            source="Microsoft 365 メッセージセンター",
+            uid=f"m365msg:{x.get('id')}",
+            title=f"[{x.get('id')}] {x.get('title', '')}",
+            link=f"https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/{x.get('id')}",
+            published=to_iso(lm),
+            raw_text=body,
+            meta={
+                "services": x.get("services") or [],
+                "tags": x.get("tags") or [],
+                "major_change": bool(x.get("isMajorChange")),
+                "action_by": x.get("actionRequiredByDateTime"),
+                "last_modified": x.get("lastModifiedDateTime"),
+            },
+        )
+        it.compute_version()
+        items.append(it)
+    return items
+
+
+STATUS_JA = {
+    "investigating": "調査中",
+    "serviceDegradation": "サービス低下",
+    "serviceInterruption": "サービス中断",
+    "restoringService": "復旧中",
+    "extendedRecovery": "復旧継続中",
+    "investigationSuspended": "調査保留",
+    "serviceRestored": "復旧済み",
+    "falsePositive": "誤検知",
+    "postIncidentReviewPublished": "事後レビュー公開",
+    "resolved": "解決済み",
+    "mitigated": "緩和済み",
+    "resolvedExternal": "外部要因で解決",
+    "confirmed": "確認済み",
+    "reported": "報告済み",
+    "verifyingService": "検証中",
+    "restoredService": "復旧済み",
+    "serviceOperational": "正常",
+}
+
+
+# ---------------------------------------------------------------------------
+# 要約
+# ---------------------------------------------------------------------------
+SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を日本のIT担当者・一般ユーザー向けに要約するアシスタントです。
+次の{kind_ja}を日本語でわかりやすく要約し、JSONだけを出力してください。
+
+出力形式:
+{{"headline": "30文字以内の見出し", "points": ["要点1", "要点2", "要点3"], "who": "影響を受ける人・対象（短く）", "action": "利用者がやるべきこと（無ければ空文字）"}}
+
+ルール:
+- 専門用語は必要最小限にし、使う場合は短く補足する
+- points は最大3つ、各60文字以内
+- 本文に書かれていないことは推測で書かない
+
+タイトル: {title}
+付帯情報: {meta}
+本文:
+{body}
+"""
+
+
+def summarize_ai(item: Item, cfg: dict) -> dict | None:
+    key = env("ANTHROPIC_API_KEY")
+    if not key:
+        return None
+    kind_ja = "障害情報" if item.kind == "incident" else "Copilotの新機能・変更情報"
+    prompt = SUMMARY_PROMPT.format(
+        kind_ja=kind_ja,
+        title=item.title,
+        meta=json.dumps({k: v for k, v in item.meta.items() if v}, ensure_ascii=False),
+        body=truncate(item.raw_text, 6000),
+    )
+    try:
+        r = requests.post(
+            "https://api.anthropic.com/v1/messages",
+            headers={
+                "x-api-key": key,
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            json={
+                "model": cfg.get("model", "claude-haiku-5-5"),
+                "max_tokens": 600,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=60,
+        )
+        r.raise_for_status()
+        text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+        m = re.search(r"\{.*\}", text, re.S)
+        if not m:
+            return None
+        data = json.loads(m.group(0))
+        data["points"] = [str(p) for p in data.get("points", [])][:3]
+        data["engine"] = "ai"
+        return data
+    except Exception as ex:  # noqa: BLE001
+        log(f"AI要約に失敗（ルールベースに切替）: {ex}")
+        return None
+
+
+def summarize_rule(item: Item) -> dict:
+    text = item.raw_text
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?。])\s+|\n", text) if len(s.strip()) > 15]
+    points = [truncate(s, 120) for s in sentences[:3]]
+    who = ""
+    action = ""
+    if item.kind == "incident":
+        who = item.meta.get("service", "") or "Azure / Microsoft 365 利用者"
+        if not item.resolved:
+            action = "影響がある場合は公式の状況ページで最新情報を確認してください"
+    else:
+        tags = item.meta.get("tags") or item.meta.get("services") or []
+        who = ", ".join(tags[:4])
+        if item.meta.get("action_by"):
+            action = f"{fmt_jst(item.meta['action_by'])} までに対応が必要"
+    return {"headline": truncate(item.title, 60), "points": points, "who": who, "action": action, "engine": "rule"}
+
+
+def summarize(item: Item, cfg: dict, budget: list[int]) -> dict:
+    if budget[0] > 0:
+        res = summarize_ai(item, cfg)
+        if res:
+            budget[0] -= 1
+            return res
+    return summarize_rule(item)
+
+
+# ---------------------------------------------------------------------------
+# 状態管理
+# ---------------------------------------------------------------------------
+class State:
+    def __init__(self, path: Path, history_path: Path, history_limit: int):
+        self.path, self.history_path, self.history_limit = path, history_path, history_limit
+        self.seen: dict[str, str] = self._load(path, {})
+        self.history: list[dict] = self._load(history_path, [])
+        self.first_run = not path.exists()
+
+    @staticmethod
+    def _load(p: Path, default):
+        try:
+            return json.loads(p.read_text("utf-8"))
+        except Exception:  # noqa: BLE001
+            return default
+
+    def classify(self, item: Item) -> str:
+        prev = self.seen.get(item.uid)
+        if prev is None:
+            return "new"
+        if prev != item.version:
+            return "updated"
+        return "same"
+
+    def record(self, item: Item) -> None:
+        self.seen[item.uid] = item.version
+        self.history = [h for h in self.history if h["uid"] != item.uid]
+        self.history.append(asdict(item) | {"seen_at": to_iso(None)})
+
+    def save(self) -> None:
+        self.history.sort(key=lambda h: h.get("published", ""), reverse=True)
+        self.history = self.history[: self.history_limit]
+        keep = {h["uid"] for h in self.history}
+        # seen は履歴より多めに保持（再通知防止）
+        if len(self.seen) > self.history_limit * 5:
+            self.seen = {k: v for k, v in self.seen.items() if k in keep}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.seen, ensure_ascii=False, indent=1), "utf-8")
+        self.history_path.write_text(json.dumps(self.history, ensure_ascii=False, indent=1), "utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 通知
+# ---------------------------------------------------------------------------
+def item_label(item: Item) -> str:
+    if item.kind == "incident":
+        if item.resolved:
+            return "✅ 障害 復旧"
+        return "🔄 障害 更新" if item.is_update else "🚨 障害 発生"
+    return "🔄 Copilot 更新" if item.is_update else "✨ Copilot 新機能"
+
+
+def item_text(item: Item, with_link: bool = True) -> str:
+    s = item.summary
+    lines = [s.get("headline") or item.title]
+    meta_bits = [item.meta.get(k) for k in ("service", "status", "classification", "phase") if item.meta.get(k)]
+    if meta_bits:
+        lines.append("（" + " / ".join(map(str, meta_bits)) + "）")
+    for p in s.get("points", []):
+        lines.append(f"・{p}")
+    if s.get("who"):
+        lines.append(f"対象: {s['who']}")
+    if s.get("action"):
+        lines.append(f"対応: {s['action']}")
+    lines.append(f"出典: {item.source}  {fmt_jst(item.published)} JST")
+    if with_link and item.link:
+        lines.append(item.link)
+    return "\n".join(lines)
+
+
+class Notifier:
+    def __init__(self, cfg: dict, dry_run: bool):
+        self.cfg, self.dry = cfg, dry_run
+
+    # --- 個別チャネル -------------------------------------------------
+    def ntfy(self, title: str, body: str, priority: int, tags: list[str], click: str) -> None:
+        topic = env("NTFY_TOPIC")
+        if not topic:
+            return
+        server = env("NTFY_SERVER") or "https://ntfy.sh"
+        headers = {}
+        if env("NTFY_TOKEN"):
+            headers["Authorization"] = f"Bearer {env('NTFY_TOKEN')}"
+        payload = {"topic": topic, "title": title, "message": truncate(body, 3800), "priority": priority, "tags": tags}
+        if click:
+            payload["click"] = click
+        requests.post(server.rstrip("/"), json=payload, headers=headers, timeout=HTTP_TIMEOUT).raise_for_status()
+
+    def teams(self, title: str, body: str, link: str, color: str) -> None:
+        url = env("TEAMS_WEBHOOK_URL")
+        if not url:
+            return
+        card = {
+            "type": "AdaptiveCard",
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.4",
+            "body": [
+                {"type": "TextBlock", "text": title, "weight": "Bolder", "size": "Medium", "wrap": True, "color": color},
+                {"type": "TextBlock", "text": truncate(body, 3500).replace("\n", "\n\n"), "wrap": True},
+            ],
+        }
+        if link:
+            card["actions"] = [{"type": "Action.OpenUrl", "title": "詳細を開く", "url": link}]
+        payload = {"type": "message", "attachments": [{"contentType": "application/vnd.microsoft.card.adaptive", "content": card}]}
+        requests.post(url, json=payload, timeout=HTTP_TIMEOUT).raise_for_status()
+
+    def discord(self, title: str, body: str, link: str, color: int) -> None:
+        url = env("DISCORD_WEBHOOK_URL")
+        if not url:
+            return
+        embed = {"title": truncate(title, 250), "description": truncate(body, 4000), "color": color}
+        if link:
+            embed["url"] = link
+        requests.post(url, json={"embeds": [embed]}, timeout=HTTP_TIMEOUT).raise_for_status()
+
+    def slack(self, title: str, body: str) -> None:
+        url = env("SLACK_WEBHOOK_URL")
+        if not url:
+            return
+        requests.post(url, json={"text": f"*{title}*\n{truncate(body, 3500)}"}, timeout=HTTP_TIMEOUT).raise_for_status()
+
+    # --- 送信 ----------------------------------------------------------
+    def send(self, title: str, body: str, *, link: str = "", level: str = "info") -> None:
+        prio = {"critical": 5, "high": 4, "info": 3, "low": 2}[level]
+        tags = {"critical": ["rotating_light"], "high": ["warning"], "info": ["sparkles"], "low": ["white_check_mark"]}[level]
+        teams_color = {"critical": "Attention", "high": "Warning", "info": "Accent", "low": "Good"}[level]
+        discord_color = {"critical": 0xD13438, "high": 0xFFB900, "info": 0x0078D4, "low": 0x107C10}[level]
+        if self.dry:
+            print("=" * 60, f"\n[{level}] {title}\n{body}\n")
+            return
+        for name, fn in (
+            ("ntfy", lambda: self.ntfy(title, body, prio, tags, link)),
+            ("teams", lambda: self.teams(title, body, link, teams_color)),
+            ("discord", lambda: self.discord(title, body, link, discord_color)),
+            ("slack", lambda: self.slack(title, body)),
+        ):
+            try:
+                fn()
+            except Exception as ex:  # noqa: BLE001
+                log(f"{name} 通知に失敗: {ex}")
+
+    def any_channel(self) -> bool:
+        return any(env(k) for k in ("NTFY_TOPIC", "TEAMS_WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "SLACK_WEBHOOK_URL"))
+
+    def notify_items(self, items: list[Item], page_url: str) -> None:
+        if not items:
+            return
+        max_individual = self.cfg.get("max_individual", 8)
+        # 障害を先に
+        items = sorted(items, key=lambda i: (i.kind != "incident", i.resolved, i.published))
+        if len(items) <= max_individual:
+            for it in items:
+                level = "low" if it.resolved else ("critical" if it.kind == "incident" and not it.is_update else
+                                                     "high" if it.kind == "incident" else "info")
+                self.send(f"{item_label(it)}: {truncate(it.summary.get('headline') or it.title, 80)}",
+                          item_text(it), link=it.link or page_url, level=level)
+            return
+        # 件数が多い場合はダイジェスト1通にまとめる
+        inc = [i for i in items if i.kind == "incident"]
+        cop = [i for i in items if i.kind == "copilot"]
+        lines = []
+        if inc:
+            lines.append(f"■ 障害情報 {len(inc)}件")
+            lines += [f"{item_label(i)} {truncate(i.summary.get('headline') or i.title, 70)}" for i in inc[:15]]
+        if cop:
+            lines.append(f"■ Copilot 新機能・変更 {len(cop)}件")
+            lines += [f"・{truncate(i.summary.get('headline') or i.title, 70)}" for i in cop[:15]]
+        if page_url:
+            lines.append(f"\n一覧: {page_url}")
+        active = any(not i.resolved for i in inc)
+        self.send(f"Microsoft 情報まとめ（{len(items)}件）", "\n".join(lines), link=page_url,
+                  level="high" if active else "info")
+
+
+# ---------------------------------------------------------------------------
+# まとめページ生成
+# ---------------------------------------------------------------------------
+PAGE_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft 障害 & Copilot 新機能ウォッチ</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--sub:#5b6570;--line:#e3e6ea;--red:#c4314b;--amb:#b7791f;--grn:#2f7d32;--blu:#0f6cbd}
+@media (prefers-color-scheme:dark){:root{--bg:#121418;--card:#1b1e24;--ink:#e8eaed;--sub:#9aa3ad;--line:#2a2f37}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{padding:20px 16px 8px;max-width:960px;margin:auto}h1{font-size:1.3rem;margin:0 0 4px}.upd{color:var(--sub);font-size:.85rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.9rem}
+.stat b{font-size:1.2rem;margin-right:4px}
+nav{max-width:960px;margin:auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.9rem}
+nav button.on{background:var(--blu);color:#fff;border-color:var(--blu)}
+nav input{flex:1;min-width:160px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:960px;margin:auto;padding:12px 16px 40px;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-left:5px solid var(--blu)}
+.card.inc{border-left-color:var(--red)}.card.inc.res{border-left-color:var(--grn)}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--sub)}
+.badge{padding:1px 8px;border-radius:999px;background:var(--line);color:var(--ink);font-size:.75rem}
+.badge.r{background:var(--red);color:#fff}.badge.g{background:var(--grn);color:#fff}.badge.b{background:var(--blu);color:#fff}
+h2{font-size:1.02rem;margin:6px 0}ul{margin:4px 0 6px;padding-left:1.2em}li{margin:2px 0}
+.kv{font-size:.85rem;color:var(--sub)}.kv b{color:var(--ink);font-weight:600}
+a{color:var(--blu)}.orig{font-size:.8rem;color:var(--sub);margin-top:4px}
+.empty{color:var(--sub);text-align:center;padding:40px}
+</style></head><body>
+<header><h1>Microsoft 障害 & Copilot 新機能ウォッチ</h1>
+<div class="upd">最終更新: __UPDATED__ JST</div>
+<div class="stats" id="stats"></div></header>
+<nav><button data-f="all" class="on">すべて</button><button data-f="active">🚨 発生中の障害</button>
+<button data-f="incident">障害履歴</button><button data-f="copilot">✨ Copilot</button>
+<input id="q" placeholder="キーワードで絞り込み（例: Teams, Word）"></nav>
+<main id="list"></main>
+<script>
+const DATA=__DATA__;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jst=iso=>{if(!iso)return"";const d=new Date(iso);return d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})};
+let filter="all";
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const rows=DATA.filter(d=>{
+    if(filter==="active"&&!(d.kind==="incident"&&!d.meta.resolved))return false;
+    if(filter==="incident"&&d.kind!=="incident")return false;
+    if(filter==="copilot"&&d.kind!=="copilot")return false;
+    if(q&&!JSON.stringify([d.title,d.summary,d.meta,d.source]).toLowerCase().includes(q))return false;
+    return true});
+  const el=document.getElementById("list");
+  if(!rows.length){el.innerHTML='<div class="empty">該当する情報はありません</div>';return}
+  el.innerHTML=rows.map(d=>{
+    const s=d.summary||{},m=d.meta||{},inc=d.kind==="incident";
+    const b=inc?(m.resolved?'<span class="badge g">復旧/解決</span>':'<span class="badge r">発生中</span>'):'<span class="badge b">Copilot</span>';
+    const extra=[m.service,m.status,m.classification,m.phase].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join("");
+    const pts=(s.points||[]).map(p=>`<li>${esc(p)}</li>`).join("");
+    return `<article class="card ${inc?"inc":""} ${m.resolved?"res":""}">
+      <div class="top">${b}${extra}<span>${esc(d.source)}</span><span>${jst(d.published)}</span>${s.engine==="ai"?'<span title="AI要約">🤖</span>':""}</div>
+      <h2>${esc(s.headline||d.title)}</h2>${pts?`<ul>${pts}</ul>`:""}
+      ${s.who?`<div class="kv"><b>対象:</b> ${esc(s.who)}</div>`:""}
+      ${s.action?`<div class="kv"><b>対応:</b> ${esc(s.action)}</div>`:""}
+      <div class="orig">原題: ${esc(d.title)} ${d.link?`— <a href="${esc(d.link)}" target="_blank" rel="noopener">原文を開く</a>`:""}</div>
+    </article>`}).join("");
+}
+const act=DATA.filter(d=>d.kind==="incident"&&!d.meta.resolved).length;
+const wk=Date.now()-7*864e5;
+const cop7=DATA.filter(d=>d.kind==="copilot"&&new Date(d.published)>wk).length;
+document.getElementById("stats").innerHTML=`<div class="stat"><b style="color:var(--red)">${act}</b>発生中の障害</div><div class="stat"><b style="color:var(--blu)">${cop7}</b>Copilot新着（7日）</div><div class="stat"><b>${DATA.length}</b>件 保存中</div>`;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render()});
+document.getElementById("q").oninput=render;render();
+</script></body></html>
+"""
+
+
+def build_page(history: list[dict], out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    slim = [{k: h.get(k) for k in ("kind", "source", "uid", "title", "link", "published", "meta", "summary")} for h in history]
+    data = json.dumps(slim, ensure_ascii=False).replace("</", "<\\/")
+    page = PAGE_TEMPLATE.replace("__DATA__", data).replace("__UPDATED__", datetime.now(JST).strftime("%Y-%m-%d %H:%M"))
+    out.write_text(page, "utf-8")
+
+
+# ---------------------------------------------------------------------------
+# メイン処理
+# ---------------------------------------------------------------------------
+def collect(cfg: dict) -> list[Item]:
+    items: list[Item] = []
+    jobs: list[tuple[str, Any]] = []
+    for f in cfg.get("incident_feeds", []):
+        if f.get("enabled", True):
+            jobs.append((f.get("name", f["url"]), lambda f=f: fetch_rss(f, "incident")))
+    for f in cfg.get("copilot_feeds", []):
+        if f.get("enabled", True):
+            jobs.append((f.get("name", f["url"]), lambda f=f: fetch_rss(f, "copilot")))
+    g = cfg.get("graph", {})
+    if g.get("enabled", True) and env("MS_TENANT_ID"):
+        if g.get("issues", {}).get("enabled", True):
+            jobs.append(("Graph issues", lambda: fetch_graph_issues(g.get("issues", {}))))
+        if g.get("messages", {}).get("enabled", True):
+            jobs.append(("Graph messages", lambda: fetch_graph_messages(g.get("messages", {}))))
+    for name, job in jobs:
+        try:
+            got = job()
+            log(f"取得 {name}: {len(got)}件")
+            items.extend(got)
+        except Exception as ex:  # noqa: BLE001
+            log(f"取得失敗 {name}: {ex}")
+    # uid 重複除去
+    uniq: dict[str, Item] = {}
+    for it in items:
+        uniq[it.uid] = it
+    return list(uniq.values())
+
+
+def run_once(cfg: dict, args) -> None:
+    paths = cfg.get("paths", {})
+    state = State(
+        BASE_DIR / paths.get("state", "state/seen.json"),
+        BASE_DIR / paths.get("history", "state/history.json"),
+        cfg.get("history_limit", 400),
+    )
+    notifier = Notifier(cfg.get("notify", {}), args.dry_run)
+    items = collect(cfg)
+
+    notify_updates = cfg.get("notify", {}).get("notify_updates", {"incident": True, "copilot": False})
+    budget = [cfg.get("summary", {}).get("max_ai_per_run", 25)]
+    to_notify: list[Item] = []
+    prev_summaries = {h["uid"]: h.get("summary") for h in state.history}
+
+    for it in sorted(items, key=lambda i: i.published, reverse=True):
+        status = state.classify(it)
+        if status == "same":
+            continue
+        it.is_update = status == "updated"
+        it.summary = summarize(it, cfg.get("summary", {}), budget)
+        if not it.summary and prev_summaries.get(it.uid):
+            it.summary = prev_summaries[it.uid]
+        state.record(it)
+        if state.first_run and not cfg.get("notify", {}).get("notify_on_first_run", False):
+            continue
+        if it.is_update and not notify_updates.get(it.kind, False):
+            continue
+        to_notify.append(it)
+
+    log(f"新着/更新: {len(to_notify)}件 を通知" + ("（初回実行のため通知は省略）" if state.first_run and not to_notify else ""))
+    notifier.notify_items(to_notify, cfg.get("page_url", ""))
+    state.save()
+    build_page(state.history, BASE_DIR / paths.get("page", "docs/index.html"))
+    log("まとめページを更新しました")
+
+
+def load_config(path: Path) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Microsoft 障害 & Copilot 新機能ウォッチャー")
+    ap.add_argument("-c", "--config", default=str(BASE_DIR / "config.yaml"))
+    ap.add_argument("--dry-run", action="store_true", help="通知せず標準出力に表示")
+    ap.add_argument("--loop", type=int, default=0, metavar="MIN", help="指定分ごとに繰り返し実行")
+    ap.add_argument("--test-notify", action="store_true", help="通知先にテスト送信")
+    args = ap.parse_args()
+
+    cfg = load_config(Path(args.config))
+    if env("PAGE_URL") and not cfg.get("page_url"):
+        cfg["page_url"] = env("PAGE_URL")
+    if args.test_notify:
+        n = Notifier(cfg.get("notify", {}), args.dry_run)
+        if not n.any_channel() and not args.dry_run:
+            sys.exit("通知先が未設定です（NTFY_TOPIC / TEAMS_WEBHOOK_URL / DISCORD_WEBHOOK_URL / SLACK_WEBHOOK_URL）")
+        n.send("MS Watch テスト通知", "通知の設定は正常です。", link=cfg.get("page_url", ""), level="info")
+        log("テスト通知を送信しました")
+        return
+
+    while True:
+        try:
+            run_once(cfg, args)
+        except Exception as ex:  # noqa: BLE001
+            log(f"実行エラー: {ex}")
+            if not args.loop:
+                raise
+        if not args.loop:
+            break
+        time.sleep(args.loop * 60)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,77 @@
+# ============================================================
+# MS Watch 設定ファイル
+#   秘密情報（Webhook URL・APIキー等）は環境変数 / GitHub Secrets で渡します
+# ============================================================
+
+# GitHub Pages で公開したまとめページのURL（通知内のリンクに使用・任意）
+page_url: ""   # 例: https://<ユーザー名>.github.io/ms-watch/
+
+history_limit: 400          # まとめページに残す件数
+
+paths:
+  state: state/seen.json
+  history: state/history.json
+  page: docs/index.html
+
+# ---------------- 障害情報（誰でも取得できる公開フィード） ----------------
+incident_feeds:
+  - name: Azure Status
+    url: https://rssfeed.azure.status.microsoft/en-us/status/feed/
+    max_age_days: 7
+    enabled: true
+  # 必要に応じて追加できます（RSS/Atom なら何でも可）
+  - name: Azure DevOps Status
+    url: https://status.dev.azure.com/_rss
+    max_age_days: 7
+    enabled: false
+  - name: GitHub Status
+    url: https://www.githubstatus.com/history.rss
+    max_age_days: 7
+    enabled: false
+
+# ---------------- Copilot 新機能・変更情報 ----------------
+copilot_feeds:
+  - name: Microsoft 365 ロードマップ
+    url: https://www.microsoft.com/releasecommunications/api/v2/m365/rss
+    keywords: [copilot]          # タイトル・本文・タグに含むものだけ
+    max_age_days: 30
+    enabled: true
+  - name: Microsoft 365 Blog (Copilot)
+    url: https://www.microsoft.com/en-us/microsoft-365/blog/product/microsoft-365-copilot/feed/
+    max_age_days: 60
+    enabled: true
+  - name: Microsoft Copilot Blog
+    url: https://www.microsoft.com/en-us/copilot/blog/feed/
+    max_age_days: 60
+    enabled: true
+
+# ---------------- Microsoft Graph（任意・テナント管理者の同意が必要） ----------------
+#   MS_TENANT_ID / MS_CLIENT_ID / MS_CLIENT_SECRET を設定した場合のみ動作
+#   必要なアプリケーション権限: ServiceHealth.Read.All, ServiceMessage.Read.All
+graph:
+  enabled: true
+  issues:                        # 自テナントの Microsoft 365 障害（Teams, Exchange など）
+    enabled: true
+    lookback_days: 3
+    services: []                 # 例: [Microsoft Teams, Exchange Online, Microsoft Copilot]  空=全サービス
+  messages:                      # メッセージセンターの Copilot 関連のお知らせ
+    enabled: true
+    lookback_days: 14
+    keywords: [copilot]
+
+# ---------------- 要約 ----------------
+#   ANTHROPIC_API_KEY があれば AI 要約、無ければ本文の要点を抜き出すルールベース要約
+summary:
+  model: claude-haiku-5-5
+  max_ai_per_run: 25             # 1回の実行で AI 要約する最大件数（コスト上限）
+
+# ---------------- 通知 ----------------
+#   通知先は環境変数で指定（設定したものすべてに送信）
+#     NTFY_TOPIC (+ NTFY_SERVER, NTFY_TOKEN)  /  TEAMS_WEBHOOK_URL
+#     DISCORD_WEBHOOK_URL  /  SLACK_WEBHOOK_URL
+notify:
+  notify_on_first_run: false     # 初回は既存分を通知せず「既読」にするだけ
+  max_individual: 8              # これを超える件数はダイジェスト1通にまとめる
+  notify_updates:                # 既存記事が更新されたときに再通知するか
+    incident: true               # 障害の状況変化（調査中→復旧 など）は通知
+    copilot: false               # ロードマップの細かい更新は通知しない
