@@ -4369,19 +4369,19 @@
   },
   "version": "66ba5014afa2a280",
   "summary": {
-   "headline": "Microsoft Copilot Studio: Invoke agents as workflow steps w…",
+   "headline": "Copilot Studioにワークフロー処理用の新しいエージェントノードが追加",
    "points": [
-    "Add an agent node to your workflow to reason over data, call tools, and return a response, all within a single step.",
-    "The agent node lets you embed reasoning directly into your workflow.",
-    "This means fewer manual handoffs, faster processing times, and workflows that can handle nuanced decisions without addi…"
+    "ワークフロー内にAIエージェントを組み込み、データ処理やツールの呼び出しを1つのステップで実行できるようになります。",
+    "プレビュー版は2026年4月、正式版は2026年9月に提供予定です。",
+    "手動での引き継ぎを減らし、業務の自動化と処理の迅速化を図ることができます。"
    ],
-   "who": "",
+   "who": "Microsoft Copilot Studioを利用している人",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "label": "新機能",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011319+00:00"
+  "seen_at": "2026-12-13T14:05:00.186592+00:00"
  },
  {
   "kind": "copilot",
@@ -4433,19 +4433,19 @@
   },
   "version": "04a3b96bec1cd488",
   "summary": {
-   "headline": "Dynamics 365 Business Central: Copilot and agents - Fill fo…",
+   "headline": "Business Centralでコピーしたテキストの自動貼り付け機能が追加",
    "points": [
-    "Save time entering information into Business Central with Auto paste.",
-    "Building on Autofill, Auto paste uses AI to identify relevant information from text or HTML copied to your clipboard an…",
-    "Reduce manual data entry when bringing information from external sources into Business Central."
+    "AIがクリップボードのテキストやHTMLから関連情報を読み取り、適切な項目へ自動で入力します。",
+    "プレビュー版は2026年12月、正式版は2027年4月に提供予定です。",
+    "外部からのデータ入力を効率化し、手動で1つずつ貼り付ける手間を削減できます。"
    ],
-   "who": "",
+   "who": "Dynamics 365 Business Centralを利用している人",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "label": "新機能",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011339+00:00"
+  "seen_at": "2026-12-13T14:05:00.186641+00:00"
  },
  {
   "kind": "copilot",
@@ -4467,18 +4467,18 @@
   },
   "version": "c880a6b355bc1ea5",
   "summary": {
-   "headline": "Microsoft Copilot (Microsoft 365): Microsoft 365 Copilot Se…",
+   "headline": "Microsoft 365 Copilot検索がSharePointのカスタム項目に対応",
    "points": [
-    "Discover and find people through Microsoft 365 Copilot Search based on your company's custom profile properties from Sh…",
-    "GA date: June CY2027"
+    "SharePoint Onlineの会社独自のカスタムプロフィール情報を基に、Copilotの検索で人物を見つけられるようになります。",
+    "正式版は2027年6月に提供予定です。"
    ],
-   "who": "",
+   "who": "Microsoft 365 Copilotライセンスを持つ人",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "label": "機能改善",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011358+00:00"
+  "seen_at": "2026-12-13T14:05:00.186664+00:00"
  },
  {
   "kind": "copilot",
@@ -4504,19 +4504,19 @@
   },
   "version": "04e23c65f6dd0edd",
   "summary": {
-   "headline": "Microsoft Teams: Express voice enrollment in Microsoft Teams",
+   "headline": "Teamsで音声の簡易登録機能が利用可能に",
    "points": [
-    "Express voice enrollment makes registering your voice in Teams fast and easy.",
-    "Your profile enables features like voice isolation, speaker recognition, identification in a meeting room and transcrip…",
-    "If you don’t yet have a voice profile, just go to the recognition tab in Teams settings and opt-in to enroll your voice…"
+    "Teamsの会議中の音声から、自分の声をすばやく簡単に登録できるようになります。",
+    "音声プロファイルを作成すると、音声の分離や発言者の識別、精度の高い会議のまとめ機能が利用できます。",
+    "Teamsの設定にある認識タブから参加（オプトイン）できます。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "who": "Microsoft Teamsを利用している人",
+   "action": "設定の認識タブから音声の登録を行う",
+   "label": "新機能",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011377+00:00"
+  "seen_at": "2026-12-13T14:05:00.186685+00:00"
  },
  {
   "kind": "copilot",
@@ -4538,19 +4538,19 @@
   },
   "version": "36e8ee8f83412f27",
   "summary": {
-   "headline": "Microsoft Copilot (Microsoft 365): Discover and act on reco…",
+   "headline": "Salesエージェントがおすすめの営業アクションを提案するように",
    "points": [
-    "Sellers can discover and act on lead and opportunity recommendations that are already prioritized for them in Sales age…",
-    "A single prioritized list helps sellers see what needs attention without monitoring each agent separately or prioritizi…",
-    "Sellers can review each recommended action, understand its details and business context, and take action from the same…"
+    "優先度の高い見込み客へのアプローチや商談のリスク対応の提案を、ひとつのリストで確認して実行できます。",
+    "正式版は2026年11月に提供予定です。",
+    "推奨アクションはデフォルトで有効になります。"
    ],
-   "who": "",
+   "who": "Sales agentを利用している営業担当者",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "label": "新機能",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011397+00:00"
+  "seen_at": "2026-12-13T14:05:00.186703+00:00"
  },
  {
   "kind": "copilot",
@@ -4623,18 +4623,17 @@
   },
   "version": "46cd3297eaa096c9",
   "summary": {
-   "headline": "The AI advantage your company can keep",
+   "headline": "AI活用による企業の競争力に関する調査レポートが公開",
    "points": [
-    "New research across more than 200 enterprises looks at how shared knowledge can help companies coordinate their agents—…",
-    "The post The AI advantage your company can keep appeared first on Microsoft Copilot Blog ."
+    "200社以上の企業を対象にした、AIエージェントの連携や業務ノウハウの共有に関する最新の研究結果が紹介されています。"
    ],
-   "who": "",
+   "who": "Microsoft製品の利用者全般",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "label": "お知らせ",
+   "engine": "ai"
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:00:52.011416+00:00"
+  "seen_at": "2026-12-13T14:05:00.186727+00:00"
  },
  {
   "kind": "copilot",
