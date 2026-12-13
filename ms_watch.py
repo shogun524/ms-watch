@@ -356,8 +356,8 @@ SUMMARY_PROMPT = """あなたはMicrosoft製品のニュースを、ITに詳し�
 - action: 利用者がやるべきこと。特に無ければ空文字
 - label: 次のどれか1つ … 新機能 / 機能改善 / 仕様変更 / 提供終了 / プレビュー / 障害 / 復旧 / お知らせ
 
-出力は次の形式のJSON配列だけ（説明文やコードブロック記号は不要）:
-[{{"id": "記事のid", "headline": "...", "points": ["..."], "who": "...", "action": "...", "label": "..."}}]
+出力は次の形式のJSONオブジェクトだけ（説明文やコードブロック記号は不要）:
+{{"items": [{{"id": "記事のid", "headline": "...", "points": ["..."], "who": "...", "action": "...", "label": "..."}}]}}
 
 記事:
 {articles}
@@ -382,11 +382,17 @@ def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                      "Accept": "application/vnd.github+json"},
             json={"model": cfg.get("github_model", "openai/gpt-4.1-mini"),
-                  "messages": [{"role": "user", "content": prompt}], "temperature": 0.2},
+                  "messages": [{"role": "user", "content": prompt}], "temperature": 0.2,
+                  "response_format": {"type": "json_object"}},
             timeout=120,
         )
+        if r.status_code >= 400:
+            log(f"GitHub Models エラー {r.status_code}: {r.text[:300]}")
         r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
+        try:
+            return r.json()["choices"][0]["message"]["content"] or ""
+        except ValueError:
+            raise RuntimeError(f"応答がJSONではありません: {r.status_code} {r.text[:300]!r}")
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={"x-api-key": token, "anthropic-version": "2023-06-01", "content-type": "application/json"},
@@ -398,6 +404,22 @@ def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
     return "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
 
 
+def _parse_items(text: str) -> list[dict]:
+    t = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
+    for cand in (t, (re.search(r"\{.*\}", t, re.S) or re.search(r"\[.*\]", t, re.S) or [None])[0]):
+        if not cand:
+            continue
+        try:
+            obj = json.loads(cand)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            obj = obj.get("items") or next((v for v in obj.values() if isinstance(v, list)), [])
+        if isinstance(obj, list):
+            return [x for x in obj if isinstance(x, dict)]
+    raise ValueError(f"AIの出力を解釈できません: {text[:300]!r}")
+
+
 def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
     """複数記事をまとめて1回のAI呼び出しで要約する。戻り値: uid -> summary"""
     prov = _ai_provider(cfg)
@@ -407,7 +429,11 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
     batch_size = cfg.get("batch_size", 8)
     interval = cfg.get("request_interval_sec", 5)
     out: dict[str, dict] = {}
+    fails = 0
     for i in range(0, len(items), batch_size):
+        if fails >= 2:
+            log("AI要約が続けて失敗したため、残りは次回に回します")
+            break
         chunk = items[i : i + batch_size]
         arts = []
         for n, it in enumerate(chunk):
@@ -419,8 +445,7 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
         for attempt in range(3):
             try:
                 text = _call_llm(provider, token, prompt, cfg)
-                m = re.search(r"\[.*\]", text, re.S)
-                data = json.loads(m.group(0)) if m else []
+                data = _parse_items(text)
                 for d in data:
                     try:
                         it = chunk[int(str(d.get("id")).strip())]
@@ -434,6 +459,7 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
                         "label": str(d.get("label", "")),
                         "engine": "ai",
                     }
+                fails = 0
                 break
             except requests.HTTPError as ex:
                 code = ex.response.status_code if ex.response is not None else 0
@@ -445,9 +471,11 @@ def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
                     time.sleep(wait)
                     continue
                 log(f"AI要約に失敗: {ex}")
+                fails += 1
                 break
             except Exception as ex:  # noqa: BLE001
                 log(f"AI要約に失敗: {ex}")
+                fails += 1
                 break
         log(f"AI要約 {min(i + batch_size, len(items))}/{len(items)}件 ({provider})")
         if i + batch_size < len(items):
