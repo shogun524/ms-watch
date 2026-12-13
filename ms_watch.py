@@ -343,89 +343,131 @@ STATUS_JA = {
 # ---------------------------------------------------------------------------
 # 要約
 # ---------------------------------------------------------------------------
-SUMMARY_PROMPT = """あなたはMicrosoft製品の情報を日本のIT担当者・一般ユーザー向けに要約するアシスタントです。
-次の{kind_ja}を日本語でわかりやすく要約し、JSONだけを出力してください。
-
-出力形式:
-{{"headline": "30文字以内の見出し", "points": ["要点1", "要点2", "要点3"], "who": "影響を受ける人・対象（短く）", "action": "利用者がやるべきこと（無ければ空文字）"}}
+SUMMARY_PROMPT = """あなたはMicrosoft製品のニュースを、ITに詳しくない日本人にもわかるように伝える編集者です。
+以下の記事それぞれについて、日本語で要約してください。
 
 ルール:
-- 専門用語は必要最小限にし、使う場合は短く補足する
-- points は最大3つ、各60文字以内
+- すべて自然な日本語で書く（製品名・機能名は英語のままでよい。例: Teams, Copilot Chat）
+- 専門用語は避け、使う場合はかっこで短く補足する
 - 本文に書かれていないことは推測で書かない
+- headline: 何が起きた/何ができるようになったかを30文字以内で
+- points: 要点を最大3つ、それぞれ60文字以内。「何ができるか」「いつから/状況」「注意点」を優先
+- who: 影響を受ける人・対象（例: Copilotライセンスを持つ人、Teams利用者全員）
+- action: 利用者がやるべきこと。特に無ければ空文字
+- label: 次のどれか1つ … 新機能 / 機能改善 / 仕様変更 / 提供終了 / プレビュー / 障害 / 復旧 / お知らせ
 
-タイトル: {title}
-付帯情報: {meta}
-本文:
-{body}
+出力は次の形式のJSON配列だけ（説明文やコードブロック記号は不要）:
+[{{"id": "記事のid", "headline": "...", "points": ["..."], "who": "...", "action": "...", "label": "..."}}]
+
+記事:
+{articles}
 """
 
 
-def summarize_ai(item: Item, cfg: dict) -> dict | None:
-    key = env("ANTHROPIC_API_KEY")
-    if not key:
-        return None
-    kind_ja = "障害情報" if item.kind == "incident" else "Copilotの新機能・変更情報"
-    prompt = SUMMARY_PROMPT.format(
-        kind_ja=kind_ja,
-        title=item.title,
-        meta=json.dumps({k: v for k, v in item.meta.items() if v}, ensure_ascii=False),
-        body=truncate(item.raw_text, 6000),
-    )
-    try:
+def _ai_provider(cfg: dict) -> tuple[str, str] | None:
+    """使えるAIを (provider, token) で返す。優先: 設定 > GitHub Models > Anthropic"""
+    pref = cfg.get("provider", "auto")
+    gh, an = env("GITHUB_TOKEN"), env("ANTHROPIC_API_KEY")
+    if pref in ("auto", "github") and gh:
+        return "github", gh
+    if pref in ("auto", "anthropic") and an:
+        return "anthropic", an
+    return None
+
+
+def _call_llm(provider: str, token: str, prompt: str, cfg: dict) -> str:
+    if provider == "github":
         r = requests.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={
-                "x-api-key": key,
-                "anthropic-version": "2023-06-01",
-                "content-type": "application/json",
-            },
-            json={
-                "model": cfg.get("model", "claude-haiku-5-5"),
-                "max_tokens": 600,
-                "messages": [{"role": "user", "content": prompt}],
-            },
-            timeout=60,
+            "https://models.github.ai/inference/chat/completions",
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                     "Accept": "application/vnd.github+json"},
+            json={"model": cfg.get("github_model", "openai/gpt-4.1-mini"),
+                  "messages": [{"role": "user", "content": prompt}], "temperature": 0.2},
+            timeout=120,
         )
         r.raise_for_status()
-        text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
-        m = re.search(r"\{.*\}", text, re.S)
-        if not m:
-            return None
-        data = json.loads(m.group(0))
-        data["points"] = [str(p) for p in data.get("points", [])][:3]
-        data["engine"] = "ai"
-        return data
-    except Exception as ex:  # noqa: BLE001
-        log(f"AI要約に失敗（ルールベースに切替）: {ex}")
-        return None
+        return r.json()["choices"][0]["message"]["content"]
+    r = requests.post(
+        "https://api.anthropic.com/v1/messages",
+        headers={"x-api-key": token, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+        json={"model": cfg.get("anthropic_model", "claude-haiku-5-5"), "max_tokens": 4000,
+              "messages": [{"role": "user", "content": prompt}]},
+        timeout=120,
+    )
+    r.raise_for_status()
+    return "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+
+
+def summarize_batch(items: list["Item"], cfg: dict) -> dict[str, dict]:
+    """複数記事をまとめて1回のAI呼び出しで要約する。戻り値: uid -> summary"""
+    prov = _ai_provider(cfg)
+    if not prov or not items:
+        return {}
+    provider, token = prov
+    batch_size = cfg.get("batch_size", 8)
+    interval = cfg.get("request_interval_sec", 5)
+    out: dict[str, dict] = {}
+    for i in range(0, len(items), batch_size):
+        chunk = items[i : i + batch_size]
+        arts = []
+        for n, it in enumerate(chunk):
+            kind_ja = "障害情報" if it.kind == "incident" else "Copilot関連の新機能・変更情報"
+            meta = {k: v for k, v in it.meta.items() if v and k not in ("last_modified",)}
+            arts.append(f"--- id: {n}\n種類: {kind_ja}\nタイトル: {it.title}\n付帯情報: "
+                        f"{json.dumps(meta, ensure_ascii=False)}\n本文: {truncate(it.raw_text, 2500)}")
+        prompt = SUMMARY_PROMPT.format(articles="\n\n".join(arts))
+        for attempt in range(3):
+            try:
+                text = _call_llm(provider, token, prompt, cfg)
+                m = re.search(r"\[.*\]", text, re.S)
+                data = json.loads(m.group(0)) if m else []
+                for d in data:
+                    try:
+                        it = chunk[int(str(d.get("id")).strip())]
+                    except (ValueError, IndexError):
+                        continue
+                    out[it.uid] = {
+                        "headline": str(d.get("headline", "")).strip() or it.title,
+                        "points": [str(p) for p in d.get("points", [])][:3],
+                        "who": str(d.get("who", "")),
+                        "action": str(d.get("action", "")),
+                        "label": str(d.get("label", "")),
+                        "engine": "ai",
+                    }
+                break
+            except requests.HTTPError as ex:
+                code = ex.response.status_code if ex.response is not None else 0
+                if code == 429:
+                    wait = int(ex.response.headers.get("retry-after", "60"))
+                    if wait > 120:
+                        log(f"AI要約の利用上限に達しました（残りは次回以降に要約）")
+                        return out
+                    time.sleep(wait)
+                    continue
+                log(f"AI要約に失敗: {ex}")
+                break
+            except Exception as ex:  # noqa: BLE001
+                log(f"AI要約に失敗: {ex}")
+                break
+        log(f"AI要約 {min(i + batch_size, len(items))}/{len(items)}件 ({provider})")
+        if i + batch_size < len(items):
+            time.sleep(interval)
+    return out
 
 
 def summarize_rule(item: Item) -> dict:
-    text = item.raw_text
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?。])\s+|\n", text) if len(s.strip()) > 15]
-    points = [truncate(s, 120) for s in sentences[:3]]
-    who = ""
-    action = ""
+    """AIが使えない時の予備（本文から要点を抜き出すだけ）"""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?。])\s+|\n", item.raw_text) if len(s.strip()) > 15]
+    who, action = "", ""
     if item.kind == "incident":
-        who = item.meta.get("service", "") or "Azure / Microsoft 365 利用者"
+        who = item.meta.get("service", "")
         if not item.resolved:
             action = "影響がある場合は公式の状況ページで最新情報を確認してください"
-    else:
-        tags = item.meta.get("tags") or item.meta.get("services") or []
-        who = ", ".join(tags[:4])
-        if item.meta.get("action_by"):
-            action = f"{fmt_jst(item.meta['action_by'])} までに対応が必要"
-    return {"headline": truncate(item.title, 60), "points": points, "who": who, "action": action, "engine": "rule"}
-
-
-def summarize(item: Item, cfg: dict, budget: list[int]) -> dict:
-    if budget[0] > 0:
-        res = summarize_ai(item, cfg)
-        if res:
-            budget[0] -= 1
-            return res
-    return summarize_rule(item)
+    elif item.meta.get("action_by"):
+        action = f"{fmt_jst(item.meta['action_by'])} までに対応が必要"
+    return {"headline": truncate(item.title, 60), "points": [truncate(s, 120) for s in sentences[:3]],
+            "who": who, "action": action, "label": "障害" if item.kind == "incident" else "",
+            "engine": "rule"}
 
 
 # ---------------------------------------------------------------------------
@@ -483,7 +525,7 @@ def item_label(item: Item) -> str:
 
 def item_text(item: Item, with_link: bool = True) -> str:
     s = item.summary
-    lines = [s.get("headline") or item.title]
+    lines = [(f"【{s['label']}】" if s.get("label") else "") + (s.get("headline") or item.title)]
     meta_bits = [item.meta.get(k) for k in ("service", "status", "classification", "phase") if item.meta.get(k)]
     if meta_bits:
         lines.append("（" + " / ".join(map(str, meta_bits)) + "）")
@@ -494,6 +536,8 @@ def item_text(item: Item, with_link: bool = True) -> str:
     if s.get("action"):
         lines.append(f"対応: {s['action']}")
     lines.append(f"出典: {item.source}  {fmt_jst(item.published)} JST")
+    if s.get("engine") == "ai":
+        lines.append(f"原題: {truncate(item.title, 100)}")
     if with_link and item.link:
         lines.append(item.link)
     return "\n".join(lines)
@@ -657,7 +701,7 @@ function render(){
   el.innerHTML=rows.map(d=>{
     const s=d.summary||{},m=d.meta||{},inc=d.kind==="incident";
     const b=inc?(m.resolved?'<span class="badge g">復旧/解決</span>':'<span class="badge r">発生中</span>'):'<span class="badge b">Copilot</span>';
-    const extra=[m.service,m.status,m.classification,m.phase].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join("");
+    const extra=[...new Set([s.label,m.service,m.status,m.classification,m.phase].filter(Boolean))].map(x=>`<span class="badge">${esc(x)}</span>`).join("");
     const pts=(s.points||[]).map(p=>`<li>${esc(p)}</li>`).join("");
     return `<article class="card ${inc?"inc":""} ${m.resolved?"res":""}">
       <div class="top">${b}${extra}<span>${esc(d.source)}</span><span>${jst(d.published)}</span>${s.engine==="ai"?'<span title="AI要約">🤖</span>':""}</div>
@@ -728,19 +772,32 @@ def run_once(cfg: dict, args) -> None:
     items = collect(cfg)
 
     notify_updates = cfg.get("notify", {}).get("notify_updates", {"incident": True, "copilot": False})
-    budget = [cfg.get("summary", {}).get("max_ai_per_run", 25)]
-    to_notify: list[Item] = []
-    prev_summaries = {h["uid"]: h.get("summary") for h in state.history}
+    scfg = cfg.get("summary", {})
+    prev = {h["uid"]: h.get("summary") or {} for h in state.history}
 
+    changed: list[Item] = []
     for it in sorted(items, key=lambda i: i.published, reverse=True):
         status = state.classify(it)
         if status == "same":
-            continue
-        it.is_update = status == "updated"
-        it.summary = summarize(it, cfg.get("summary", {}), budget)
-        if not it.summary and prev_summaries.get(it.uid):
-            it.summary = prev_summaries[it.uid]
+            # 以前ルールベース要約だった記事は、AIが使えるならやり直す
+            if prev.get(it.uid, {}).get("engine") == "ai" or not _ai_provider(scfg):
+                continue
+            it.is_update = False
+            it.meta["_resummarize"] = True
+        else:
+            it.is_update = status == "updated"
+        changed.append(it)
+
+    # AI要約（上限件数まで。新しい記事を優先）
+    limit = scfg.get("max_ai_per_run", 200)
+    ai = summarize_batch(changed[:limit], scfg)
+    to_notify: list[Item] = []
+    for it in changed:
+        resum = it.meta.pop("_resummarize", False)
+        it.summary = ai.get(it.uid) or (prev.get(it.uid) if resum and prev.get(it.uid) else summarize_rule(it))
         state.record(it)
+        if resum:
+            continue
         if state.first_run and not cfg.get("notify", {}).get("notify_on_first_run", False):
             continue
         if it.is_update and not notify_updates.get(it.kind, False):

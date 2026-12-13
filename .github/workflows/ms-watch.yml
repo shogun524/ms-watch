@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  models: read        # GitHub Models（無料のAI要約）を使うため
 
 concurrency:
   group: ms-watch
@@ -28,6 +29,7 @@ jobs:
 
       - name: Run watcher
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_SERVER: ${{ secrets.NTFY_SERVER }}

@@ -56,11 +56,16 @@ graph:
     lookback_days: 14
     keywords: [copilot]
 
-# ---------------- 要約 ----------------
-#   ANTHROPIC_API_KEY があれば AI 要約、無ければ本文の要点を抜き出すルールベース要約
+# ---------------- 要約（日本語） ----------------
+#   GitHub Actions 上では GitHub Models（無料・キー登録不要）で日本語要約します
+#   ANTHROPIC_API_KEY を登録すれば Claude でも要約できます（provider: anthropic）
 summary:
-  model: claude-haiku-5-5
-  max_ai_per_run: 25             # 1回の実行で AI 要約する最大件数（コスト上限）
+  provider: auto                 # auto / github / anthropic
+  github_model: openai/gpt-4.1-mini
+  anthropic_model: claude-haiku-5-5
+  batch_size: 8                  # 1回のAI呼び出しでまとめて要約する件数
+  request_interval_sec: 5        # 呼び出し間隔（無料枠の回数制限対策）
+  max_ai_per_run: 200            # 1回の実行で要約する最大件数
 
 # ---------------- 通知 ----------------
 #   通知先は環境変数で指定（設定したものすべてに送信）
