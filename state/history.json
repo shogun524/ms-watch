@@ -1,5 +1,116 @@
 [
  {
+  "kind": "incident",
+  "source": "Azure Status",
+  "uid": "Azure Status:azure-storage-experiencing-issues-across-multiple-regions",
+  "title": "Azure Storage experiencing issues across multiple regions",
+  "link": "https://azure.status.microsoft/en-us/status/",
+  "published": "2026-12-13T18:00:00+00:00",
+  "raw_text": "What happened \n Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources. Other Azure services that depend on the impacted storage infrastructure may also experience disruption.\n What we currently understand \n Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage. This component, known as the Host Agent (RDAgent), is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.\n Our initial analysis has found no evidence of a cybersecurity event. We have identified indications of memory corruption within the Host Agent, which may explain why it is failing to start or remain operational.\n Based on the timing of the issue and the reduction in new server failures after deployment activity was paused, we believe the failures may be associated with a recent software or configuration change. However, we have not yet confirmed the specific change or the underlying root cause, and our investigation is continuing.\n Mitigation and recovery \n We see a strong signs of recovery across regions and services with approximately 80% of impacted VMs recovered. SQL DB, MySQL, and other data platforms continue to see steady improvements. We continue rolling this recovery procedure for next set of storage stamps. The recovery process is designed to run in parallel across impacted storage clusters, allowing us to accelerate restoration beyond the manual recovery efforts already underway. We will continue to monitor the results closely to confirm that recovered servers remain healthy and that storage availability improves.\n Next steps \n Our immediate priority remains restoring affected storage resources safely and at scale while continuing to investigate the underlying cause of the Host Agent failures.\n We are closely monitoring the rollout procedure as resources and services across regions continue to recover. There is a subset of stamps which need additional investigation and manual recovery effort and are being worked in parallel.\n We will continue to provide more updates on overall recovery status or as events warrant.",
+  "meta": {
+   "tags": [
+    "Web Apps",
+    "Azure Cosmos DB",
+    "Azure Data Explorer",
+    "Container Registry",
+    "Key Vault",
+    "Logic Apps",
+    "Service Bus",
+    "Storage Accounts",
+    "Virtual Machine Scale Sets",
+    "Virtual Machines",
+    "Central US",
+    "East Asia",
+    "East US",
+    "East US 2",
+    "France Central",
+    "Japan East",
+    "Korea Central",
+    "North Central US",
+    "North Europe",
+    "Norway West",
+    "Southeast Asia",
+    "Switzerland North",
+    "West Central US",
+    "West Europe",
+    "Australia Central",
+    "Australia Central 2",
+    "Australia East",
+    "Australia Southeast",
+    "Brazil South",
+    "Canada Central",
+    "Canada East",
+    "Central India",
+    "France South",
+    "Germany North",
+    "Germany West Central",
+    "Japan West",
+    "Korea South",
+    "Norway East",
+    "South Africa North",
+    "South Africa West",
+    "South Central US",
+    "South India",
+    "Switzerland West",
+    "UAE Central",
+    "UAE North",
+    "UK South",
+    "UK West",
+    "West India",
+    "West US",
+    "West US 2",
+    "Public Non-Regional"
+   ],
+   "status": "発生中",
+   "resolved": false
+  },
+  "version": "7fa28dbfd6cdc502",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "障害",
+   "headline": "Azure Storageで複数リージョンにまたがる大規模障害が発生",
+   "overview": "複数リージョンでAzure Storageのインフラストラクチャに問題が発生し、ストレージリソースの利用不可や依存サービスの障害を引き起こしています。ホストエージェントのメモリ破損が原因と見られ、現在復旧作業が進められています。",
+   "details": [
+    "2026年12月13日17時30分（UTC）頃から複数リージョンで発生しています。",
+    "ストレージ基盤を管理するホストエージェントの異常終了や起動失敗が原因です。",
+    "サイバーセキュリティ攻撃の証拠はなく、メモリ破損や最近のソフトウェア変更が関連しています。",
+    "仮想マシンなどの影響を受けたリソースの約80%で回復が見られます。",
+    "現在も未復旧のリソースに対して並行して復旧作業と監視が続けられています。"
+   ],
+   "points": [
+    "2026年12月13日17時30分（UTC）頃から複数リージョンで発生しています。",
+    "ストレージ基盤を管理するホストエージェントの異常終了や起動失敗が原因です。",
+    "サイバーセキュリティ攻撃の証拠はなく、メモリ破損や最近のソフトウェア変更が関連しています。"
+   ],
+   "timeline": "発生 2026年12月13日17時30分（UTC） → 順次復旧中",
+   "who": "Azure上でシステムやサービスを利用している開発・運用部門",
+   "license": "Azure",
+   "impact": {
+    "level": "高",
+    "reason": "製造業のグループ全体で利用するMicrosoft 365や基幹システムを支えるAzure基盤に影響が及ぶ可能性があり、業務に大きな支障をきたすため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "社内システムや関連サービスの稼働状況を確認し、必要に応じて利用者への通知や代替手順の案内を行うこと。",
+   "user_action": "社内システムやクラウドサービスでアクセスエラーが発生した場合は、情報システム部門からのアナウンスを確認すること。",
+   "action": "社内システムや関連サービスの稼働状況を確認し、必要に応じて利用者への通知や代替手順の案内を行うこと。",
+   "caution": "日本を含む複数のリージョンが影響対象に含まれており、依存する他のサービスへの波及に注意が必要です。",
+   "terms": [
+    {
+     "term": "Azure Storage",
+     "desc": "マイクロソフトが提供するクラウド上の大規模なデータ保存場所のこと"
+    },
+    {
+     "term": "リージョン",
+     "desc": "クラウドサービスが設置されているデータセンターの地域のこと"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-14T02:40:14.700866+00:00"
+ },
+ {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:579901",
@@ -7254,18 +7365,43 @@
   },
   "version": "9a6d63592facbd71",
   "summary": {
-   "headline": "Copilot at Microsoft Ignite: Expanding what’s possible with…",
-   "points": [
-    "Explore new Microsoft Copilot experiences and capabilities announced at Microsoft Ignite 2026, including Home, Autopilo…",
-    "The post Copilot at Microsoft Ignite: Expanding what’s possible with intelligence built for work appeared first on Micr…"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Microsoft Igniteで発表されたCopilotの新機能と拡張",
+   "overview": "Microsoft Ignite 2026にて、HomeやAutopilot、Workspaces、Codeなど、仕事向けAIであるMicrosoft Copilotの新しい体験や機能が発表されました。これにより、日常業務や開発作業におけるAIの活用範囲が大きく広がります。",
+   "details": [
+    "Home、Autopilot、Workspaces、Codeなどの新しいCopilot体験が発表されました。",
+    "仕事向けに構築されたAI機能により、業務の可能性をさらに拡大します。",
+    "詳細はそれぞれの新機能ごとの展開に沿って順次提供されます。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "points": [
+    "Home、Autopilot、Workspaces、Codeなどの新しいCopilot体験が発表されました。",
+    "仕事向けに構築されたAI機能により、業務の可能性をさらに拡大します。",
+    "詳細はそれぞれの新機能ごとの展開に沿って順次提供されます。"
+   ],
+   "timeline": "Microsoft Ignite 2026にて発表",
+   "who": "Microsoft 365 Copilotを利用するすべての社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "低",
+    "reason": "現時点ではイベントでの発表情報の紹介であり、自社の環境ですぐに何らかの対応や変更が必要になるものではないため。",
+    "paid": "新しい機能が順次利用可能になることで、業務効率化の選択肢が広がります。",
+    "free": "無償版Copilot Chatの直接的な新機能の適用範囲は限られる場合があります。"
+   },
+   "admin_action": "",
+   "user_action": "今後の新機能の追加に関する社内からの案内を確認する。",
+   "action": "今後の新機能の追加に関する社内からの案内を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Microsoft Ignite",
+     "desc": "マイクロソフトが主催するITプロフェッショナルおよび開発者向けの大規模イベント"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:59:02.406676+00:00"
+  "seen_at": "2026-12-14T02:40:14.701021+00:00"
  },
  {
   "kind": "copilot",
@@ -7398,19 +7534,43 @@
   },
   "version": "530aeb5e28b51ac7",
   "summary": {
-   "headline": "What AI at work really costs",
-   "points": [
-    "What does AI at work really cost?",
-    "New research compares the total cost of leading enterprise AI options and explores the factors that can shape the cost…",
-    "The post What AI at work really costs appeared first on Microsoft Copilot Blog ."
+   "v": 3,
+   "engine": "ai",
+   "label": "お知らせ",
+   "headline": "企業のAI導入における本当のコストを比較する新調査",
+   "overview": "主要なエンタープライズAIオプションの総所有コストを比較し、日常的および高度なAI業務のコストを形作る要因を探る新しい調査結果が公開されました。AI導入にかかる費用対効果やコスト構成要素を検討するための資料となります。",
+   "details": [
+    "主要なエンタープライズAIオプションの総コストを比較しています。",
+    "日常的および高度なAI業務のコストに影響する要因を解説しています。",
+    "Work IQに関する最新の調査や洞察を提供します。"
    ],
-   "who": "",
+   "points": [
+    "主要なエンタープライズAIオプションの総コストを比較しています。",
+    "日常的および高度なAI業務のコストに影響する要因を解説しています。",
+    "Work IQに関する最新の調査や洞察を提供します。"
+   ],
+   "timeline": "2026年公開",
+   "who": "AIの導入やコスト管理を検討するIT管理者・経営企画部門",
+   "license": "なし",
+   "impact": {
+    "level": "低",
+    "reason": "情報提供を目的とした調査レポートの公開であり、直接的なシステム変更や業務への影響はないため。",
+    "paid": "AI導入の費用対効果やコスト構造についての理解が深まります。",
+    "free": "AI導入の費用対効果やコスト構造についての理解が深まります。"
+   },
+   "admin_action": "",
+   "user_action": "",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "caution": "",
+   "terms": [
+    {
+     "term": "総所有コスト",
+     "desc": "製品の購入費用だけでなく、導入や運用、維持にかかるすべての費用のこと"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:59:02.406697+00:00"
+  "seen_at": "2026-12-14T02:40:14.701075+00:00"
  },
  {
   "kind": "copilot",
@@ -7659,19 +7819,43 @@
   },
   "version": "652224a74a8518d1",
   "summary": {
-   "headline": "Bringing Claude models in Microsoft Copilot into the EU Dat…",
-   "points": [
-    "Greater model choice, consistent protection.",
-    "Claude models are coming to the EU Data Boundary in Microsoft Copilot.",
-    "The post Bringing Claude models in Microsoft Copilot into the EU Data Boundary appeared first on Microsoft Copilot Blog…"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Microsoft CopilotにClaudeモデルがEUデータ境界に追加",
+   "overview": "Microsoft Copilotにおいて、より多くのモデル選択肢と一貫した保護を提供するため、ClaudeモデルがEUデータ境界（EU Data Boundary）の対象として導入されます。これにより、欧州の厳格なデータ保護要件を満たしながら外部のAIモデルを利用できるようになります。",
+   "details": [
+    "Microsoft CopilotでClaudeモデルが利用可能になります。",
+    "EUデータ境界内に組み込まれることで、一貫したデータ保護が適用されます。",
+    "ユーザーにより多くのAIモデルの選択肢を提供します。"
    ],
-   "who": "",
+   "points": [
+    "Microsoft CopilotでClaudeモデルが利用可能になります。",
+    "EUデータ境界内に組み込まれることで、一貫したデータ保護が適用されます。",
+    "ユーザーにより多くのAIモデルの選択肢を提供します。"
+   ],
+   "timeline": "順次提供",
+   "who": "EUデータ境界に関連する地域や、多様なAIモデルを利用するユーザー",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "EUデータ境界（EU Data Boundary）を対象とした変更であり、日本のテナント環境には直接影響しないため。",
+    "paid": "日本国内の環境においては直接的な変更はありません。",
+    "free": "日本国内の環境においては直接的な変更はありません。"
+   },
+   "admin_action": "",
+   "user_action": "",
    "action": "",
-   "label": "",
-   "engine": "rule"
+   "caution": "欧州のデータ保護規制に準拠した機能であり、日本国内の利用環境には適用されません。",
+   "terms": [
+    {
+     "term": "EUデータ境界",
+     "desc": "欧州連合内で処理・保存される顧客データを域外に出さないようにする仕組み"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-13T14:59:02.406716+00:00"
+  "seen_at": "2026-12-14T02:40:14.701112+00:00"
  },
  {
   "kind": "copilot",
