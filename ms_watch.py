@@ -807,6 +807,19 @@ table.info th{text-align:left;white-space:nowrap;color:var(--sub);font-weight:60
 table.info td{padding:3px 0}
 .act{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:.88rem}
 .terms{font-size:.82rem;color:var(--sub);margin-top:6px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:.85rem}
+.tools button.on{background:#ffb900;border-color:#ffb900;color:#1b1f24;font-weight:600}
+.rbox{display:none;margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:8px;font-size:.88rem}
+.rbox.open{display:block}.rbox label{display:block;margin:4px 0}
+.rbox input,.rbox textarea{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rbox textarea{width:100%;min-height:52px}.rbox .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rbox .row button{border:1px solid var(--blu);background:var(--blu);color:#fff;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.85rem}
+.rbox .row button.sub{background:transparent;color:var(--blu)}
+.rbadge{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;font-size:.8rem;background:#e8f1fb;color:var(--blu)}
+.rbadge.due{background:var(--red);color:#fff}.memo{font-size:.85rem;margin-top:4px;color:var(--sub)}
+.duebar{max-width:960px;margin:8px auto 0;padding:0 16px}.duebar div{background:#fde7ea;color:#7a1023;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:.9rem}
+@media (prefers-color-scheme:dark){.rbadge{background:#1d2b3a}.duebar div{background:#3b1820;color:#ffb3c0}}
 </style></head><body>
 <header><h1>Microsoft 障害 & Copilot 新機能ウォッチ</h1>
 <div class="upd">最終更新: __UPDATED__ JST</div>
@@ -814,7 +827,9 @@ table.info td{padding:3px 0}
 <nav><button data-f="all" class="on">すべて</button><button data-f="active">🚨 発生中の障害</button>
 <button data-f="incident">障害履歴</button><button data-f="copilot">✨ Copilot</button>
 <button data-f="impact">🔴🟡 自社に影響あり</button>
+<button data-f="saved" id="savedBtn">⭐ 保存済み</button>
 <input id="q" placeholder="キーワードで絞り込み（例: Teams, Word）"></nav>
+<div class="duebar" id="duebar"></div>
 <main id="list"></main>
 <script>
 const DATA=__DATA__;
@@ -822,15 +837,53 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const PH={"In development":"開発中","Rolling out":"展開中","Launched":"提供済み","Preview":"プレビュー","General Availability":"一般提供","Cancelled":"中止"};
 const jst=iso=>{if(!iso)return"";const d=new Date(iso);return d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})};
 let filter="all";
+const KEY="msw_saved_v1";
+let SAVED={};try{SAVED=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){SAVED={}}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVED))}catch(e){}};
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
+const isDue=u=>SAVED[u]&&SAVED[u].remind&&SAVED[u].remind<=today();
+const byUid=Object.fromEntries(DATA.map(d=>[d.uid,d]));
+function ics(d,date,memo){
+  const s=d.summary||{},dt=date.replace(/-/g,"");
+  const e=t=>String(t||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const desc=[memo?("メモ: "+memo):"",s.overview||"",(s.details||[]).map(x=>"・"+x).join("\n"),s.timeline?("時期: "+s.timeline):"",d.link||""].filter(Boolean).join("\n");
+  const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MS Watch//JP","BEGIN:VEVENT",
+    "UID:"+btoa(unescape(encodeURIComponent(d.uid))).replace(/[^A-Za-z0-9]/g,"")+"@ms-watch",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+    "DTSTART;TZID=Asia/Tokyo:"+dt+"T090000","DTEND;TZID=Asia/Tokyo:"+dt+"T093000",
+    "SUMMARY:"+e("[MS Watch] "+(s.headline||d.title)),"DESCRIPTION:"+e(desc),d.link?"URL:"+d.link:"",
+    "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT0M","DESCRIPTION:"+e(s.headline||d.title),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));
+  a.download="ms-watch-"+dt+".ics";document.body.appendChild(a);a.click();a.remove();
+}
+function toggleSave(u){if(SAVED[u]){if(SAVED[u].remind&&!confirm("リマインドとメモも消えます。保存を解除しますか？"))return;delete SAVED[u]}else SAVED[u]={at:Date.now()};persist();render()}
+function setRemind(u,cal){
+  const box=document.querySelector(`[data-rbox="${CSS.escape(u)}"]`);
+  const date=box.querySelector("input").value,memo=box.querySelector("textarea").value.trim();
+  if(!date){alert("日付を選んでください");return}
+  SAVED[u]={...(SAVED[u]||{at:Date.now()}),remind:date,memo};persist();
+  if(cal)ics(byUid[u],date,memo);render();
+}
+function clearRemind(u){if(SAVED[u]){delete SAVED[u].remind;persist();render()}}
+function openR(u){document.querySelector(`[data-rbox="${CSS.escape(u)}"]`).classList.toggle("open")}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const u=b.dataset.u;
+  ({save:()=>toggleSave(u),open:()=>openR(u),set:()=>setRemind(u,false),cal:()=>setRemind(u,true),clr:()=>clearRemind(u)})[b.dataset.act]()});
 function render(){
   const q=document.getElementById("q").value.trim().toLowerCase();
   const rows=DATA.filter(d=>{
     if(filter==="active"&&!(d.kind==="incident"&&!d.meta.resolved))return false;
     if(filter==="incident"&&d.kind!=="incident")return false;
     if(filter==="copilot"&&d.kind!=="copilot")return false;
+    if(filter==="saved"&&!SAVED[d.uid])return false;
+    if(filter==="due"&&!isDue(d.uid))return false;
     if(filter==="impact"&&!["高","中"].includes((d.summary.impact||{}).level))return false;
     if(q&&!JSON.stringify([d.title,d.summary,d.meta,d.source]).toLowerCase().includes(q))return false;
     return true});
+  if(filter==="saved"||filter==="due")rows.sort((a,b)=>((SAVED[a.uid].remind||"9")>(SAVED[b.uid].remind||"9")?1:-1));
+  const n=Object.keys(SAVED).filter(u=>byUid[u]).length;document.getElementById("savedBtn").textContent=`⭐ 保存済み（${n}）`;
+  const due=Object.keys(SAVED).filter(u=>byUid[u]&&isDue(u));
+  document.getElementById("duebar").innerHTML=due.length?`<div onclick="setF('due')">⏰ リマインドの日を迎えた記事が ${due.length}件 あります（タップで表示）</div>`:"";
   const el=document.getElementById("list");
   if(!rows.length){el.innerHTML='<div class="empty">該当する情報はありません</div>';return}
   el.innerHTML=rows.map(d=>{
@@ -855,6 +908,17 @@ function render(){
       ${acts.map(a=>`<div class="act"><b>${a[0]}:</b> ${esc(a[1])}</div>`).join("")}
       ${s.caution?`<div class="act"><b>⚠ 注意点:</b> ${esc(s.caution)}</div>`:""}
       ${terms?`<div class="terms">📖 ${terms}</div>`:""}
+      ${(()=>{const sv=SAVED[d.uid],u=esc(d.uid);
+        const rb=sv&&sv.remind?`<div class="rbadge ${isDue(d.uid)?"due":""}">⏰ ${sv.remind.replace(/-/g,"/")} にリマインド${isDue(d.uid)?"（今日以前）":""}</div>`:"";
+        const memo=sv&&sv.memo?`<div class="memo">📝 ${esc(sv.memo)}</div>`:"";
+        const def=(sv&&sv.remind)||new Date(Date.now()+7*864e5).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
+        return `${rb}${memo}<div class="tools"><button data-act="save" data-u="${u}" class="${sv?"on":""}">${sv?"★ 保存済み":"☆ 保存"}</button>
+          <button data-act="open" data-u="${u}">⏰ リマインド${sv&&sv.remind?"を変更":""}</button></div>
+          <div class="rbox" data-rbox="${u}"><label>リマインドする日 <input type="date" value="${def}" min="${today()}"></label>
+          <label>メモ（任意）<textarea placeholder="例: 情シスに展開時期を確認する">${esc((sv&&sv.memo)||"")}</textarea></label>
+          <div class="row"><button data-act="cal" data-u="${u}">📅 保存してカレンダーに追加</button><button class="sub" data-act="set" data-u="${u}">このサイトだけに保存</button>
+          ${sv&&sv.remind?`<button class="sub" data-act="clr" data-u="${u}">リマインド解除</button>`:""}</div>
+          <div class="memo">「カレンダーに追加」を押すと、その日の9:00に通知が鳴る予定ファイル（.ics）が開きます。</div></div>`})()}
       <div class="orig">原題: ${esc(d.title)} ${d.link?`— <a href="${esc(d.link)}" target="_blank" rel="noopener">原文を開く</a>`:""}</div>
     </article>`}).join("");
 }
@@ -862,7 +926,8 @@ const act=DATA.filter(d=>d.kind==="incident"&&!d.meta.resolved).length;
 const wk=Date.now()-7*864e5;
 const cop7=DATA.filter(d=>d.kind==="copilot"&&new Date(d.published)>wk).length;
 document.getElementById("stats").innerHTML=`<div class="stat"><b style="color:var(--red)">${act}</b>発生中の障害</div><div class="stat"><b style="color:var(--blu)">${cop7}</b>Copilot新着（7日）</div><div class="stat"><b style="color:var(--amb)">${DATA.filter(d=>["高","中"].includes((d.summary.impact||{}).level)).length}</b>自社に影響あり</div><div class="stat"><b>${DATA.length}</b>件 保存中</div>`;
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render()});
+function setF(f){filter=f;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.f===f||(f==="due"&&x.dataset.f==="saved")));render();window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setF(b.dataset.f));
 document.getElementById("q").oninput=render;render();
 </script></body></html>
 """
