@@ -1,5 +1,537 @@
 [
  {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583088",
+  "title": "Microsoft Copilot (Microsoft 365): AI in SharePoint",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583088",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "AI in SharePoint transforms how teams build solutions, publish content, and organize information using AI. With AI in SharePoint, you start with intent, describe it in natural language, and move directly to working solutions that reflect how your business actually operates. This is a multi‑turn, collaborative experience that spans site, page, list, and library creation, configuration, and consumption.\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "DoD",
+    "SharePoint",
+    "SharePoint Syntex",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "2ea8f20474c2538e",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePointで自然言語を使ってサイトやページ等を構築可能に",
+   "overview": "SharePointにおけるAI機能の刷新により、自然言語で意図を伝えるだけでサイトやページ、リスト、ライブラリの作成や設定ができるようになります。ビジネスの実態に合わせたソリューションの構築、コンテンツの公開、情報の整理の仕方が大きく変わるため重要です。",
+   "details": [
+    "自然言語で指示を記述し、動作するソリューションへ直接移行できます",
+    "サイト、ページ、リスト、ライブラリの作成と設定に対応します",
+    "複数回のやり取りを行いながら進める共同作業型の体験を提供します"
+   ],
+   "points": [
+    "自然言語で指示を記述し、動作するソリューションへ直接移行できます",
+    "サイト、ページ、リスト、ライブラリの作成と設定に対応します",
+    "複数回のやり取りを行いながら進める共同作業型の体験を提供します"
+   ],
+   "timeline": "一般提供 2027年2月予定",
+   "who": "SharePointを利用するすべての社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "全社員が利用するSharePointの構築方法が変わるため、一部のサイト管理者や利用者に影響します。",
+    "paid": "自然言語で簡単にSharePointサイトやページを作成できるようになります。",
+    "free": "影響はありません。"
+   },
+   "admin_action": "新機能の検証を行い、社内での展開方法を検討する。",
+   "user_action": "",
+   "action": "新機能の検証を行い、社内での展開方法を検討する。",
+   "caution": "",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.241927+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:582729",
+  "title": "Microsoft Copilot (Microsoft 365): Choose the AI model and reasoning effort in SharePoint and OneDrive",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=582729",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "Users whose organization has enabled Copilot Credits can choose which AI model Copilot in SharePoint and OneDrive uses, and set how much reasoning effort it applies, from Light to Max. Auto remains the default and is included with Microsoft 365 Copilot; choosing a specific model uses Copilot Credits for that chat. Admins control which model providers are available in their organization.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "OneDrive",
+    "SharePoint",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "ed7b41c75fcfc7ee",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePointとOneDriveでAIモデルや思考レベルの選択が可能に",
+   "overview": "SharePointおよびOneDriveのCopilotで、使用するAIモデルや推論の度合いを手動で選択できるようになります。組織でCopilot Creditsが有効な場合に利用でき、より柔軟なAIの活用が可能になります。",
+   "details": [
+    "Copilotが使用するAIモデルを選択できるようになります",
+    "推論の労力をLightからMaxまで設定できます",
+    "既定値はAutoのままで、Microsoft 365 Copilotに含まれます",
+    "特定のモデルを選択すると、そのチャットに対してCopilot Creditsが消費されます",
+    "管理者は組織で利用可能なモデルプロバイダーを制御できます"
+   ],
+   "points": [
+    "Copilotが使用するAIモデルを選択できるようになります",
+    "推論の労力をLightからMaxまで設定できます",
+    "既定値はAutoのままで、Microsoft 365 Copilotに含まれます"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "SharePointおよびOneDriveを利用する有償Copilotユーザー、管理者",
+   "license": "Microsoft 365 Copilot, Copilot Credits",
+   "impact": {
+    "level": "低",
+    "reason": "詳細なモデル選択機能であり、現時点では一部の高度な利用者に限定されるため。",
+    "paid": "用途に応じてAIモデルや思考の深さを選べるようになります。",
+    "free": "無償版では利用できません。"
+   },
+   "admin_action": "利用可能なモデルプロバイダーの制御設定を確認する。",
+   "user_action": "",
+   "action": "利用可能なモデルプロバイダーの制御設定を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Copilot Credits",
+     "desc": "特定のAIモデルや追加機能を利用するためのクレジット"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.241983+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:579900",
+  "title": "Microsoft Copilot (Microsoft 365): Create and Update CRM records from Sales Agent",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=579900",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "Sellers can keep CRM up to date while working in Sales Agent. Using natural-language requests, they can create new CRM records, update existing information, and delete records that are no longer needed, without switching away from the conversation to maintain data in a separate application. This helps sellers capture new information and reflect changes as their customer relationships and deals progress.\n Public preview is planned for mid-December 2026 for Dynamics 365 Sales customers. Record creation, updates, and deletion are off by default and must be explicitly enabled by an administrator for the environment. Actions respect the seller's existing CRM permissions.\nGA date: June CY2027\nPreview date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "31deb17478739dbe",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Sales Agentから自然言語でCRMレコードの作成・更新が可能に",
+   "overview": "Sales Agentで作業しながら、自然言語の指示でCRMレコードの新規作成や既存情報の更新、削除ができるようになります。別アプリケーションに切り替える必要がなくなるため、顧客との関係や商談の進捗管理を効率的に行えるようになり重要です。",
+   "details": [
+    "自然言語のリクエストでCRMの新規レコード作成や更新、削除が行えます",
+    "別アプリケーションに切り替えることなく会話の中でデータを維持できます",
+    "パブリックプレビューは2026年12月中旬を予定しています",
+    "レコードの作成・更新・削除機能は初期状態ではオフになっています",
+    "管理者が環境に対して明示的に有効化する必要があります"
+   ],
+   "points": [
+    "自然言語のリクエストでCRMの新規レコード作成や更新、削除が行えます",
+    "別アプリケーションに切り替えることなく会話の中でデータを維持できます",
+    "パブリックプレビューは2026年12月中旬を予定しています"
+   ],
+   "timeline": "プレビュー 2026年12月中旬 → 一般提供 2027年6月予定",
+   "who": "Dynamics 365 Salesを利用する営業部門の社員",
+   "license": "Microsoft 365 Copilot, Dynamics 365 Sales",
+   "impact": {
+    "level": "中",
+    "reason": "Dynamics 365を利用している営業部門の業務効率に直接影響するため。",
+    "paid": "Sales Agentから直接CRMのデータを操作できるようになります。",
+    "free": "影響はありません。"
+   },
+   "admin_action": "プレビュー利用に向けた環境での機能の有効化と権限の確認を行う。",
+   "user_action": "Sales Agentを活用したCRMデータ更新の方法を把握する。",
+   "action": "プレビュー利用に向けた環境での機能の有効化と権限の確認を行う。",
+   "caution": "機能は既定でオフになっており、管理者の有効化が必要です。アクションは販売者の既存のCRM権限に従います。",
+   "terms": [
+    {
+     "term": "CRM",
+     "desc": "顧客との関係を管理するシステム（Dynamics 365など）"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.242019+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:570469",
+  "title": "Microsoft Copilot (Microsoft M365): Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=570469",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files is user's working files — such as scanned contracts in Word, text from tables, text from images — content that was previously difficult to search and find.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "58182909a9b4d1c1",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "機能改善",
+   "headline": "WordやPowerPointの画像内テキストの検索精度が向上",
+   "overview": "Copilot Chatにおいて、WordやPowerPointファイルに埋め込まれた画像内のテキストに対する検索マッチング精度が向上します。スキャンされた契約書や表、画像内のテキストなど、これまで見つけにくかったコンテンツの検索が容易になり重要です。",
+   "details": [
+    "WordやPowerPointに埋め込まれた画像内のテキストをより正確に検索できます",
+    "スキャンされた契約書、表、画像からのテキスト抽出に対応します",
+    "これまで見つけにくかったファイル内のコンテンツを発見しやすくなります"
+   ],
+   "points": [
+    "WordやPowerPointに埋め込まれた画像内のテキストをより正確に検索できます",
+    "スキャンされた契約書、表、画像からのテキスト抽出に対応します",
+    "これまで見つけにくかったファイル内のコンテンツを発見しやすくなります"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "WordやPowerPoint、Copilotを利用するすべての社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "日常的に使うWordやPowerPointでの情報検索の利便性が全社的に向上するため。",
+    "paid": "画像内のテキストも含めてCopilot Chatで効率的に探せるようになります。",
+    "free": "影響はありません。"
+   },
+   "admin_action": "",
+   "user_action": "画像化された書類やテキストもCopilotで検索できることを知っておく。",
+   "action": "画像化された書類やテキストもCopilotで検索できることを知っておく。",
+   "caution": "",
+   "terms": []
+  },
+  "is_update": true,
+  "seen_at": "2026-12-15T13:54:14.242045+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:567886",
+  "title": "Planner: AI-generated Status Reports in Planner Agent",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=567886",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "AI-powered Status Report in Planner Agent turns your plan data into a polished, stakeholder-ready update in minutes. Just ask Planner Agent for a status report and it pulls your task data and transforms it into a clear narrative covering overall status, progress, risks, and what's next. You can easily customize the report to your needs by specifying the audience, tone, length, and sections you want.\nGA date: October CY2026\nPreview date: August CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Planner",
+    "Microsoft Copilot (Microsoft 365)",
+    "Desktop",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "2b616183d6369323",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Planner AgentでAIによるステータスレポート作成",
+   "overview": "Planner Agentに話しかけるだけで、タスクデータから進捗やリスクをまとめたステータスレポートを数分で作成できるようになります。対象者やトーン、長さを指定してカスタマイズできるため、関係者向けの報告資料作成の効率が大幅に向上します。",
+   "details": [
+    "Planner Agentにステータスレポートの作成を依頼できます",
+    "タスクデータを基に、全体状況、進捗、リスク、今後の予定を自動で文章化します",
+    "対象者、トーン、長さ、含めるセクションを指定して簡単にカスタマイズできます",
+    "計画データから関係者向けの洗練された更新情報を短時間で生成します"
+   ],
+   "points": [
+    "Planner Agentにステータスレポートの作成を依頼できます",
+    "タスクデータを基に、全体状況、進捗、リスク、今後の予定を自動で文章化します",
+    "対象者、トーン、長さ、含めるセクションを指定して簡単にカスタマイズできます"
+   ],
+   "timeline": "プレビュー 2026年8月 → 一般提供 2026年10月",
+   "who": "Plannerを利用しているすべての社員",
+   "license": "",
+   "impact": {
+    "level": "中",
+    "reason": "製造業でプロジェクト管理やタスク管理にPlannerを使う部署の業務効率化につながるため。",
+    "paid": "Planner Agentを通じてスムーズにレポート作成機能を利用できる。",
+    "free": "Planner Agentを利用するためのライセンスや機能が対象外となる可能性がある。"
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Planner Agent",
+     "desc": "Planner上で動作し、タスクデータの整理やレポート作成を支援するAI機能。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.242068+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:566701",
+  "title": "Microsoft Copilot (Microsoft 365): Edit your document with Copilot in PowerPoint in Government Clouds",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=566701",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "Copilot in PowerPoint helps you create, edit, and refine presentations through natural language—right inside your deck. Start a new presentation or build on an existing one by asking Copilot to generate slides, update content, improve layouts, and polish design, all while preserving your formatting, structure, and branding. Copilot can also connect to your brand kit to apply branded templates, insert brand-approved images, and check for brand compliance. Available to Microsoft 365 Copilot (Premium) users.\nGA date: October CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "GCC High",
+    "PowerPoint",
+    "Microsoft Copilot (Microsoft 365)",
+    "Desktop",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "b17d1fd7306e7b8f",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "政府機関向けクラウドのPowerPointでCopilot編集",
+   "overview": "政府機関向けのクラウド環境において、PowerPointでCopilotを使ったプレゼンテーションの作成や編集ができるようになりました。自然言語を使ってスライドの生成やレイアウトの改善を行いつつ、ブランドのガイドラインに沿ったデザインや画像の適用が可能です。本機能は有償のMicrosoft 365 Copilotライセンスを持つユーザーが利用できます。",
+   "details": [
+    "自然言語の指示でスライドの新規作成や内容の更新ができます",
+    "既存のプレゼンテーションのレイアウト改善やデザインの洗練を行えます",
+    "書式、構造、ブランディングを維持したまま編集できます",
+    "ブランドキットと連携し、テンプレート適用やブランド承認済み画像の挿入が可能です"
+   ],
+   "points": [
+    "自然言語の指示でスライドの新規作成や内容の更新ができます",
+    "既存のプレゼンテーションのレイアウト改善やデザインの洗練を行えます",
+    "書式、構造、ブランディングを維持したまま編集できます"
+   ],
+   "timeline": "一般提供 2026年10月",
+   "who": "政府機関向けクラウドを利用している有償版Copilotユーザー",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "一般企業向けのテナント環境を利用しているため、本記事の政府機関向けクラウド向け機能は対象外となるため。",
+    "paid": "対象外のクラウド環境向けの機能であるため影響はない。",
+    "free": "対象外のクラウド環境向けの機能であるため影響はない。"
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "政府機関向けクラウド環境（GCC High）が対象です。",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.242108+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:561322",
+  "title": "Microsoft Copilot (Microsoft 365): Copilot in PowerPoint for Government clouds",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=561322",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation. You can start a new presentation or build on an existing one, asking Copilot to generate slides, update content, improve layouts, and polish design—while preserving formatting, structure, and branding. Copilot uses your files, meetings, emails, and more to help shape content and iterate quickly, and it connects to your brand kit so you can apply branded templates, insert brand approved images, and check for brand compliance. Available to Microsoft 365 Copilot–licensed users.\nGA date: October CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "GCC",
+    "PowerPoint",
+    "Microsoft Copilot (Microsoft 365)",
+    "Desktop",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "1d9b5448d516d4e3",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "PowerPointでCopilotを使った資料の作成・編集",
+   "overview": "PowerPointで自然な対話を通じて、プレゼンテーション資料の作成、編集、ブラッシュアップができるようになりました。自身のファイルやメール、会議の情報を活用してコンテンツを素早く形にでき、ブランドキットとも連動してガイドラインに準拠した資料を作れます。本機能は有償のMicrosoft 365 Copilotライセンスを持つユーザーが対象です。",
+   "details": [
+    "自然な会話を通じてスライドの生成や内容の更新を行えます",
+    "ファイル、会議、メールなどの情報を使ってコンテンツの作成をすばやく進められます",
+    "書式や構造、ブランディングを維持しながらデザインを洗練させます",
+    "ブランドキットに接続してテンプレートの適用やブランド承認済み画像の挿入が可能です"
+   ],
+   "points": [
+    "自然な会話を通じてスライドの生成や内容の更新を行えます",
+    "ファイル、会議、メールなどの情報を使ってコンテンツの作成をすばやく進められます",
+    "書式や構造、ブランディングを維持しながらデザインを洗練させます"
+   ],
+   "timeline": "一般提供 2026年10月",
+   "who": "PowerPointを利用する有償版Copilotの利用者",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "有償版Copilotを持つ一部の社員のPowerPoint資料作成業務を効率化するため。",
+    "paid": "PowerPoint上で自然言語を用いた資料作成やブラッシュアップの機能を利用できる。",
+    "free": "無償版Copilot ChatではPowerPoint内で直接動作しないため、この機能は利用できない。"
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.242128+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:560318",
+  "title": "Microsoft Teams: AI-powered notes for in-person meetings with Facilitator in Teams Rooms on Windows",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=560318",
+  "published": "2026-12-15T00:07:57+00:00",
+  "raw_text": "In addition to capturing real-time notes and meeting outcomes during scheduled or hybrid meetings, the Facilitator agent assists you with notes, decisions and actions for in-person meetings in Teams Rooms on Windows. Simply invite Facilitator with one tap of the room console. Meeting notes appear on the front of room display or touch board, are available via meeting recap when shared, and deleted if no one selected. Rest assured no data remains in the room. Available with Teams Rooms Pro.\nGA date: October CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "GCC",
+    "Microsoft Copilot (Microsoft 365)",
+    "Microsoft Teams",
+    "Teams and Surface Devices"
+   ],
+   "phase": "Launched"
+  },
+  "version": "57bb8476de2155f0",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Teams Roomsで対面会議のAIノート作成機能",
+   "overview": "Windows版のTeams Roomsにおいて、対面会議のメモや決定事項、アクションアイテムをAIが支援するFacilitatorエージェントが利用できるようになりました。会議室のコンソールでワンタップして招待するだけで、会議室のディスプレイやタッチボードにノートが表示され、会議レカプからも確認できます。データは会議室に残らない仕組みになっており、セキュアに利用できます。",
+   "details": [
+    "Windows版Teams Roomsの対面会議でFacilitatorエージェントを利用できます",
+    "会議室のコンソールを1回タップするだけで簡単に招待できます",
+    "会議のノート、決定事項、アクションアイテムをリアルタイムでサポートします",
+    "作成されたノートは会議室のディスプレイに表示され、会議レカプからも確認可能です",
+    "会議終了後、会議室の端末にはデータが一切残らない設計になっています"
+   ],
+   "points": [
+    "Windows版Teams Roomsの対面会議でFacilitatorエージェントを利用できます",
+    "会議室のコンソールを1回タップするだけで簡単に招待できます",
+    "会議のノート、決定事項、アクションアイテムをリアルタイムでサポートします"
+   ],
+   "timeline": "一般提供 2026年10月",
+   "who": "Teams Roomsを利用する会議の参加者",
+   "license": "Teams Rooms Pro",
+   "impact": {
+    "level": "中",
+    "reason": "社内のTeams Roomsを利用した対面会議での議事録作成や情報共有の効率が向上するため。",
+    "paid": "Teams Rooms Pro環境においてAIによる会議ノート機能を活用できる。",
+    "free": "Teams Rooms Pro環境においてAIによる会議ノート機能を活用できる。"
+   },
+   "admin_action": "Teams Rooms Pro環境の導入状況を確認する。",
+   "user_action": "対面会議時にTeams RoomsのコンソールからFacilitatorを招待して利用する。",
+   "action": "Teams Rooms Pro環境の導入状況を確認する。",
+   "caution": "Teams Rooms Proライセンスが必要です。会議室の端末にはデータは残りません。",
+   "terms": [
+    {
+     "term": "Facilitator",
+     "desc": "会議中のメモや決定事項の整理をAIで支援するエージェント機能。"
+    },
+    {
+     "term": "Teams Rooms",
+     "desc": "会議室向けの専用デバイスやディスプレイでTeams会議を行うためのシステム。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-15T13:54:14.242150+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:577548",
+  "title": "Microsoft Copilot (Microsoft 365): Agent 365 Business Analytics experience",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=577548",
+  "published": "2026-12-14T17:59:32+00:00",
+  "raw_text": "Agent 365 Business Analytics brings AI spend, usage, and value together in one place, helping leaders understand where AI investment is going, what value it’s delivering, and where to invest next. Explore cost across services, models, agents, and users, understand the business use cases AI supports and the value it creates, and forecast future spend to make more informed investment decisions.\nGA date: January CY2027\nPreview date: November CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "GCC",
+    "Microsoft Viva",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "a3f86ec474eebb6e",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "AIの利用状況や投資対効果を一元管理できる機能",
+   "overview": "Agent 365 Business Analyticsは、AIへの投資費用や利用状況、価値をひとまとめにして確認できる新しい機能です。リーダー層がAI投資の現状や得られている価値、今後の投資先を把握するのに役立ちます。コストの可視化やビジネスでの活用事例、将来の支出予測を行い、より良い投資判断を下すことができます。",
+   "details": [
+    "サービス、モデル、エージェント、ユーザーごとのコストを探索できます。",
+    "AIがサポートしているビジネスのユースケースや、それが生み出す価値を理解できます。",
+    "将来の支出を予測し、より確かな投資判断を下すことができます。"
+   ],
+   "points": [
+    "サービス、モデル、エージェント、ユーザーごとのコストを探索できます。",
+    "AIがサポートしているビジネスのユースケースや、それが生み出す価値を理解できます。",
+    "将来の支出を予測し、より確かな投資判断を下すことができます。"
+   ],
+   "timeline": "プレビュー 2026年11月 → 一般提供 2027年1月予定",
+   "who": "経営層、IT部門などの管理者",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "一部の管理者やリーダー層がAIの投資対効果を確認するために利用する機能であるため。",
+    "paid": "有償版Copilotの管理者が利用する機能であり、日常的な利用には直接影響しません。",
+    "free": "無償版のみの社員には影響しません。"
+   },
+   "admin_action": "2027年1月の一般提供に向けて、AI投資の管理やコスト分析における活用方法を確認する。",
+   "user_action": "",
+   "action": "2027年1月の一般提供に向けて、AI投資の管理やコスト分析における活用方法を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Agent 365 Business Analytics",
+     "desc": "AIの費用や利用状況、価値を一元管理して投資判断を助ける機能です。"
+    }
+   ]
+  },
+  "is_update": true,
+  "seen_at": "2026-12-15T13:54:14.242172+00:00"
+ },
+ {
   "kind": "incident",
   "source": "Azure Status",
   "uid": "Azure Status:azure-storage-experiencing-issues-across-multiple-regions",
@@ -1636,66 +2168,6 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:52:20.194202+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:577548",
-  "title": "Microsoft Copilot (Microsoft 365): Agent 365 Business Analytics experience",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=577548",
-  "published": "2026-12-09T00:44:05+00:00",
-  "raw_text": "Agent 365 Business Analytics brings AI spend, usage, and value together in one place, helping leaders understand where AI investment is going, what value it’s delivering, and where to invest next. Explore cost across services, models, agents, and users, understand the business use cases AI supports and the value it creates, and forecast future spend to make more informed investment decisions.\nGA date: December CY2026\nPreview date: November CY2026",
-  "meta": {
-   "tags": [
-    "Launched",
-    "General Availability",
-    "Preview",
-    "Worldwide (Standard Multi-Tenant)",
-    "Microsoft Viva",
-    "Microsoft Copilot (Microsoft 365)",
-    "Web"
-   ],
-   "phase": "Launched"
-  },
-  "version": "759dce85e6b41670",
-  "summary": {
-   "v": 3,
-   "engine": "ai",
-   "label": "新機能",
-   "headline": "Agent 365ビジネス分析機能の提供開始",
-   "overview": "AIの投資額、利用状況、価値を1箇所で把握できるAgent 365 Business Analyticsが提供されます。リーダー層がAI投資の効果測定や今後の投資判断を行うために重要です。",
-   "details": [
-    "AIのコストをサービス、モデル、エージェント、ユーザーごとに探索できます。",
-    "AIがサポートするビジネスユースケースとその価値を把握できます。",
-    "将来の支出を予測し、より情報に基づいた投資決定を支援します。"
-   ],
-   "points": [
-    "AIのコストをサービス、モデル、エージェント、ユーザーごとに探索できます。",
-    "AIがサポートするビジネスユースケースとその価値を把握できます。",
-    "将来の支出を予測し、より情報に基づいた投資決定を支援します。"
-   ],
-   "timeline": "プレビュー 2026年11月 → 一般提供 2026年12月",
-   "who": "経営層、管理者、AI投資の意思決定者",
-   "license": "Microsoft Viva / Microsoft Copilot (Microsoft 365)",
-   "impact": {
-    "level": "中",
-    "reason": "組織全体のAI投資や利用状況を管理する経営層や管理者に関わる機能です。",
-    "paid": "管理者やリーダー層がAIの利用状況やコストを分析できるようになります。",
-    "free": "影響はありません。"
-   },
-   "admin_action": "Agent 365 Business Analyticsの設定と利用状況の確認を行う。",
-   "user_action": "",
-   "action": "Agent 365 Business Analyticsの設定と利用状況の確認を行う。",
-   "caution": "",
-   "terms": [
-    {
-     "term": "Agent 365",
-     "desc": "AIエージェントの管理や分析を行うためのプラットフォームです。"
-    }
-   ]
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:52:20.194227+00:00"
  },
  {
   "kind": "copilot",
@@ -7464,60 +7936,6 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:56:22.115215+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:570469",
-  "title": "Microsoft Copilot (Microsoft M365): Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=570469",
-  "published": "2026-11-17T00:31:56+00:00",
-  "raw_text": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files is user's working files — such as scanned contracts in Word, text from tables, text from images — content that was previously difficult to search and find.\nGA date: December CY2026",
-  "meta": {
-   "tags": [
-    "In development",
-    "General Availability",
-    "Worldwide (Standard Multi-Tenant)",
-    "Microsoft Copilot (Microsoft 365)",
-    "Web"
-   ],
-   "phase": "In development"
-  },
-  "version": "f83b9a5ad046f35e",
-  "summary": {
-   "v": 3,
-   "engine": "ai",
-   "label": "機能改善",
-   "headline": "画像内のテキストも検索できるようになったCopilot Chat",
-   "overview": "Copilot Chatで、WordやPowerPointファイルに埋め込まれた画像内のテキストもより正確に検索できるようになります。これまで見つけにくかったスキャンされた契約書や表、画像に含まれる文字コンテンツが検索対象に含まれ、必要な情報を探しやすくなります。",
-   "details": [
-    "WordやPowerPointに埋め込まれた画像内のテキストを検索できる",
-    "スキャンされた契約書、表、画像内の文字コンテンツが対象に含まれる",
-    "従来は検索が難しかったファイル内の視覚的コンテンツを見つけやすくする",
-    "Copilot Chatの検索精度とヒット率が向上する"
-   ],
-   "points": [
-    "WordやPowerPointに埋め込まれた画像内のテキストを検索できる",
-    "スキャンされた契約書、表、画像内の文字コンテンツが対象に含まれる",
-    "従来は検索が難しかったファイル内の視覚的コンテンツを見つけやすくする"
-   ],
-   "timeline": "プレビュー 2026年10月 → 一般提供 2026年12月予定",
-   "who": "Microsoft 365 CopilotおよびCopilot Chatを利用する全社員",
-   "license": "Microsoft 365 Copilot / Microsoft 365 Copilot Chat（無償版含む）",
-   "impact": {
-    "level": "中",
-    "reason": "全社員がWordやPowerPointを日常的に使い、社内文書の検索効率が全般的に向上するため。",
-    "paid": "有償版Copilotの利用者は、作業ファイル内の画像データも含めてより精度の高い検索や質問ができるようになります。",
-    "free": "無償版Copilot Chatの利用者も、対応するファイルの検索において画像内の文字を活用できるようになります。"
-   },
-   "admin_action": "",
-   "user_action": "画像やスキャンデータを含むWord・PowerPointファイルでも、Copilot Chatから中の文字を検索できることを知っておく。",
-   "action": "画像やスキャンデータを含むWord・PowerPointファイルでも、Copilot Chatから中の文字を検索できることを知っておく。",
-   "caution": "",
-   "terms": []
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:58:11.474593+00:00"
  },
  {
   "kind": "copilot",
