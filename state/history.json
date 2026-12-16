@@ -2,6 +2,69 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:497132",
+  "title": "SharePoint: Text Editor Copilot 'Refine' update",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=497132",
+  "published": "2026-12-16T17:17:08+00:00",
+  "raw_text": "SharePoint is updating the capabilities of its text editor Copilot. Now, you can not only use copilot to rewrite your existing text but also use it to keep writing or add a grounding document. By answering the question \"what do you want copilot to change\", you can perform any number of refinements to your existing content.\nGA date: July CY2025",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "SharePoint",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "ef018e86768dabfb",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePointの文章エディター用Copilotが強化",
+   "overview": "SharePoint上の文章エディターで使えるCopilot機能がアップデートされました。既存の文章の書き換えだけでなく、文章の続きを作成したり、根拠となる資料を追加したりできるようになります。Copilotに指示を出して、より柔軟にコンテンツをブラッシュアップできるようになるため、SharePointでの情報発信作業が効率化します。",
+   "details": [
+    "既存の文章の書き換えに加え、文章の続きをCopilotに書かせることができます。",
+    "Copilotに文章作成の根拠となるドキュメント（参考資料）を追加できるようになります。",
+    "「何を修正したいか」という質問に答えることで、自由にコンテンツをブラッシュアップできます。",
+    "SharePointのWeb版で利用可能です。"
+   ],
+   "points": [
+    "既存の文章の書き換えに加え、文章の続きをCopilotに書かせることができます。",
+    "Copilotに文章作成の根拠となるドキュメント（参考資料）を追加できるようになります。",
+    "「何を修正したいか」という質問に答えることで、自由にコンテンツをブラッシュアップできます。"
+   ],
+   "timeline": "一般提供 2025年7月",
+   "who": "SharePointでページや文章を作成・編集する社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "一部の部署や利用者が日常的に使うSharePointの機能強化であり、文書作成の効率が上がるため。",
+    "paid": "SharePointでの文書作成やページ編集時に、より高度な文章の自動作成や修正ができるようになります。",
+    "free": "無償版Copilot Chatとは直接連携しない機能のため、影響はありません。"
+   },
+   "admin_action": "特に必要な管理作業はありません。",
+   "user_action": "SharePointで文章を作成・編集する際、Copilotの新しい入力欄を使って動作を確認してください。",
+   "action": "特に必要な管理作業はありません。",
+   "caution": "社外秘情報を入力する際は、社内ルールを確認してください。",
+   "terms": [
+    {
+     "term": "SharePoint",
+     "desc": "社内の文書やファイルを共有・管理するためのMicrosoftのサービス"
+    },
+    {
+     "term": "グラウンディングドキュメント",
+     "desc": "AIが回答や文章を作る際の根拠・参考とする元データの文書"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T17:55:34.497175+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:583100",
   "title": "Microsoft Agent 365: FinOps - Agent value metrics",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583100",
@@ -23,19 +86,48 @@
   },
   "version": "9bafcb51f605e9d7",
   "summary": {
-   "headline": "Microsoft Agent 365: FinOps - Agent value metrics",
-   "points": [
-    "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
-    "The metrics appear in the agent registry and in a new Cost tab in agent details, allowing admins to compare what an age…",
-    "GA date: April CY2027"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "AIエージェントの費用対効果を管理センターで確認可能に",
+   "overview": "Microsoft 365 管理センターにおいて、AIエージェントの稼働状況やタスク完了率などの価値指標を確認できるようになります。エージェントの詳細画面に「コスト」タブが追加され、エージェントにかかる費用と完了した仕事を比較できるようになります。管理者にとって、AI投資の費用対効果を把握する重要な機能となります。",
+   "details": [
+    "管理者がMicrosoft 365管理センターでAIエージェントの価値指標を確認できます。",
+    "タスクの完了率などのデータがエージェントレジストリに表示されます。",
+    "新しく追加される「コスト」タブで、費用と完了した作業を比較できます。",
+    "Web版の管理センターで利用できるようになります。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "points": [
+    "管理者がMicrosoft 365管理センターでAIエージェントの価値指標を確認できます。",
+    "タスクの完了率などのデータがエージェントレジストリに表示されます。",
+    "新しく追加される「コスト」タブで、費用と完了した作業を比較できます。"
+   ],
+   "timeline": "プレビュー 2027年2月 → 一般提供 2027年4月予定",
+   "who": "Microsoft 365 および Copilot Studio の管理者",
+   "license": "Microsoft 365 admin center, Microsoft Copilot Studio, Microsoft Agent 365",
+   "impact": {
+    "level": "低",
+    "reason": "IT管理者の運用管理・コスト管理向けの機能であり、一般社員の日常業務には直接影響しないため。",
+    "paid": "直接的な影響はありません。",
+    "free": "影響はありません。"
+   },
+   "admin_action": "プレビュー開始時期に管理センターでの表示内容を確認し、社内のAIエージェントのコスト管理に活用するか検討する。",
+   "user_action": "",
+   "action": "プレビュー開始時期に管理センターでの表示内容を確認し、社内のAIエージェントのコスト管理に活用するか検討する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "AIエージェント",
+     "desc": "特定の業務を自動化・代行するAIプログラム"
+    },
+    {
+     "term": "FinOps",
+     "desc": "クラウドやAIなどのコストと価値を最適化するための管理手法"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-16T06:58:30.579390+00:00"
+  "seen_at": "2026-12-16T17:55:34.497216+00:00"
  },
  {
   "kind": "copilot",
@@ -59,19 +151,47 @@
   },
   "version": "a472a3c3342db360",
   "summary": {
-   "headline": "Data Loss Prevention- DLP Policy Change Insights with Secur…",
-   "points": [
-    "Copilot for Security in DLP can summarize DLP policies.",
-    "This enhancement enables DLP admins to gain insights on coverage of policies viz.",
-    "location, classifiers and notifications, and more."
+   "v": 3,
+   "engine": "ai",
+   "label": "計画中止",
+   "headline": "セキュリティCopilotによるDLPポリシー要約機能の提供が中止",
+   "overview": "Microsoft PurviewのDLP（データ損失防止）機能において予定されていた、Security Copilotによるポリシー要約機能の開発が中止されました。ロードマップ項目の記載が不正確となったため削除されることになり、予定されていた機能は提供されません。そのため、この変更による既存環境への影響や管理者の作業はありません。",
+   "details": [
+    "Security Copilotを用いたDLPポリシーの要約機能の提供が中止されました。",
+    "ロードマップから該当項目が削除されます。",
+    "DLPの適用範囲などをプロンプトで確認する機能は実装されません。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "points": [
+    "Security Copilotを用いたDLPポリシーの要約機能の提供が中止されました。",
+    "ロードマップから該当項目が削除されます。",
+    "DLPの適用範囲などをプロンプトで確認する機能は実装されません。"
+   ],
+   "timeline": "一般提供予定 2027年9月（計画中止）",
+   "who": "Microsoft Purview およびセキュリティの管理者",
+   "license": "Microsoft Purview, Security Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "元々提供されないことになった計画であり、現在の環境や運用に変更は生じないため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "特になし（予定されていた機能が中止されたことを把握しておくだけで十分です）。",
+   "user_action": "",
+   "action": "特になし（予定されていた機能が中止されたことを把握しておくだけで十分です）。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "DLP",
+     "desc": "機密情報の外部への漏洩を防ぐためのセキュリティ機能"
+    },
+    {
+     "term": "Purview",
+     "desc": "社内のデータガバナンスとコンプライアンスを管理するMicrosoftの製品"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-16T06:58:30.579442+00:00"
+  "seen_at": "2026-12-16T17:55:34.497242+00:00"
  },
  {
   "kind": "copilot",
@@ -98,19 +218,44 @@
   },
   "version": "6e533dc11296a12f",
   "summary": {
-   "headline": "Microsoft Teams: Consecutive interpretation in Interpreter",
-   "points": [
-    "Consecutive interpretation enables turn-based interpretation for everyone in the meeting.",
-    "Interpretation happens after each speaker finishes talking, creating a turn-based flow that supports interactive discus…",
-    "GA date: May CY2026"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Teams会議の通訳機能に発言ごとの逐次通訳が追加",
+   "overview": "Microsoft Teamsの会議通訳機能（Interpreter）に、発言ごとに順番に通訳を行う「逐次通訳」機能が追加されました。話者が話し終わった後に通訳が行われるため、2つの言語の間でインタラクティブな議論や対話がスムーズに進められます。多言語が飛び交うグローバルな会議やグループ会社間でのコミュニケーションがより円滑になります。",
+   "details": [
+    "会議の参加者全員が利用できる、ターン制（発言ごと）の通訳が可能です。",
+    "話者が話し終わったタイミングで通訳が行われます。",
+    "2つの言語間でのインタラクティブな議論や双方向の会話をサポートします。",
+    "デスクトップ版、Mac版、モバイル版（iOS / Android）のTeamsで利用できます。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "points": [
+    "会議の参加者全員が利用できる、ターン制（発言ごと）の通訳が可能です。",
+    "話者が話し終わったタイミングで通訳が行われます。",
+    "2つの言語間でのインタラクティブな議論や双方向の会話をサポートします。"
+   ],
+   "timeline": "一般提供 2026年5月",
+   "who": "Teams会議で通訳機能を必要とするすべての社員",
+   "license": "Microsoft Teams, Microsoft Copilot (Microsoft 365)",
+   "impact": {
+    "level": "中",
+    "reason": "グローバルな会議やグループ会社とのやり取りで、言語の壁を越えたスムーズな議論ができるようになるため。",
+    "paid": "Teams会議において、より精度の高い発言ごとの通訳機能を利用して円滑に議論できます。",
+    "free": "Teams会議の標準機能またはCopilot関連機能として提供されるため、利用条件に応じて活用できます。"
+   },
+   "admin_action": "必要に応じて、情報システム部門としてTeams会議の設定や新機能の有効性を確認する。",
+   "user_action": "グローバル会議などを開催する際に、通訳機能のオプションとして逐次通訳を活用してみる。",
+   "action": "必要に応じて、情報システム部門としてTeams会議の設定や新機能の有効性を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "逐次通訳",
+     "desc": "話者が区切りのよいところで発言を止め、その都度通訳する方法"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-16T06:58:30.579468+00:00"
+  "seen_at": "2026-12-16T17:55:34.497281+00:00"
  },
  {
   "kind": "copilot",
@@ -134,19 +279,49 @@
   },
   "version": "cfbe4617a0ab2ebb",
   "summary": {
-   "headline": "Microsoft Copilot (Microsoft 365): Use Dataverse Business S…",
-   "points": [
-    "Business Skills are natural language instructions authored and stored in Microsoft Dataverse that teach Sales Agent how…",
-    "Business Skills enable organizations to create natural language instructions for Sales Agent to follow, which represent…",
-    "Business skills can represent common sales workflows such as lead qualification, pipeline reviews, account planning, op…"
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Sales AgentでDataverseのビジネススキルが利用可能に",
+   "overview": "Sales Agentに対して、自社の業務プロセスやポリシーを自然言語の指示として教え込める機能です。これにより、組織固有の営業手法やワークフローに沿った回答やインセンティブの提示が可能になります。管理者が設定・管理し、営業担当者はそのスキルに沿ったサポートを受けられます。",
+   "details": [
+    "Dataverseに自然言語の指示としてビジネススキルを作成・保存できます。",
+    "リード資格認定や案件レビューなどの一般的な営業ワークフローを表現可能です。",
+    "Sales Agentはこれらの指示に従い、顧客の業務プロセスに沿った応答を返します。",
+    "管理者が必要なDataverse機能の有効化やアクセスの制御を行います。",
+    "CRM環境と関連付けて組織固有の営業手法を適用できます。"
    ],
-   "who": "",
-   "action": "",
-   "label": "",
-   "engine": "rule"
+   "points": [
+    "Dataverseに自然言語の指示としてビジネススキルを作成・保存できます。",
+    "リード資格認定や案件レビューなどの一般的な営業ワークフローを表現可能です。",
+    "Sales Agentはこれらの指示に従い、顧客の業務プロセスに沿った応答を返します。"
+   ],
+   "timeline": "プレビュー 2026年9月 → 一般提供 2026年12月",
+   "who": "営業担当者、Dynamics 365の管理者",
+   "license": "Microsoft Copilot, Dynamics 365, Dataverse",
+   "impact": {
+    "level": "低",
+    "reason": "Dynamics 365や特定のSales Agentを利用する部署に限定されるため、全社的な影響は小さいです。",
+    "paid": "Sales Agentを利用する有償版Copilotユーザーの業務効率が向上します。",
+    "free": "無償版の利用者には直接的な影響はありません。"
+   },
+   "admin_action": "必要なDataverse機能の有効化、ビジネススキルの作成と管理、アクセス制御を行います。",
+   "user_action": "導入された場合は、ガイドに沿ったSales Agentの活用を検討してください。",
+   "action": "必要なDataverse機能の有効化、ビジネススキルの作成と管理、アクセス制御を行います。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Dataverse",
+     "desc": "ビジネスデータを安全に保存・管理するためのクラウド上のデータベース基盤です。"
+    },
+    {
+     "term": "Sales Agent",
+     "desc": "営業活動を支援するAIエージェント機能です。"
+    }
+   ]
   },
   "is_update": false,
-  "seen_at": "2026-12-16T06:58:30.579524+00:00"
+  "seen_at": "2026-12-16T17:55:34.497309+00:00"
  },
  {
   "kind": "copilot",
