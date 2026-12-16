@@ -2,6 +2,397 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583100",
+  "title": "Microsoft Agent 365: FinOps - Agent value metrics",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583100",
+  "published": "2026-12-16T00:25:33+00:00",
+  "raw_text": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center. The metrics appear in the agent registry and in a new Cost tab in agent details, allowing admins to compare what an agent costs with the work it completes.\nGA date: April CY2027\nPreview date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft 365 admin center",
+    "Microsoft Copilot (Microsoft 365)",
+    "Microsoft Copilot Studio",
+    "Microsoft Agent 365",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "9bafcb51f605e9d7",
+  "summary": {
+   "headline": "Microsoft Agent 365: FinOps - Agent value metrics",
+   "points": [
+    "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
+    "The metrics appear in the agent registry and in a new Cost tab in agent details, allowing admins to compare what an age…",
+    "GA date: April CY2027"
+   ],
+   "who": "",
+   "action": "",
+   "label": "",
+   "engine": "rule"
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579390+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:472031",
+  "title": "Data Loss Prevention- DLP Policy Change Insights with Security Copilot",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=472031",
+  "published": "2026-12-16T00:24:58+00:00",
+  "raw_text": "Copilot for Security in DLP can summarize DLP policies. This enhancement enables DLP admins to gain insights on coverage of policies viz. location, classifiers and notifications, and more.\n DLP admins can get these insights on all the policies or on few selected policies. They will be able to use prompts to gain deeper level view of how a policy is configured for their digital landscape. This helps them align their data posture on a regular basis and make corrections to policy posture as needed.\nNote: This roadmap item is no longer accurate and will be removed from the roadmap. We apologize for any inconvenience.\n#copilotcontrolsystem\nGA date: September CY2027",
+  "meta": {
+   "tags": [
+    "Cancelled",
+    "General Availability",
+    "GCC",
+    "GCC High",
+    "DoD",
+    "Microsoft Purview",
+    "Web"
+   ],
+   "phase": "General Availability"
+  },
+  "version": "a472a3c3342db360",
+  "summary": {
+   "headline": "Data Loss Prevention- DLP Policy Change Insights with Secur…",
+   "points": [
+    "Copilot for Security in DLP can summarize DLP policies.",
+    "This enhancement enables DLP admins to gain insights on coverage of policies viz.",
+    "location, classifiers and notifications, and more."
+   ],
+   "who": "",
+   "action": "",
+   "label": "",
+   "engine": "rule"
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579442+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:557180",
+  "title": "Microsoft Teams: Consecutive interpretation in Interpreter",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=557180",
+  "published": "2026-12-16T00:24:48+00:00",
+  "raw_text": "Consecutive interpretation enables turn-based interpretation for everyone in the meeting. Interpretation happens after each speaker finishes talking, creating a turn-based flow that supports interactive discussions across two languages.\nGA date: May CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Targeted Release",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Teams",
+    "Microsoft Copilot (Microsoft 365)",
+    "Android",
+    "Desktop",
+    "iOS",
+    "Mac"
+   ],
+   "phase": "Launched"
+  },
+  "version": "6e533dc11296a12f",
+  "summary": {
+   "headline": "Microsoft Teams: Consecutive interpretation in Interpreter",
+   "points": [
+    "Consecutive interpretation enables turn-based interpretation for everyone in the meeting.",
+    "Interpretation happens after each speaker finishes talking, creating a turn-based flow that supports interactive discus…",
+    "GA date: May CY2026"
+   ],
+   "who": "",
+   "action": "",
+   "label": "",
+   "engine": "rule"
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579468+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:571394",
+  "title": "Microsoft Copilot (Microsoft 365): Use Dataverse Business Skills in Sales Agent",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=571394",
+  "published": "2026-12-16T00:18:55+00:00",
+  "raw_text": "Business Skills are natural language instructions authored and stored in Microsoft Dataverse that teach Sales Agent how work gets done within a specific organization. Business Skills enable organizations to create natural language instructions for Sales Agent to follow, which represent their business processes, policies, and business knowledge. Business skills can represent common sales workflows such as lead qualification, pipeline reviews, account planning, opportunity scoring, account brief creation, or organization-specific sales methodologies. Sales Agent uses the instructions in Business Skills to deliver responses that align with the customer's business processes and guidance.\n Sellers can interact with Sales agent using natural language and receive responses that are guided by their organization's Business Skills, following admin defined sales processes, applying company specific guidance, and surface insights that reflect how the organization operations.\n Administrators enable the required Dataverse capabilities, create and manage Business skills within Dataverse, and control Business skill access. Business skills can be authored using natural language instructions and associated with the organization's CRM environment.\nGA date: December CY2026\nPreview date: September CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Desktop",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "cfbe4617a0ab2ebb",
+  "summary": {
+   "headline": "Microsoft Copilot (Microsoft 365): Use Dataverse Business S…",
+   "points": [
+    "Business Skills are natural language instructions authored and stored in Microsoft Dataverse that teach Sales Agent how…",
+    "Business Skills enable organizations to create natural language instructions for Sales Agent to follow, which represent…",
+    "Business skills can represent common sales workflows such as lead qualification, pipeline reviews, account planning, op…"
+   ],
+   "who": "",
+   "action": "",
+   "label": "",
+   "engine": "rule"
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579524+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583101",
+  "title": "SharePoint: Prompt Gallery in Copilot",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583101",
+  "published": "2026-12-16T00:15:09+00:00",
+  "raw_text": "The Prompt Gallery in Copilot in SharePoint offers ready-to-use prompts for common SharePoint tasks. It helps users get started quickly, discover what Copilot can do across sites, pages, lists, and libraries, and customize prompts to fit their needs.\n Users can open the Prompt Gallery from the Copilot button in the bottom-right corner of SharePoint or the + button in the Copilot chat pane, then explore prompts across categories such as Create, Edit, Organize, Automate, Find, and Analyze.\nGA date: January CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "SharePoint",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "c418954041f29ea8",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePointでCopilotのプロンプトギャラリー提供",
+   "overview": "SharePointでのCopilot利用時に、よく使われるタスク向けの準備済みプロンプトを簡単に選択・カスタマイズできるようになります。これにより、サイトやページ、リスト全体でCopilotの活用方法を発見しやすくなります。右下のCopilotボタンなどからアクセス可能です。",
+   "details": [
+    "SharePointのCopilot画面からプロンプトギャラリーを開けるようになります。",
+    "作成、編集、整理、自動化、検索、分析などのカテゴリからプロンプトを探せます。",
+    "一般的なタスク向けのすぐに使えるプロンプトが提供されます。",
+    "自社のニーズに合わせてプロンプトをカスタマイズして利用可能です。"
+   ],
+   "points": [
+    "SharePointのCopilot画面からプロンプトギャラリーを開けるようになります。",
+    "作成、編集、整理、自動化、検索、分析などのカテゴリからプロンプトを探せます。",
+    "一般的なタスク向けのすぐに使えるプロンプトが提供されます。"
+   ],
+   "timeline": "一般提供 2026年1月",
+   "who": "SharePointを利用するすべての社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "全社員が利用するSharePointでのCopilot活用が促進されるため。",
+    "paid": "プロンプトの選択肢が増え、SharePointでの作業効率が向上します。",
+    "free": ""
+   },
+   "admin_action": "新機能の公開に向けて、社内利用者への案内や活用方法の周知を準備する。",
+   "user_action": "SharePointでCopilotを使う際にプロンプトギャラリーを開き、業務に役立つ指示を確認する。",
+   "action": "新機能の公開に向けて、社内利用者への案内や活用方法の周知を準備する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "プロンプトギャラリー",
+     "desc": "AIへの指示文（プロンプト）の集まりや見本集のこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579553+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:579904",
+  "title": "Microsoft Copilot (Microsoft 365): Learning Agent personalization updates",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=579904",
+  "published": "2026-12-16T00:11:17+00:00",
+  "raw_text": "Learning Agent now personalizes learning for each user. Based on the memory across Teams, chats, emails, meeting transcripts, it provides a personalized homepage and learning experience in the agent.\nGA date: December CY2026\nPreview date: November CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "b3679bc9a1592543",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "学習エージェントのパーソナライゼーション機能の更新",
+   "overview": "Learning Agentがユーザーごとの学習体験をパーソナライズできるようになります。Teamsやチャット、メール、会議の文字起こしなどのデータをもとに、エージェント内で個別のホームページや学習体験を提供します。",
+   "details": [
+    "Learning Agentが個々のユーザーの学習体験をパーソナライズします。",
+    "Teams、チャット、メール、会議の文字起こしデータを記憶に活用します。",
+    "エージェント内で個別のホームページと学習体験を提供します。"
+   ],
+   "points": [
+    "Learning Agentが個々のユーザーの学習体験をパーソナライズします。",
+    "Teams、チャット、メール、会議の文字起こしデータを記憶に活用します。",
+    "エージェント内で個別のホームページと学習体験を提供します。"
+   ],
+   "timeline": "プレビュー 2026年11月 → 一般提供 2026年12月",
+   "who": "Learning Agentを利用する社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "低",
+    "reason": "特定の学習機能のアップデートであり、影響は一部の利用者に限られるため。",
+    "paid": "学習エージェントによる個別のサポートやおすすめ機能が最適化されます。",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Learning Agent",
+     "desc": "学習やスキルアップを支援するためのAIエージェント機能。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579576+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:581894",
+  "title": "Microsoft Dataverse: Create Dataverse agent users with Microsoft Entra agent 's user account",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=581894",
+  "published": "2026-12-16T00:03:35+00:00",
+  "raw_text": "Organizations can securely deploy AI agents to access and interact with Dataverse data by using enterprise‑managed Microsoft Entra agent identities. This feature enables Entra agent applications to be provisioned as Dataverse agent application users with dedicated, least‑privileged security roles based on their intended capabilities. This feature ensures agents have only the access required to perform tasks autonomously or on behalf of users.\n By using identity‑based role assignment and full auditing of agent‑driven actions, organizations can enforce security and compliance policies across both human users and AI agents while maintaining traceability of data access and changes within Dataverse environments.\nMore info: https://learn.microsoft.com/en-us/power-platform/admin/create-users#agent-users-preview\nGA date: March CY2027\nPreview date: January CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Preview",
+    "GCC",
+    "GCC High",
+    "DoD",
+    "Microsoft Copilot (Microsoft 365)",
+    "Microsoft Dataverse",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "a0add24c432e27fc",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "DataverseでMicrosoft Entraエージェントのユーザーアカウント作成",
+   "overview": "組織は、エンタープライズ管理されたMicrosoft EntraエージェントIDを使用して、AIエージェントをDataverseに安全に展開できるようになります。最小権限のセキュリティロールを付与することで、エージェントが必要なタスクのみを実行できるようにします。",
+   "details": [
+    "Microsoft EntraのエージェントIDを使ってDataverse上にエージェントユーザーを作成できます。",
+    "用途に応じた最小限の権限を持つセキュリティロールを割り当てられます。",
+    "エージェントによるデータアクセスの監査やコンプライアンスポリシーの適用が可能です。"
+   ],
+   "points": [
+    "Microsoft EntraのエージェントIDを使ってDataverse上にエージェントユーザーを作成できます。",
+    "用途に応じた最小限の権限を持つセキュリティロールを割り当てられます。",
+    "エージェントによるデータアクセスの監査やコンプライアンスポリシーの適用が可能です。"
+   ],
+   "timeline": "プレビュー 2026年1月 → 一般提供 2027年3月",
+   "who": "Power Platform管理者、システム管理者",
+   "license": "Microsoft Dataverse, Microsoft Entra",
+   "impact": {
+    "level": "中",
+    "reason": "Power PlatformやDataverseを利用した高度なAI連携やセキュリティ管理に関わるため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "エージェントのアクセス権限やセキュリティロールの設計・設定を確認する。",
+   "user_action": "",
+   "action": "エージェントのアクセス権限やセキュリティロールの設計・設定を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Dataverse",
+     "desc": "ビジネスデータやアプリを安全に保管するためのクラウドデータベース基盤。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579599+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:582055",
+  "title": "Dynamics 365 Contact Center: Orchestrate conversation distribution with natural language playbooks",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=582055",
+  "published": "2026-12-16T00:03:16+00:00",
+  "raw_text": "Conversation orchestration in Dynamics 365 Contact Center keeps every conversation actively managed throughout its lifecycle, from initiation through resolution. Instead of applying fixed rules at different stages of a conversation journey, conversation orchestration monitors each conversation as conditions evolve, like wait time increases, fast-filling queues, or service representatives going offline, and responds automatically with the right action. For example, administrators can define the intent using natural-language playbooks as follows: \"If a premium customer waits for more than three minutes and no senior agents are available, increase their priority and offer a callback.\" Conversation orchestration then handles how it's run in real time.\n You can configure playbooks per scenario through guided templates that keep instructions focused and reliable. Built-in validation catches conflicts before anything goes live, so that you confidently publish changes without needing to test every edge case manually.\n The key capabilities are as follows:\n Dynamic priority escalation : In traditional systems, conversation priority is typically set once, at entry, and never revisited. This means a customer who has been waiting for 10 minutes competes for the same expert as another customer who has just arrived, and a conversation that’s transferred mid-journey resets to whatever the new queue's default priority is. Dynamic priority escalation fixes this by continuously re-evaluating priority as the conversation progresses. You define the conditions such as wait time thresholds, queue transfers, customer tier, or other context and conversation orchestration adjusts priority automatically throughout the conversation lifecycle. High-value or long-waiting customers move forward without anyone watching the queue manually.\n Overflow handling across multiple conditions : Conversation orchestration supports a broader set of business triggered overflow conditions, allowing organizations to respond intelligently as queue conditions change. Administrators can define actions when a queue is outside operating hours, when all representatives in a queue are signed out or unavailable, when queue wait time exceeds a defined threshold, or when the number of waiting conversations surpasses a specified limit. Depending on the situation, orchestration can automatically offer callbacks, route conversations to alternate queues, expand assignment eligibility, notify supervisors, or deliver contextual customer messages. This ensures customers are never left waiting without a defined path forward. Admins can also configure overflow handling for direct inward dial calls now, when reps are not available or don't accept the calls.\n Assign to a previously engaged or preferred representative : Customers often need to repeat information when they are connected to a new representative for every interaction. Conversation orchestration helps maintain continuity by reconnecting customers with previously engaged or preferred representatives whenever possible. Assignment decisions take into account historical interactions, queue membership alignment, representative availability, and workload capacity. For asynchronous conversations, organizations can choose to honor representative presence status and active conversation limits before reconnecting customers, ensuring returning conversations are assigned only when the preferred representative has capacity to engage. When the preferred or previously engaged representative is unavailable, conversations seamlessly fall back to the next best qualified representative. This reduces customer effort, improves resolution efficiency, and delivers a more personalized support experience.\n Bullseye routing : Finding the right representative often requires balancing expertise with response times. Bullseye routing enables organizations to gradually expand the pool of eligible representatives when a conversation isn't assigned within a defined timeframe. Administrators can define progressive routing rings that begin with the most qualified representatives and then expand to broader groups based on skills, proficiency levels, teams, or other business criteria. This approach maximizes the likelihood of connecting customers with the best-qualified representative while ensuring conversations don't wait indefinitely for a specific resource.\n These capabilities are the first in a broad and growing set of orchestration scenarios that conversation orchestration will support across the full conversation lifecycle, spanning overflow management, priority handling, assignment strategies, in-conversation messaging, and escalation. Each new capability builds on the same natural-language playbook foundation, so organizations can adopt new scenarios without rebuilding what they have already configured.\nMore info: https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/configure-conversation-orchestration\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC",
+    "Microsoft Copilot (Microsoft 365)",
+    "Dynamics 365 Contact Center",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "204831dc2321c9b7",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Dynamics 365 Contact Centerの自然言語プレイブックによる対話管理",
+   "overview": "Dynamics 365 Contact Centerにおいて、自然言語で書かれたプレイブックを使用して会話の割り当てや優先度を動的に制御できるようになります。待ち時間の増加や担当者の状況変化などの条件に応じて、システムが自動で最適な対応を行います。",
+   "details": [
+    "自然言語のプレイブックを使って会話のルーティングや優先度付けを定義できます。",
+    "条件の変化に応じて自動で優先度を引き上げる動的プライオリティエスカレーションに対応します。",
+    "営業時間外や担当者不在時のオーバーフロー処理を複数の条件で柔軟に設定可能です。",
+    "過去に対応した担当者や希望する担当者に優先的に接続する機能を提供します。",
+    "対象外の時間に段階的に担当範囲を広げるブルズアイルーティングをサポートします。"
+   ],
+   "points": [
+    "自然言語のプレイブックを使って会話のルーティングや優先度付けを定義できます。",
+    "条件の変化に応じて自動で優先度を引き上げる動的プライオリティエスカレーションに対応します。",
+    "営業時間外や担当者不在時のオーバーフロー処理を複数の条件で柔軟に設定可能です。"
+   ],
+   "timeline": "一般提供 2027年1月",
+   "who": "Dynamics 365 Contact Centerの管理者およびオペレーター",
+   "license": "Dynamics 365 Contact Center",
+   "impact": {
+    "level": "なし",
+    "reason": "自社でDynamics 365 Contact Centerを利用していないため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "プレイブック",
+     "desc": "業務手順や対応ルールをまとめた仕組みのこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-16T06:58:30.579620+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:583088",
   "title": "Microsoft Copilot (Microsoft 365): AI in SharePoint",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583088",
