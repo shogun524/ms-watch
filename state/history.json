@@ -2,6 +2,181 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583238",
+  "title": "Microsoft Edge: Personalize Microsoft 365 Copilot responses with Edge browsing data",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583238",
+  "published": "2026-12-17T00:15:34+00:00",
+  "raw_text": "Microsoft 365 Copilot can use Microsoft Edge browsing data, including page content, to provide more relevant, personalized responses. For example, users can ask M365 Copilot to find pages they’ve visited in Microsoft Edge, such as an article they read last week or pages they used to troubleshoot an issue.\n This feature is off by default. Admins must enable the new Microsoft Edge policy before users can turn it on. Users who are signed in to Microsoft Edge with an Entra ID account and have an eligible Microsoft 365 Copilot license can then turn on the feature in Microsoft Edge settings or Microsoft 365 Copilot.\n Browsing data is shared only after the user turns on the feature. Shared browsing data is stored in the organization's Microsoft 365 tenant, handled according to the organization's policies, and isn't used to train AI models. InPrivate and guest browsing are excluded. Users can turn off the feature at any time, which stops sharing and deletes browsing data that was previously shared.\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Edge",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "e8993fa0bd3efaf1",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Edgeの閲覧データでCopilotの回答を個人用に最適化",
+   "overview": "Microsoft 365 CopilotがMicrosoft Edgeの閲覧データを活用し、より関連性の高いパーソナライズされた回答を提供できるようになります。管理者がポリシーで有効化した上でユーザーが設定をオンにする必要があり、データは組織のテナント内で安全に管理されます。この機能により、過去に閲覧したページやトラブルシューティングで使った記事をCopilotに簡単に探し出させることが可能になります。",
+   "details": [
+    "Microsoft Edgeの閲覧データやページ内容をCopilotの回答に活用できるようになります。",
+    "先週読んだ記事やトラブルシューティングで使ったページなどをCopilotに探させることができます。",
+    "初期状態ではオフになっており、管理者がEdgeのポリシーを有効にする必要があります。",
+    "Entra IDアカウントでサインインし、対象のCopilotライセンスを持つユーザーが設定可能です。",
+    "共有された閲覧データは組織のテナントに保存され、AIモデルの学習には使用されません。",
+    "InPrivateウィンドウやゲストブラウジングは対象外で、ユーザーはいつでも機能をオフにできます。"
+   ],
+   "points": [
+    "Microsoft Edgeの閲覧データやページ内容をCopilotの回答に活用できるようになります。",
+    "先週読んだ記事やトラブルシューティングで使ったページなどをCopilotに探させることができます。",
+    "初期状態ではオフになっており、管理者がEdgeのポリシーを有効にする必要があります。"
+   ],
+   "timeline": "一般提供 2027年2月予定",
+   "who": "Microsoft 365 Copilotの有償ライセンスを持つ利用者、IT管理者",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "有償版Copilotの利便性が向上する一方、管理者がポリシー設定を行う必要があるため。",
+    "paid": "閲覧データを利用したパーソナライズされた回答や、過去のページの検索ができるようになります。",
+    "free": "無償版Copilot Chatだけの社員には影響しません。"
+   },
+   "admin_action": "機能を利用可能にするために、新しいMicrosoft Edgeのポリシーを有効化する。",
+   "user_action": "必要に応じてEdgeの設定やMicrosoft 365 Copilotから機能をオンにする。",
+   "action": "機能を利用可能にするために、新しいMicrosoft Edgeのポリシーを有効化する。",
+   "caution": "初期状態ではオフです。InPrivateブラウジングなどのデータは除外されます。",
+   "terms": [
+    {
+     "term": "Entra ID",
+     "desc": "マイクロソフトが提供するクラウド型のユーザー認証・アクセス管理基盤。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-17T05:42:29.178385+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:559389",
+  "title": "Outlook: View, edit & share Copilot Pages with Outlook for Android",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=559389",
+  "published": "2026-12-17T00:05:11+00:00",
+  "raw_text": "Users can now view, edit and share Copilot Pages with Outlook for Android, making it easier to continue working with Copilot and colleagues while on the go. Note: This roadmap item is no longer accurate and will be removed from the roadmap. We apologize for any inconvenience.\nGA date: July CY2026",
+  "meta": {
+   "tags": [
+    "Cancelled",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Outlook",
+    "Android"
+   ],
+   "phase": "General Availability"
+  },
+  "version": "4696dbf5892e7084",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "計画中止",
+   "headline": "Outlook AndroidでのCopilot Pages機能の提供中止",
+   "overview": "Android版OutlookでCopilot Pagesの表示・編集・共有ができるようになる予定でしたが、ロードマップ項目の内容が不正確であるため計画が中止されました。本ロードマップ項目は削除され、モバイルからのCopilot Pagesの利用機能は提供されません。ご不便をおかけすることに対する謝罪がアナウンスされています。",
+   "details": [
+    "Android版OutlookでのCopilot Pagesの表示、編集、共有機能の実装が中止されました。",
+    "本ロードマップ項目は不正確と判断され、ロードマップから削除されます。",
+    "外出先での同僚とのCopilotを介した共同作業の拡張は見送られます。"
+   ],
+   "points": [
+    "Android版OutlookでのCopilot Pagesの表示、編集、共有機能の実装が中止されました。",
+    "本ロードマップ項目は不正確と判断され、ロードマップから削除されます。",
+    "外出先での同僚とのCopilotを介した共同作業の拡張は見送られます。"
+   ],
+   "timeline": "一般提供 2026年7月予定（計画中止）",
+   "who": "Android版Outlookを利用するユーザー",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "計画自体が中止されたため、実際の環境への影響はありません。",
+    "paid": "Android版OutlookからCopilot Pagesを利用できるようになる予定でしたが中止されました。",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "ロードマップから削除されます。",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-17T05:42:29.178429+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:579901",
+  "title": "Work IQ: Enterprise profiles in Work IQ",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=579901",
+  "published": "2026-12-17T00:01:35+00:00",
+  "raw_text": "We're introducing new paths in Work IQ to read the rich Microsoft 365 profile for all enterprise users. The paths /people/me, /people/byEmail and /people/byObjectId allows the Work IQ MCP to read the full rich enterprise profile from Microsoft 365 to provide enhanced responses and experiences.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Work IQ",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "a08a67ce65f103dd",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Work IQにおけるエンタープライズプロファイルの導入",
+   "overview": "Work IQにおいて、すべてのエンタープライズユーザーのMicrosoft 365プロファイルを読み込むための新しいパスが導入されます。これにより、Work IQのMCPがMicrosoft 365から詳細な企業プロファイルを読み取り、より高度で優れた応答や体験を提供できるようになります。社内の人材情報などを踏まえたスムーズな連携が可能になります。",
+   "details": [
+    "Work IQでMicrosoft 365の豊富なプロファイルを読み込む新しいパスが導入されます。",
+    "「/people/me」「/people/byEmail」「/people/byObjectId」のパスが追加されます。",
+    "Work IQのMCPが詳細な企業プロファイルを読み取ります。",
+    "より強化された応答やユーザー体験が提供されます。"
+   ],
+   "points": [
+    "Work IQでMicrosoft 365の豊富なプロファイルを読み込む新しいパスが導入されます。",
+    "「/people/me」「/people/byEmail」「/people/byObjectId」のパスが追加されます。",
+    "Work IQのMCPが詳細な企業プロファイルを読み取ります。"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "Work IQおよび関連機能を利用するユーザー",
+   "license": "",
+   "impact": {
+    "level": "低",
+    "reason": "システム内部の機能追加であり、通常の業務フローに直接大きな変更を強いるものではないため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "MCP",
+     "desc": "AIモデルが外部データやツールと連携するための仕組みやプロトコル。"
+    }
+   ]
+  },
+  "is_update": true,
+  "seen_at": "2026-12-17T05:42:29.178461+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:497132",
   "title": "SharePoint: Text Editor Copilot 'Refine' update",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=497132",
@@ -1207,71 +1382,6 @@
   },
   "is_update": false,
   "seen_at": "2026-12-14T02:40:14.700866+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:579901",
-  "title": "Work IQ: Enterprise profiles in Work IQ",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=579901",
-  "published": "2026-12-11T23:02:19+00:00",
-  "raw_text": "We're introducing new paths in Work IQ to read the rich Microsoft 365 profile for all enterprise users. The paths /people/me, /people/byEmail and /people/byObjectId allows the Work IQ MCP to read the full rich enterprise profile from Microsoft 365 to provide enhanced responses and experiences.\nGA date: December CY2026",
-  "meta": {
-   "tags": [
-    "In development",
-    "General Availability",
-    "Worldwide (Standard Multi-Tenant)",
-    "Work IQ",
-    "Microsoft Copilot (Microsoft 365)",
-    "Web"
-   ],
-   "phase": "In development"
-  },
-  "version": "2e18d757e1f5a6d7",
-  "summary": {
-   "v": 3,
-   "engine": "ai",
-   "label": "新機能",
-   "headline": "Work IQがMicrosoft 365の企業プロファイルに対応",
-   "overview": "Work IQがMicrosoft 365の豊富な企業プロファイルを読み込めるようになり、より高度な応答や体験を提供できるようになります。この変更により、ユーザーの詳細な情報に基づいた精度の高いCopilotの活用が期待できます。2026年12月に一般提供される予定です。",
-   "details": [
-    "Work IQに新しいデータ読み取りの経路が追加されます。",
-    "「/people/me」「/people/byEmail」「/people/byObjectId」の経路が使えます。",
-    "Microsoft 365の完全な企業プロファイルを読み取ることが可能です。",
-    "Work IQのMCP（Model Context Protocol）が詳細なプロファイルを活用します。",
-    "より強化された応答やユーザー体験をCopilotで実現します。"
-   ],
-   "points": [
-    "Work IQに新しいデータ読み取りの経路が追加されます。",
-    "「/people/me」「/people/byEmail」「/people/byObjectId」の経路が使えます。",
-    "Microsoft 365の完全な企業プロファイルを読み取ることが可能です。"
-   ],
-   "timeline": "一般提供 2026年12月予定",
-   "who": "Microsoft 365 Copilotを利用する企業ユーザー",
-   "license": "Microsoft 365 Copilot",
-   "impact": {
-    "level": "低",
-    "reason": "AIによるプロファイル活用の向上であり、管理者の追加設定や日常業務の大きな変更は伴わないため。",
-    "paid": "Copilotの応答精度やプロファイル連携の利便性が向上します。",
-    "free": "無償版Copilot Chatのみの社員には影響しません。"
-   },
-   "admin_action": "",
-   "user_action": "",
-   "action": "",
-   "caution": "",
-   "terms": [
-    {
-     "term": "Work IQ",
-     "desc": "Microsoft 365の業務データや情報を扱うための仕組みや機能群のことです。"
-    },
-    {
-     "term": "MCP",
-     "desc": "Model Context Protocolの略で、AIモデルが外部データと安全に連携するための規格です。"
-    }
-   ]
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:52:20.193243+00:00"
  },
  {
   "kind": "copilot",
