@@ -2253,6 +2253,62 @@
  },
  {
   "kind": "copilot",
+  "source": "Microsoft Copilot Blog",
+  "uid": "Microsoft Copilot Blog:https://www.microsoft.com/en-us/copilot/blog/?p=282672",
+  "title": "Every business needs AI FinOps. Here’s what to look for.",
+  "link": "https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/",
+  "published": "2026-12-11T18:45:59+00:00",
+  "raw_text": "Subscriptions are easy to budget for. Agents doing multi-step work aren't—and that's the spend leaders need new tools to manage.\n The post Every business needs AI FinOps. Here’s what to look for. appeared first on Microsoft Copilot Blog .",
+  "meta": {
+   "tags": [
+    "Agents",
+    "Copilot Cowork"
+   ]
+  },
+  "version": "8f29e377a11caa89",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "お知らせ",
+   "headline": "複数ステップの作業を行うAIエージェントの費用管理",
+   "overview": "AIエージェントによる複数ステップの作業が増える中で、従来の定額サブスクリプションとは異なる新しい支出管理手法が必要という話題です。企業のIT担当者や経営層に向けて、今後のAI利用におけるコスト管理の重要性を伝えています。",
+   "details": [
+    "従来の定額サブスクリプションと異なり、AIエージェントが複数ステップの作業を行うための費用管理は予測が難しくなる。",
+    "企業のリーダーや管理者は、AIの利用コストを把握し管理するための新しいツールを検討する必要がある。"
+   ],
+   "points": [
+    "従来の定額サブスクリプションと異なり、AIエージェントが複数ステップの作業を行うための費用管理は予測が難しくなる。",
+    "企業のリーダーや管理者は、AIの利用コストを把握し管理するための新しいツールを検討する必要がある。"
+   ],
+   "timeline": "",
+   "who": "IT部門の管理者、経営層",
+   "license": "",
+   "impact": {
+    "level": "低",
+    "reason": "今後の考え方についての記事であり、直ちにシステムや設定を変更する必要はないため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "AI FinOps",
+     "desc": "AIの利用にかかる費用を可視化し、最適化するための管理手法のことです。"
+    },
+    {
+     "term": "Agents",
+     "desc": "人間の指示を受けて自律的に複数ステップの作業を実行するAIプログラムのことです。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T17:44:21.388264+00:00"
+ },
+ {
+  "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:551195",
   "title": "Microsoft Copilot (Microsoft 365): Enhanced M365 Copilot Memory - Copilot is now personalized with work data",
