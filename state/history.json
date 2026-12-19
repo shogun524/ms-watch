@@ -2,6 +2,319 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583361",
+  "title": "Microsoft Edge: Separate Copilot conversations across browser tabs",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583361",
+  "published": "2026-12-18T23:15:16+00:00",
+  "raw_text": "Copilot in Edge will support separate conversations across browser tabs, so users can keep multiple conversations open at the same time.\n When users switch tabs, Edge displays the conversation associated with that tab. Tabs opened from an existing tab or a Copilot conversation retain that conversation, helping users continue the same task.\n This update changes how Copilot conversations are displayed across tabs without changing existing page context capabilities.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Edge",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "0243da0700b33d5a",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Microsoft EdgeのタブごとにCopilotの会話が独立",
+   "overview": "Microsoft EdgeのブラウザータブごとにCopilotの会話が個別に保持されるようになります。タブを切り替えると、そのタブに関連付けられた会話が表示されるため、複数の作業を並行して行いやすくなります。既存のページコンテキスト機能に影響を与えることなく、タブ間での会話の表示方法が変更されます。",
+   "details": [
+    "ブラウザータブごとに異なるCopilotの会話を同時に開いて保持できます。",
+    "タブを切り替えると、そのタブ専用のCopilotの会話が表示されます。",
+    "既存のタブから開いた新しいタブやCopilotの会話から開いたタブは、元の会話を引き継ぎます。",
+    "既存のページを読み込ませる機能（ページコンテキスト機能）はこれまで通り利用できます。"
+   ],
+   "points": [
+    "ブラウザータブごとに異なるCopilotの会話を同時に開いて保持できます。",
+    "タブを切り替えると、そのタブ専用のCopilotの会話が表示されます。",
+    "既存のタブから開いた新しいタブやCopilotの会話から開いたタブは、元の会話を引き継ぎます。"
+   ],
+   "timeline": "一般提供 2027年1月",
+   "who": "Microsoft EdgeでCopilotを使用するすべての社員",
+   "license": "Microsoft Edge, Microsoft Copilot",
+   "impact": {
+    "level": "低",
+    "reason": "EdgeでのCopilotの使い勝手が向上する便利な機能ですが、業務の根本的な変更や管理者の対応は不要なため影響は小規模です。",
+    "paid": "タブごとに異なる会話を保持できるようになり、複数の作業を同時に進めやすくなります。",
+    "free": "タブごとに異なる会話を保持できるようになり、複数の作業を同時に進めやすくなります。"
+   },
+   "admin_action": "",
+   "user_action": "ブラウザーを最新の状態に保つことで、特別な操作なしに利用できるようになります。",
+   "action": "ブラウザーを最新の状態に保つことで、特別な操作なしに利用できるようになります。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "ページコンテキスト",
+     "desc": "表示しているWebページの文章や内容をAIに読み込ませて質問や要約に活用する機能のこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T01:45:29.608659+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583236",
+  "title": "Microsoft Power Platform governance and administration: Auto-claim Power Apps Premium licenses for Copilot Managed Runtime app launches",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583236",
+  "published": "2026-12-18T23:15:16+00:00",
+  "raw_text": "The auto-claim policy for Power Apps Premium will also assign licenses when users launch apps on Copilot Managed Runtime.\n This change applies only to organizations that have an auto-claim policy for Power Apps Premium turned on in the Microsoft 365 admin center. When it's on:\n If the user launching the app has no license and is not covered by a spending policy for Copilot Managed Runtime, the auto-claim policy will assign them a license.\n Users covered by a spending policy for Copilot Managed Runtime won't be assigned a license, and their app launches will continue to consume Copilot Credits. A setting to also assign available licenses to these users will be available at release.\n This change applies only to app launches. Building apps on Copilot Managed Runtime isn't affected.\n The change happens automatically. No admin action is required.\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Power Platform governance and administration",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "dff16cf304e3e236",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "仕様変更",
+   "headline": "Copilot Managed Runtimeアプリ起動時のPower Apps自動ライセンス付与",
+   "overview": "Power Apps Premiumの自動ライセンス付与ポリシーが、Copilot Managed Runtimeでアプリを起動した際にも適用されるようになります。ライセンスを持たないユーザーがアプリを起動した場合、条件に応じて自動的にライセンスが割り当てられます。アプリの構築ではなく、アプリの起動時のみに影響する変更です。",
+   "details": [
+    "管理センターでPower Apps Premiumの自動ライセンス付与が有効な組織にのみ適用されます。",
+    "ライセンスなしでアプリを起動したユーザーには、自動的にライセンスが割り当てられます。",
+    "利用状況ポリシーの対象となっているユーザーはライセンス付与の対象外となり、引き続きCopilot Creditsが消費されます。",
+    "アプリの作成や構築作業はこの変更の影響を受けません。"
+   ],
+   "points": [
+    "管理センターでPower Apps Premiumの自動ライセンス付与が有効な組織にのみ適用されます。",
+    "ライセンスなしでアプリを起動したユーザーには、自動的にライセンスが割り当てられます。",
+    "利用状況ポリシーの対象となっているユーザーはライセンス付与の対象外となり、引き続きCopilot Creditsが消費されます。"
+   ],
+   "timeline": "一般提供 2027年2月",
+   "who": "Power Appsを利用する全社員、およびIT管理者",
+   "license": "Power Apps Premium, Copilot Managed Runtime",
+   "impact": {
+    "level": "中",
+    "reason": "自動ライセンス付与の設定によっては、ライセンス費用やCopilot Creditsの消費に影響を与える可能性があるため、管理者の確認が必要です。",
+    "paid": "ライセンスやクレジットの消費状況によって、アプリ起動時の挙動やライセンス割り当てが変わる可能性があります。",
+    "free": "ライセンスやクレジットの消費状況によって、アプリ起動時の挙動やライセンス割り当てが変わる可能性があります。"
+   },
+   "admin_action": "Microsoft 365管理センターでのPower Apps Premiumの自動ライセンス付与ポリシーの設定状況を確認する。",
+   "user_action": "",
+   "action": "Microsoft 365管理センターでのPower Apps Premiumの自動ライセンス付与ポリシーの設定状況を確認する。",
+   "caution": "組織で自動ライセンス付与ポリシーが有効になっている場合のみ適用されます。",
+   "terms": [
+    {
+     "term": "Copilot Managed Runtime",
+     "desc": "Copilot機能を組み込んだアプリケーションを実行・管理するための実行環境のこと。"
+    },
+    {
+     "term": "Copilot Credits",
+     "desc": "Power PlatformなどでAI機能を利用する際に消費される利用枠やポイントのこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T01:45:29.608707+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:519571",
+  "title": "Microsoft 365 admin center: Usage reports – Microsoft 365 Copilot Connectors",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=519571",
+  "published": "2026-12-18T23:09:58+00:00",
+  "raw_text": "A new usage report will be available in the Microsoft 365 admin center for Copilot Connectors in Microsoft 365 Copilot, designed to give organizations a detailed view of how connectors are being used within Microsoft 365 Copilot. This report provides insights into overall connector activity, and connector powered response patterns over time, along with detailed user-level connectors adoption data. With these analytics, admins can monitor adoption, identify usage patterns, and optimize Copilot experiences to drive greater value across their organization. #copilotcontrolsystem\nGA date: November CY2026\nPreview date: June CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Microsoft 365 admin center",
+    "Android",
+    "Desktop",
+    "iOS",
+    "Mac",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "1e9140e367e8c02c",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Microsoft 365 Copilot Connectorsの利用状況レポート追加",
+   "overview": "Microsoft 365管理センターにおいて、Copilot Connectorsの利用状況を確認できる新しいレポートが利用可能になります。組織内におけるコネクタの全体的な利用状況や、コネクタを活用した応答パターンの推移、ユーザーごとの詳細な導入データが提供されます。これにより、管理者は利用状況を監視し、Copilotの活用を最適化できるようになります。",
+   "details": [
+    "Microsoft 365管理センターでCopilot Connectorsの利用レポートを確認できます。",
+    "コネクタの全体的なアクティビティや、コネクタを活用した応答パターンの推移を把握できます。",
+    "ユーザーごとの詳細なコネクタ導入データを確認できます。",
+    "管理者は導入状況をモニタリングし、組織内でのCopilot活用の最適化に役立てられます。"
+   ],
+   "points": [
+    "Microsoft 365管理センターでCopilot Connectorsの利用レポートを確認できます。",
+    "コネクタの全体的なアクティビティや、コネクタを活用した応答パターンの推移を把握できます。",
+    "ユーザーごとの詳細なコネクタ導入データを確認できます。"
+   ],
+   "timeline": "プレビュー 2026年6月 → 一般提供 2026年11月",
+   "who": "IT管理者",
+   "license": "Microsoft 365 Copilot, Microsoft 365 admin center",
+   "impact": {
+    "level": "低",
+    "reason": "管理者向けの利用状況レポートの追加であり、一般社員の日常業務には直接影響しないためです。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "管理センターからCopilot Connectorsの利用状況レポートにアクセスし、組織での活用状況を確認する。",
+   "user_action": "",
+   "action": "管理センターからCopilot Connectorsの利用状況レポートにアクセスし、組織での活用状況を確認する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Copilot Connectors",
+     "desc": "外部サービスや社内システム上のデータをMicrosoft 365 Copilotから参照できるように接続する仕組み。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T01:45:29.608733+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:569208",
+  "title": "SharePoint: HTML pages",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=569208",
+  "published": "2026-12-18T23:09:14+00:00",
+  "raw_text": "Create HTML with Copilot in SharePoint or upload your own HTML from another source. Once stored in the pages library, you can render HTML as a page in SharePoint, make additional edits, and share with your audience. HTML gives you new ways to present your content beautifully alongside our existing ASPX pages.\nGA date: October CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Targeted Release",
+    "Worldwide (Standard Multi-Tenant)",
+    "SharePoint",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "5e827214b54b4400",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePointでHTMLページを作成・表示可能に",
+   "overview": "SharePointにおいて、Copilotを使用してHTMLを作成するか、外部から独自のHTMLをアップロードできるようになりました。ページライブラリに保存されたHTMLは、SharePointのページとしてレンダリングし、編集や共有を行うことができます。これにより、既存のASPXページに加えて、コンテンツを美しく見せるための新しい表現方法が提供されます。",
+   "details": [
+    "SharePointのCopilotを使ってHTMLを作成できます。",
+    "外部の別のソースから作成したHTMLをアップロードして保存できます。",
+    "ページライブラリに保存したHTMLをSharePointのページとして表示できます。",
+    "HTMLページを追加で編集したり、社内の閲覧者と共有したりできます。"
+   ],
+   "points": [
+    "SharePointのCopilotを使ってHTMLを作成できます。",
+    "外部の別のソースから作成したHTMLをアップロードして保存できます。",
+    "ページライブラリに保存したHTMLをSharePointのページとして表示できます。"
+   ],
+   "timeline": "プレビュー 2026年6月（予定） → 一般提供 2026年10月",
+   "who": "SharePointでサイトやページを管理・作成する社員",
+   "license": "SharePoint, Microsoft Copilot (Microsoft 365)",
+   "impact": {
+    "level": "中",
+    "reason": "社内ポータルやSharePointサイトの構築において、新しいページ作成の選択肢が増えるため、サイト管理者に影響があります。",
+    "paid": "Copilotを使用してHTMLコンテンツの作成や支援を受けることができます。",
+    "free": "Copilotを使用したHTML作成機能は利用できませんが、アップロードされたHTMLページの閲覧やSharePointでの利用は可能です。"
+   },
+   "admin_action": "",
+   "user_action": "SharePointでの情報発信やページ作成の際に、新しい選択肢としてHTMLページを活用する。",
+   "action": "SharePointでの情報発信やページ作成の際に、新しい選択肢としてHTMLページを活用する。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "ASPXページ",
+     "desc": "SharePointで標準的に使用されているWebページのファイル形式のこと。"
+    },
+    {
+     "term": "ページライブラリ",
+     "desc": "SharePointサイト内で作成・保存されたWebページを管理する場所のこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T01:45:29.608754+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:571400",
+  "title": "Microsoft Copilot (Microsoft 365): Chat: Access to UBB models via the model selector",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=571400",
+  "published": "2026-12-18T23:08:53+00:00",
+  "raw_text": "Users will be able to access models that require usage-based billing (UBB) from the model selector in Chat. Tenant admins will need to allocate credits so that users can interact with these models. If users consume their allotted credits, they will be able to request credits from their tenant admins.\nGA date: December CY2026\nPreview date: November CY2026",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Desktop",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "dfbcb2131a6d51b6",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "チャットで追加費用モデルが利用可能に",
+   "overview": "チャット内のモデル選択から、従量課金が必要なモデルにアクセスできるようになります。テナント管理者が事前にクレジットを割り当てる必要があり、消費した場合はユーザーが追加を申請できます。これにより、用途に応じた最適なモデルの使い分けが可能になります。",
+   "details": [
+    "チャットのモデル選択画面から追加費用が必要なモデルにアクセスできるようになります。",
+    "利用にはテナント管理者が事前にクレジットを割り当てる必要があります。",
+    "ユーザーが割り当てられたクレジットを使い切った場合、管理者にクレジットの追加を申請できます。"
+   ],
+   "points": [
+    "チャットのモデル選択画面から追加費用が必要なモデルにアクセスできるようになります。",
+    "利用にはテナント管理者が事前にクレジットを割り当てる必要があります。",
+    "ユーザーが割り当てられたクレジットを使い切った場合、管理者にクレジットの追加を申請できます。"
+   ],
+   "timeline": "プレビュー 2026年11月 → 一般提供 2026年12月",
+   "who": "Microsoft Copilotの利用者、テナント管理者",
+   "license": "Microsoft 365 Copilotライセンス",
+   "impact": {
+    "level": "中",
+    "reason": "一部の有償版Copilot利用者が新しいモデルを使えるようになりますが、クレジットの割り当て管理が新たに必要になります。",
+    "paid": "モデル選択から高度なモデルを利用できるようになりますが、クレジットの割り当てと管理が必要になります。",
+    "free": "無償版Copilot Chatの利用者には影響しません。"
+   },
+   "admin_action": "ユーザーが従量課金モデルを利用できるように、事前にクレジットを割り当て、申請があった場合の管理体制を整えておく。",
+   "user_action": "モデル選択画面から新しいモデルを利用できるようになりますが、クレジットを消費する点に注意してください。",
+   "action": "ユーザーが従量課金モデルを利用できるように、事前にクレジットを割り当て、申請があった場合の管理体制を整えておく。",
+   "caution": "利用にはテナント管理者によるクレジットの割り当てが必須です。",
+   "terms": [
+    {
+     "term": "従量課金",
+     "desc": "使った分だけ費用を支払う仕組みのこと。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-19T01:45:29.608772+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:583238",
   "title": "Microsoft Edge: Personalize Microsoft 365 Copilot responses with Edge browsing data",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583238",
