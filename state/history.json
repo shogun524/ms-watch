@@ -2,6 +2,125 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:566523",
+  "title": "Microsoft Teams: Facilitator follow-up mode",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=566523",
+  "published": "2026-12-22T00:09:31+00:00",
+  "raw_text": "Chat naturally with Facilitator without tagging it each time.\nGA date: April CY2027\nPreview date: April CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Teams",
+    "Microsoft Copilot (Microsoft 365)",
+    "Android",
+    "Desktop",
+    "iOS",
+    "Mac",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "d4546641565ac77a",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Teamsでファシリテーターと自然な会話が可能に",
+   "overview": "Microsoft Teamsにおいて、会議の議事進行をサポートするファシリテーター機能との対話がより自然になります。毎回タグ付け（指名）しなくても、通常のチャットのようにやり取りできるようになるため、会議中の情報整理がスムーズになります。PCやスマートフォンなど幅広いデバイスで利用可能です。",
+   "details": [
+    "ファシリテーター機能に対して毎回タグ付けをする必要がなくなります。",
+    "通常のチャットと同じように自然な流れで対話を行うことができます。",
+    "デスクトップ、Web、モバイル（iOS/Android）の各環境に対応します。"
+   ],
+   "points": [
+    "ファシリテーター機能に対して毎回タグ付けをする必要がなくなります。",
+    "通常のチャットと同じように自然な流れで対話を行うことができます。",
+    "デスクトップ、Web、モバイル（iOS/Android）の各環境に対応します。"
+   ],
+   "timeline": "プレビュー 2027年4月 → 一般提供 2027年4月予定",
+   "who": "Teams会議でCopilotを利用するすべてのユーザー",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "中",
+    "reason": "一部の部署や役職で利用している有償版CopilotのTeamsでの利便性が向上するため。",
+    "paid": "Teams会議中のファシリテーターとのやり取りがスムーズになります。",
+    "free": "有償版ライセンスが必要な機能のため、無償版のみの社員には影響ありません。"
+   },
+   "admin_action": "新機能の提供開始に合わせて、社内利用者への案内方法を確認します。",
+   "user_action": "提供開始後は、Teams会議でタグ付けなしでスムーズにファシリテーターと対話できるようになります。",
+   "action": "新機能の提供開始に合わせて、社内利用者への案内方法を確認します。",
+   "caution": "対応時期は変更される可能性があります。",
+   "terms": [
+    {
+     "term": "ファシリテーター",
+     "desc": "会議の進行や議論の整理をサポートするCopilotの機能。"
+    }
+   ]
+  },
+  "is_update": true,
+  "seen_at": "2026-12-22T06:38:24.725439+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583099",
+  "title": "Microsoft Copilot (Microsoft 365): Cowork for GCC High",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583099",
+  "published": "2026-12-22T00:03:26+00:00",
+  "raw_text": "Copilot Cowork makes it easy to delegate work. Describe the outcome you want and Cowork automatically grounds the work in your emails, meetings, messages, files, and data.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC High",
+    "Microsoft Copilot (Microsoft 365)",
+    "Android",
+    "iOS",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "e63dded39b1a965f",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "提供終了",
+   "headline": "GCC High向けCowork機能の提供予定（自社影響なし）",
+   "overview": "米国政府機関向けの特殊なクラウド環境であるGCC Highを対象とした、仕事の委任を容易にする「Copilot Cowork」機能の開発予定情報です。目標とする成果を記述するだけで、メールや会議、ファイルなどのデータを基に自動で作業を実行してくれます。なお、対象が特定環境向けであるため、一般のテナントを利用する自社には影響しません。",
+   "details": [
+    "成果を言葉で伝えるだけで、Copilotが仕事の代行を進めてくれます。",
+    "メール、会議、チャット、ファイルなどの社内データを基に自動で処理が行われます。",
+    "米国政府向けの「GCC High」環境を対象としています。"
+   ],
+   "points": [
+    "成果を言葉で伝えるだけで、Copilotが仕事の代行を進めてくれます。",
+    "メール、会議、チャット、ファイルなどの社内データを基に自動で処理が行われます。",
+    "米国政府向けの「GCC High」環境を対象としています。"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "GCC High環境を利用するユーザー",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "米国政府機関向けの特殊な環境（GCC High）を対象とした機能のため、自社の環境には影響しません。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "自社の利用しているMicrosoft 365テナント環境は対象外です。",
+   "terms": []
+  },
+  "is_update": false,
+  "seen_at": "2026-12-22T06:38:24.725476+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:583361",
   "title": "Microsoft Edge: Separate Copilot conversations across browser tabs",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583361",
@@ -7577,63 +7696,6 @@
   },
   "is_update": false,
   "seen_at": "2026-12-13T14:56:22.114581+00:00"
- },
- {
-  "kind": "copilot",
-  "source": "Microsoft 365 ロードマップ",
-  "uid": "Microsoft 365 ロードマップ:566523",
-  "title": "Microsoft Teams: Facilitator follow-up mode",
-  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=566523",
-  "published": "2026-11-20T23:20:27+00:00",
-  "raw_text": "Chat naturally with Facilitator without tagging it each time.\nGA date: January CY2027\nPreview date: December CY2026",
-  "meta": {
-   "tags": [
-    "In development",
-    "General Availability",
-    "Preview",
-    "Worldwide (Standard Multi-Tenant)",
-    "Microsoft Teams",
-    "Microsoft Copilot (Microsoft 365)",
-    "Android",
-    "Desktop",
-    "iOS",
-    "Mac",
-    "Web"
-   ],
-   "phase": "In development"
-  },
-  "version": "414b9ef93037539d",
-  "summary": {
-   "v": 3,
-   "engine": "ai",
-   "label": "新機能",
-   "headline": "TeamsでFacilitatorとのチャットがより自然に",
-   "overview": "Microsoft Teamsにおいて、Facilitatorとやり取りする際に毎回タグ付けをしなくても、自然な流れでチャットができるようになります。会議や議論のファシリテーションをよりスムーズにサポートできるよう機能が改善されます。",
-   "details": [
-    "Teams上でFacilitatorと対話する際、毎回メンション（タグ付け）をする必要がなくなります。",
-    "通常のチャットと同じように、自然な言葉のやり取りで指示や質問ができるようになります。"
-   ],
-   "points": [
-    "Teams上でFacilitatorと対話する際、毎回メンション（タグ付け）をする必要がなくなります。",
-    "通常のチャットと同じように、自然な言葉のやり取りで指示や質問ができるようになります。"
-   ],
-   "timeline": "プレビュー 2026年12月 → 一般提供 2027年1月予定",
-   "who": "Microsoft Teamsを利用するすべての社員",
-   "license": "Microsoft Copilot (Microsoft 365)",
-   "impact": {
-    "level": "低",
-    "reason": "Teamsでのコミュニケーションにおける利便性の向上であり、社内運用を大きく変えるものではないため。",
-    "paid": "TeamsでのFacilitatorとのやり取りの手間が減り、対話がよりスムーズになります。",
-    "free": ""
-   },
-   "admin_action": "",
-   "user_action": "",
-   "action": "",
-   "caution": "",
-   "terms": []
-  },
-  "is_update": false,
-  "seen_at": "2026-12-13T14:56:22.114623+00:00"
  },
  {
   "kind": "copilot",
