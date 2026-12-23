@@ -2,6 +2,66 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:573280",
+  "title": "Outlook: Draft, edit and format emails conversationally with Copilot in Outlook",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573280",
+  "published": "2026-12-23T00:13:49+00:00",
+  "raw_text": "In Outlook, Copilot now works side by side with users to draft, refine, and format emails conversationally, powered by the same agentic capabilities available in Word, Excel, and PowerPoint.\nGA date: January CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC",
+    "GCC High",
+    "DoD",
+    "Outlook",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "262421d369f6340e",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "OutlookのCopilotで会話形式のメール作成が可能に",
+   "overview": "OutlookでCopilotがメールの作成や編集、フォーマット調整を会話形式でサポートできるようになります。WordやExcelなどと同様のエージェント機能を利用して作業を進められるため、メール作成の効率が向上します。",
+   "details": [
+    "Outlook内でCopilotと会話しながらメールをドラフト作成できます。",
+    "文章の推敲やフォーマットの調整を対話形式で行えます。",
+    "WordやExcel、PowerPointで提供されているものと同等の高度なエージェント機能が活用できます。"
+   ],
+   "points": [
+    "Outlook内でCopilotと会話しながらメールをドラフト作成できます。",
+    "文章の推敲やフォーマットの調整を対話形式で行えます。",
+    "WordやExcel、PowerPointで提供されているものと同等の高度なエージェント機能が活用できます。"
+   ],
+   "timeline": "一般提供 2026年1月予定",
+   "who": "Outlookを利用している全社員",
+   "license": "Microsoft 365 Copilot（有償版）",
+   "impact": {
+    "level": "中",
+    "reason": "有償版Copilotの利用者が日常的に使うOutlookでのメール作成業務が効率化されるため。",
+    "paid": "Outlookでのメール作成や編集作業が会話形式で行えるようになり、業務効率が向上します。",
+    "free": "無償版Copilot ChatはOutlookに組み込まれていないため、この機能は利用できません。"
+   },
+   "admin_action": "",
+   "user_action": "一般提供されたら、Outlookの画面上でCopilotを使った会話形式のメール作成を試してみましょう。",
+   "action": "一般提供されたら、Outlookの画面上でCopilotを使った会話形式のメール作成を試してみましょう。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "エージェント機能",
+     "desc": "AIが自律的に作業をサポートし、複雑なタスクをこなす高度な機能です。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-23T06:40:27.507396+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:566523",
   "title": "Microsoft Teams: Facilitator follow-up mode",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=566523",
