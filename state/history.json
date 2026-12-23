@@ -2,6 +2,66 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:573362",
+  "title": "Dynamics 365 Business Central: Copilot and agents - Enable Microsoft Copilot chat experience",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573362",
+  "published": "2026-12-23T17:53:21+00:00",
+  "raw_text": "The updated Microsoft Copilot chat experience introduces a modern, consistent, and intuitive interface that aligns Business Central with the broader Microsoft Copilot ecosystem. The enhancement modernizes the chat panel, streamlines navigation, and improves user workflows by adopting familiar interaction patterns from Microsoft Copilot.\n This update benefits users who regularly interact with Copilot to accelerate daily tasks - especially operations managers, accountants, sales representatives, and administrators who rely on conversational assistance to navigate and analyse data. It also provides a more predictable experience across Microsoft 365 applications, reducing onboarding time and helping organizations adopt AI capabilities more systematically.\n Business Value:\nThe updated Copilot chat experience provides a familiar and consistent AI experience across Business Central and Microsoft applications. You get started faster, switch more easily between applications, and interact with AI more confidently, helping improve productivity and accelerate adoption. This item was incorrectly updated to \"Launched\" and is being rolled back to \"In Development\" with a corrected release date. We apologize for the inconvenience.\nMore info: https://learn.microsoft.com//dynamics365/business-central/chat-with-copilot\nGA date: January CY2027\nPreview date: October CY2026",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "Preview",
+    "Worldwide (Standard Multi-Tenant)",
+    "Dynamics 365 Business Central",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "e17d71c352719118",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Business CentralのCopilotチャットを刷新",
+   "overview": "Dynamics 365 Business CentralのCopilotチャットが刷新され、Microsoft 365の他のアプリと一貫性のあるモダンで直感的なインターフェースになります。これにより操作性が向上し、業務効率化やAI活用のスムーズな定着が期待できます。この機能は一度誤って公開済みとされましたが、開発中に差し戻され改めて提供されます。",
+   "details": [
+    "Business CentralのCopilotチャットパネルが新しくなり、一貫性のある操作が可能になります。",
+    "Microsoft Copilotエコシステムと共通の慣れた操作パターンを採用しています。",
+    "操作の迷いを減らし、業務のスピードアップとスムーズなAI導入をサポートします。",
+    "オペレーション管理者、経理担当者、営業担当者、管理者などの業務を効率化します。"
+   ],
+   "points": [
+    "Business CentralのCopilotチャットパネルが新しくなり、一貫性のある操作が可能になります。",
+    "Microsoft Copilotエコシステムと共通の慣れた操作パターンを採用しています。",
+    "操作の迷いを減らし、業務のスピードアップとスムーズなAI導入をサポートします。"
+   ],
+   "timeline": "プレビュー 2026年10月 → 一般提供 2027年1月",
+   "who": "Dynamics 365 Business Centralを利用しているオペレーション管理者、経理、営業、管理者",
+   "license": "Dynamics 365 Business Central",
+   "impact": {
+    "level": "なし",
+    "reason": "当社グループではDynamics 365 Business Centralを利用していないため、影響はありません。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Dynamics 365 Business Central",
+     "desc": "中小企業向けの中核業務管理システム（ERP）です。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-23T20:10:34.588333+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:573280",
   "title": "Outlook: Draft, edit and format emails conversationally with Copilot in Outlook",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573280",
