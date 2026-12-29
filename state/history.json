@@ -2,6 +2,370 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583881",
+  "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC High",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583881",
+  "published": "2026-12-29T00:15:13+00:00",
+  "raw_text": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it.\n Share from the workflows page or the designer.\n Review the connections the workflow uses and their permissions before sharing.\n See who the workflow is shared with when reopening Share.\n Co-owners can edit and run the workflow.\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC High",
+    "Microsoft Copilot Studio",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "c77259d1d3426f04",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Copilot Studioのワークフローを共同所有者と共有可能に",
+   "overview": "Microsoft Copilot Studioで作成したワークフローを他のユーザーと共同所有者として共有し、共同で編集・管理できるようになります。ワークフローの作成画面から簡単に共有でき、共同所有者はワークフローの編集や実行が可能になります。複数のメンバーで協力してAIアシスタントや自動化の仕組みを開発・運用する際に重要な機能です。",
+   "details": [
+    "ワークフローを他のユーザーと共同所有者として共有できます。",
+    "共同所有者はワークフローの閲覧、編集、管理、実行が可能です。",
+    "ワークフローのページやデザイナー画面から共有操作を行えます。",
+    "共有する前に、ワークフローが使用している接続とアクセス権限を確認できます。",
+    "共有画面を再度開くことで、誰と共有されているかを確認できます。"
+   ],
+   "points": [
+    "ワークフローを他のユーザーと共同所有者として共有できます。",
+    "共同所有者はワークフローの閲覧、編集、管理、実行が可能です。",
+    "ワークフローのページやデザイナー画面から共有操作を行えます。"
+   ],
+   "timeline": "一般提供 2027年2月予定",
+   "who": "Copilot Studioでワークフローを作成する担当者",
+   "license": "Microsoft Copilot Studio",
+   "impact": {
+    "level": "低",
+    "reason": "米国政府機関向けクラウド（GCC High）向けの機能であり、通常の商用テナントを利用する自社には直接影響しません。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "共有する際は、ワークフローが使用している接続やアクセス権限を事前に確認してください。",
+   "terms": [
+    {
+     "term": "Copilot Studio",
+     "desc": "AIアシスタントやカスタムワークフローを作成・管理するためのツールです。"
+    },
+    {
+     "term": "GCC High",
+     "desc": "米国政府機関向けの厳格なセキュリティ基準を満たしたクラウド環境です。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366569+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583880",
+  "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583880",
+  "published": "2026-12-29T00:15:13+00:00",
+  "raw_text": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it.\n Share from the workflows page or the designer.\n Review the connections the workflow uses and their permissions before sharing.\n See who the workflow is shared with when reopening Share.\n Co-owners can edit and run the workflow.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC",
+    "Microsoft Copilot Studio",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "22bb9b1e7b305c40",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Copilot Studioのワークフローを共同所有者と共有可能に",
+   "overview": "Microsoft Copilot Studioで作成したワークフローを他のユーザーと共同所有者として共有し、一緒に閲覧・編集・管理できるようになります。ワークフローのページやデザイナーから簡単に共有でき、共同所有者は編集や実行ができるようになります。複数人で協力して業務効率化の仕組みを開発する作業がよりスムーズになります。",
+   "details": [
+    "作成したワークフローを他のユーザーと共同所有者として共有できます。",
+    "共有されたユーザー（共同所有者）はワークフローの編集と実行が可能です。",
+    "ワークフローの一覧ページやデザイナー画面から直接共有設定を行えます。",
+    "共有する前に、ワークフローで使用している接続や権限を確認できます。",
+    "共有画面を再度開くことで、現在の共有相手を確認できます。"
+   ],
+   "points": [
+    "作成したワークフローを他のユーザーと共同所有者として共有できます。",
+    "共有されたユーザー（共同所有者）はワークフローの編集と実行が可能です。",
+    "ワークフローの一覧ページやデザイナー画面から直接共有設定を行えます。"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "Copilot Studioを利用してワークフローを作成・管理する開発者",
+   "license": "Microsoft Copilot Studio",
+   "impact": {
+    "level": "中",
+    "reason": "有償版Copilot利用者が使うCopilot Studioの新機能であり、社内の開発・運用体制に役立ちますが、影響範囲は作成者に限られます。",
+    "paid": "有償版Copilotの利用者でCopilot Studioを使う人が、複数人でワークフローを共同開発できるようになります。",
+    "free": "無償版Copilot Chatだけの社員はエージェントを作成できないため、この機能の影響はありません。"
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "共有設定を行う前に、ワークフローが利用している外部サービスとの接続や権限に問題がないか確認してください。",
+   "terms": [
+    {
+     "term": "Copilot Studio",
+     "desc": "独自のAIアシスタントやワークフローを作成・カスタマイズできるツールです。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366625+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583879",
+  "title": "Copilot Studio: Service principal owner for workflows in GCC High",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583879",
+  "published": "2026-12-29T00:15:13+00:00",
+  "raw_text": "Workflows can now be owned by a service principal (a Microsoft Entra app registration) instead of a named user account.\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC High",
+    "Microsoft Copilot Studio",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "3d716d8fba259ad5",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "ワークフローの所有者にサービスプリンシパルを指定可能に",
+   "overview": "Microsoft Copilot Studioで作成するワークフローの所有者として、特定の個人アカウントではなくサービスプリンシパルを指定できるようになります。これにより、個人の退職や異動に依存しない組織的なワークフローの管理が可能になります。システムの可用性と運用管理の安全性が向上する重要な変更です。",
+   "details": [
+    "ワークフローの所有者を個人のアカウントから変更できます。",
+    "Microsoft Entraアプリ登録であるサービスプリンシパルを所有者に指定できます。",
+    "個人のアカウントに依存しない安定したワークフロー運用が可能になります。"
+   ],
+   "points": [
+    "ワークフローの所有者を個人のアカウントから変更できます。",
+    "Microsoft Entraアプリ登録であるサービスプリンシパルを所有者に指定できます。",
+    "個人のアカウントに依存しない安定したワークフロー運用が可能になります。"
+   ],
+   "timeline": "一般提供 2027年2月予定",
+   "who": "Copilot Studioを管理・運用するIT管理者や開発者",
+   "license": "Microsoft Copilot Studio",
+   "impact": {
+    "level": "低",
+    "reason": "米国政府機関向けのGCC High環境が対象のため、通常の商用テナントを利用する自社への影響はありません。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "サービスプリンシパル",
+     "desc": "アプリケーションがリソースにアクセスするために使用する仮想的なアカウントです。"
+    },
+    {
+     "term": "Microsoft Entra",
+     "desc": "マイクロソフトが提供するクラウド型のユーザー認証やアクセス制御の仕組みです。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366668+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583878",
+  "title": "Copilot Studio: Service principal owner for workflows in GCC",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583878",
+  "published": "2026-12-29T00:15:13+00:00",
+  "raw_text": "In GCC, workflows can now be owned by a service principal, a Microsoft Entra app registration, instead of a named user account.\nGA date: January CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC",
+    "Microsoft Copilot Studio",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "818dca33ce80023a",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "ワークフローの所有者にサービスプリンシパルを指定可能に",
+   "overview": "Microsoft Copilot Studioのワークフローにおいて、個人のユーザーアカウントの代わりにサービスプリンシパルを所有者として設定できるようになります。これにより、担当者の退職や組織変更に影響されない、組織的で安全なワークフローの管理・運用が可能になります。企業のシステム管理者にとって管理負担を軽減できる重要なアップデートです。",
+   "details": [
+    "ワークフローの所有者としてサービスプリンシパルを設定できます。",
+    "個人のユーザーアカウントの代わりにMicrosoft Entraアプリ登録を利用できます。",
+    "個人の異動や退職に左右されない安定したワークフロー管理が実現します。"
+   ],
+   "points": [
+    "ワークフローの所有者としてサービスプリンシパルを設定できます。",
+    "個人のユーザーアカウントの代わりにMicrosoft Entraアプリ登録を利用できます。",
+    "個人の異動や退職に左右されない安定したワークフロー管理が実現します。"
+   ],
+   "timeline": "一般提供 2027年1月予定",
+   "who": "Copilot Studioを管理するIT管理者や開発者",
+   "license": "Microsoft Copilot Studio",
+   "impact": {
+    "level": "中",
+    "reason": "有償版Copilot利用者が関わる管理機能であり、組織的なワークフロー運用を行う上で知っておくべき内容です。",
+    "paid": "有償版Copilotの利用者や管理者が、組織としてワークフローを安全に管理しやすくなります。",
+    "free": "無償版Copilot Chatだけの社員はワークフローを作成・管理しないため影響はありません。"
+   },
+   "admin_action": "組織で作成するワークフローの管理体制において、サービスプリンシパル活用の検討を行います。",
+   "user_action": "",
+   "action": "組織で作成するワークフローの管理体制において、サービスプリンシパル活用の検討を行います。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "サービスプリンシパル",
+     "desc": "アプリケーションや自動化処理が安全にシステムを利用するための専用アカウントです。"
+    },
+    {
+     "term": "Microsoft Entra",
+     "desc": "社員のアカウントや権限を安全に管理するためのマイクロソフトのクラウドサービスです。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366704+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:513284",
+  "title": "Microsoft Copilot (Microsoft 365): Enable Microsoft 365 Copilot Integration with SharePoint Server",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=513284",
+  "published": "2026-12-29T00:09:44+00:00",
+  "raw_text": "Customers can now connect Microsoft 365 Copilot to SharePoint Server with Copilot connectors to query and manage enterprise documents.\nGA date: December CY2025",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "a3032791a7ec6480",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "SharePoint ServerとCopilotの連携が可能に",
+   "overview": "Microsoft 365 CopilotとSharePoint Serverを接続し、社内文書の検索や管理ができるようになりました。社内の情報を活用した精度の高い回答が得られるようになり、業務効率の向上が期待されます。",
+   "details": [
+    "Copilotコネクタを使用してSharePoint Serverと接続できます。",
+    "社内文書をCopilotから直接検索・参照できるようになります。",
+    "企業内に蓄積されたドキュメントの管理や活用がスムーズになります。"
+   ],
+   "points": [
+    "Copilotコネクタを使用してSharePoint Serverと接続できます。",
+    "社内文書をCopilotから直接検索・参照できるようになります。",
+    "企業内に蓄積されたドキュメントの管理や活用がスムーズになります。"
+   ],
+   "timeline": "一般提供 2025年12月",
+   "who": "Microsoft 365 Copilotを利用する部署・社員",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "低",
+    "reason": "社内でSharePoint Serverを利用している場合に関係しますが、現在のところテナント全体への必須対応はありません。",
+    "paid": "SharePoint Serverの文書をCopilotの検索対象として活用できるようになります。",
+    "free": "無償版Copilot Chatでは利用できません。"
+   },
+   "admin_action": "SharePoint ServerとCopilotの連携が必要な場合の接続設定と検証を行います。",
+   "user_action": "社内文書をより効率的に検索・活用できるようになります。",
+   "action": "SharePoint ServerとCopilotの連携が必要な場合の接続設定と検証を行います。",
+   "caution": "",
+   "terms": [
+    {
+     "term": "Copilotコネクタ",
+     "desc": "外部サービスやデータをCopilotから検索・利用できるようにするための接続機能。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366738+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:515161",
+  "title": "Microsoft Copilot (Microsoft 365): [Copilot Extensibility] Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=515161",
+  "published": "2026-12-29T00:08:39+00:00",
+  "raw_text": "Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector.\nGA date: December CY2025",
+  "meta": {
+   "tags": [
+    "Launched",
+    "General Availability",
+    "Worldwide (Standard Multi-Tenant)",
+    "Microsoft Copilot (Microsoft 365)",
+    "Web"
+   ],
+   "phase": "Launched"
+  },
+  "version": "2c3e2e2ab09c6ab9",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "PagerDutyとCopilotの連携機能が追加",
+   "overview": "Microsoft 365 CopilotをPagerDutyと接続し、エスカレーションポリシーやオンコールスケジュールにアクセスできるようになりました。障害対応や運用管理における情報確認をCopilot上で素早く行えるようになります。",
+   "details": [
+    "PagerDuty用のCopilotコネクタを利用して連携します。",
+    "エスカレーションポリシーやオンコールスケジュールにアクセスできます。",
+    "運用管理やインシデント対応時の情報確認の手間を削減します。"
+   ],
+   "points": [
+    "PagerDuty用のCopilotコネクタを利用して連携します。",
+    "エスカレーションポリシーやオンコールスケジュールにアクセスできます。",
+    "運用管理やインシデント対応時の情報確認の手間を削減します。"
+   ],
+   "timeline": "一般提供 2025年12月",
+   "who": "運用管理やインシデント対応を担当する部署",
+   "license": "Microsoft 365 Copilot",
+   "impact": {
+    "level": "なし",
+    "reason": "社内でPagerDutyを利用していないため、自社への影響はありません。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "",
+   "terms": [
+    {
+     "term": "PagerDuty",
+     "desc": "システム障害やアラートを検知し、担当者へ通知・エスカレーションを行う運用管理ツール。"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-29T08:16:38.366772+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:573362",
   "title": "Dynamics 365 Business Central: Copilot and agents - Enable Microsoft Copilot chat experience",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=573362",
