@@ -2,6 +2,69 @@
  {
   "kind": "copilot",
   "source": "Microsoft 365 ロードマップ",
+  "uid": "Microsoft 365 ロードマップ:583883",
+  "title": "Copilot Studio: Agent triggers for GCCHigh",
+  "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583883",
+  "published": "2026-12-30T00:00:14+00:00",
+  "raw_text": "Triggers let agents respond to events or run on a schedule instead of waiting for someone to start a conversation. They can follow up on a new request, respond to a business update, or handle recurring tasks.\n This helps teams reduce manual effort, act sooner, and keep work moving.\nMore info: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger\nGA date: February CY2027",
+  "meta": {
+   "tags": [
+    "In development",
+    "General Availability",
+    "GCC High",
+    "Microsoft Copilot Studio",
+    "Web"
+   ],
+   "phase": "In development"
+  },
+  "version": "eeb5ecc140471399",
+  "summary": {
+   "v": 3,
+   "engine": "ai",
+   "label": "新機能",
+   "headline": "Copilot Studioでエージェントの自動起動が可能に",
+   "overview": "Microsoft Copilot Studioに、イベントやスケジュールに応じて自動でエージェントが起動するトリガー機能が追加されます。人が話しかけるのを待たずに定型業務やリクエストへの対応を自動化できるため、手動作業の削減に役立ちます。対象はGCC High環境となります。",
+   "details": [
+    "エージェントがイベントやスケジュールに反応して自動で起動するようになります。",
+    "人が会話を開始するのを待つ必要がなくなり、定型タスクを自動処理できます。",
+    "新しいリクエストへのフォローアップやビジネスの更新情報への対応が可能です。",
+    "チームの手動作業を減らし、早期の対応と業務の円滑化を支援します。"
+   ],
+   "points": [
+    "エージェントがイベントやスケジュールに反応して自動で起動するようになります。",
+    "人が会話を開始するのを待つ必要がなくなり、定型タスクを自動処理できます。",
+    "新しいリクエストへのフォローアップやビジネスの更新情報への対応が可能です。"
+   ],
+   "timeline": "一般提供 2027年2月予定",
+   "who": "Copilot Studioの利用者、管理者",
+   "license": "Microsoft Copilot Studio（有償）",
+   "impact": {
+    "level": "なし",
+    "reason": "GCC High（米政府・国防総省向けの高度なセキュリティ環境）向けの機能であり、当社の一般的なMicrosoft 365環境には影響しないため。",
+    "paid": "",
+    "free": ""
+   },
+   "admin_action": "",
+   "user_action": "",
+   "action": "",
+   "caution": "GCC High環境向けの機能です。",
+   "terms": [
+    {
+     "term": "Copilot Studio",
+     "desc": "独自のAIエージェントを作成・カスタマイズできるツール"
+    },
+    {
+     "term": "GCC High",
+     "desc": "米国の政府機関や国防総省向けに提供されている高度なセキュリティ環境"
+    }
+   ]
+  },
+  "is_update": false,
+  "seen_at": "2026-12-30T02:59:33.829151+00:00"
+ },
+ {
+  "kind": "copilot",
+  "source": "Microsoft 365 ロードマップ",
   "uid": "Microsoft 365 ロードマップ:583881",
   "title": "Copilot Studio: Share workflows with co-owners for collaborative editing in GCC High",
   "link": "https://www.microsoft.com/microsoft-365/roadmap?id=583881",
